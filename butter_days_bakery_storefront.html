@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butter Days — Boutique Bakery Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-wall: #f8dce6;
+      --pink-deep: #874756;
+      --rose-gold: #b86b7d;
+      --cream-paper: #fdf6e7;
+      --espresso: #43242b;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(255, 232, 240, 0.8) 0%, transparent 50%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0px, rgba(255, 255, 255, 0.22) 18px, rgba(235, 188, 204, 0.2) 18px, rgba(235, 188, 204, 0.2) 36px),
+        linear-gradient(180deg, #f9dfe8 0%, #f3c8d7 58%, #edd6e0 100%);
+      color: var(--espresso);
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      .top-showcase-zone {
+        height: 48dvh;
+      }
+      .bottom-counter-zone {
+        height: 52dvh;
+      }
+      .countertop-three-col {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+    }
+
+    .font-display { font-family: 'Fraunces', serif; }
+    .font-mono-reg { font-family: 'Space Mono', monospace; }
+
+    /* Curved Glass Pastry Display Case */
+    .glass-case-outer {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 245, 248, 0.22) 52%, rgba(226, 175, 192, 0.32) 100%);
+      border: 4px solid #8c4556;
+      border-bottom-width: 8px;
+      border-radius: 56px 56px 18px 18px;
+      box-shadow:
+        0 20px 38px -12px rgba(96, 40, 56, 0.28),
+        inset 0 4px 12px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(135, 71, 86, 0.25),
+        0 0 0 2px #e5a9b8;
+      backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-reflection {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 42%, rgba(255, 255, 255, 0.16) 72%, transparent 86%);
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .case-warm-glow {
+      background-image:
+        radial-gradient(ellipse at 50% 8%, rgba(255, 232, 185, 0.65) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 56%, rgba(255, 236, 198, 0.45) 0%, transparent 62%);
+    }
+
+    .glass-shelf {
+      height: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(220, 235, 242, 0.62) 60%, rgba(164, 128, 140, 0.45) 100%);
+      border-radius: 999px;
+      box-shadow: 0 6px 12px rgba(85, 38, 52, 0.16);
+    }
+
+    .oval-plate {
+      background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f6efe2 72%, #dfcfb8 100%);
+      border-radius: 50%;
+      box-shadow: 0 5px 10px rgba(74, 34, 46, 0.22), inset 0 -2px 3px rgba(168, 144, 114, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .price-pill {
+      background: rgba(255, 252, 247, 0.95);
+      border: 1px solid rgba(196, 166, 142, 0.55);
+      box-shadow: 0 3px 8px rgba(74, 34, 46, 0.14);
+    }
+
+    /* Marble Countertop */
+    .marble-counter {
+      background:
+        radial-gradient(ellipse at 30% 25%, rgba(255, 255, 255, 0.88) 0%, transparent 55%),
+        radial-gradient(ellipse at 78% 65%, rgba(242, 214, 226, 0.72) 0%, transparent 60%),
+        linear-gradient(180deg, #faf4f7 0%, #f1e3ea 52%, #e6d2dc 100%);
+      border-top: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 -10px 28px rgba(112, 54, 72, 0.12);
+    }
+
+    /* Vintage Pink Cash Register */
+    .register-body {
+      background: linear-gradient(160deg, #f8c4d4 0%, #e59ab2 55%, #cc7b95 100%);
+      border: 2px solid #f7dce5;
+      box-shadow:
+        0 14px 24px -8px rgba(82, 34, 48, 0.35),
+        inset 0 3px 6px rgba(255, 255, 255, 0.75),
+        inset 0 -4px 8px rgba(138, 66, 88, 0.45);
+    }
+
+    .register-marquee {
+      background: linear-gradient(180deg, #632836 0%, #441923 100%);
+      border: 3px solid #d4a359;
+      box-shadow:
+        0 6px 12px rgba(68, 25, 35, 0.3),
+        inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .reg-key {
+      background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #ead6b0 75%, #c9ab78 100%);
+      border: 1px solid #9c7b49;
+      box-shadow: 0 2px 0 #8a6939, 0 3px 4px rgba(60, 25, 35, 0.25);
+      transition: transform 0.08s ease;
+    }
+
+    .reg-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #8a6939;
+    }
+
+    /* Wax-Lined Bakery Box */
+    .bakery-box-shell {
+      background: linear-gradient(145deg, #f7c3d3 0%, #e69eb5 100%);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow:
+        0 16px 32px -10px rgba(86, 36, 52, 0.32),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        0 0 0 1.5px #d4839c;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .bakery-box-shell.drag-over {
+      transform: scale(1.03);
+      box-shadow:
+        0 20px 38px -8px rgba(184, 107, 125, 0.52),
+        0 0 0 3px #d4a359;
+    }
+
+    .wax-paper-liner {
+      background-color: #fdf6e7;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(235, 214, 178, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(235, 214, 178, 0.42) 0%, transparent 45%);
+      border-radius: 8px;
+      box-shadow: inset 0 4px 12px rgba(138, 102, 66, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box-slot {
+      border-radius: 14px;
+      border: 1.5px dashed rgba(184, 146, 108, 0.35);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .box-slot.occupied {
+      border-color: transparent;
+    }
+
+    .box-slot.sauce-target-glow {
+      border: 2px solid #d4a359;
+      background: rgba(255, 246, 224, 0.72);
+      box-shadow: 0 0 14px rgba(212, 163, 89, 0.55);
+      transform: scale(1.05);
+    }
+
+    /* Interactive Draggables & Animations */
+    .pastry-draggable, .sauce-draggable {
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .pastry-draggable:hover, .sauce-draggable:hover {
+      transform: translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 8px 12px rgba(74, 34, 46, 0.22));
+    }
+
+    .pastry-draggable:active, .sauce-draggable:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    @keyframes slotPopIn {
+      0% { transform: scale(0.35) rotate(-10deg); opacity: 0; }
+      65% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .animate-slot-pop {
+      animation: slotPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.1); opacity: 0; }
+    }
+
+    .floating-price-tag {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatUpFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(1.15) rotate(-5deg);
+      filter: drop-shadow(0 16px 20px rgba(67, 36, 43, 0.35));
+      display: none;
+    }
+
+    #pour-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9995;
+      overflow: hidden;
+    }
+
+    /* Editorial Checkout Modal & Flip-Clock */
+    .editorial-checkout-card {
+      background: linear-gradient(155deg, #fbf4f8 0%, #f5e6f0 55%, #eed9e8 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 28px 60px -12px rgba(92, 42, 62, 0.32),
+        0 0 0 1px rgba(214, 174, 194, 0.45);
+    }
+
+    .flip-clock-shell {
+      background: linear-gradient(165deg, #f9d5df 0%, #eab5c5 55%, #d693a7 100%);
+      border: 2px solid #fce7ee;
+      border-radius: 22px 22px 16px 16px;
+      box-shadow:
+        0 12px 24px rgba(102, 45, 60, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(145, 72, 92, 0.35);
+    }
+
+    .flip-digit-window {
+      background: linear-gradient(180deg, #2b1d22 0%, #1c1215 48%, #26181d 52%, #170e11 100%);
+      border: 2px solid #d4a359;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .flip-digit-window::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .slide-pill-track {
+      background: linear-gradient(180deg, #cfa6be 0%, #bc8ea9 100%);
+      box-shadow: inset 0 2px 6px rgba(78, 38, 56, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-pill-thumb {
+      background: linear-gradient(145deg, #ffffff 0%, #f9edf3 100%);
+      box-shadow: 0 4px 12px rgba(78, 38, 56, 0.28);
+      border: 1.5px solid #e7c5d6;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .slide-pill-thumb:active {
+      cursor: grabbing;
+    }
+
+    /* Storefront Navigation & Multi-View Transitions */
+    .view-section {
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    .hero-card-glow {
+      background: linear-gradient(145deg, rgba(255, 252, 253, 0.92) 0%, rgba(252, 234, 241, 0.88) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 54px -12px rgba(110, 48, 66, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .case-arrow-btn {
+      background: rgba(255, 252, 253, 0.94);
+      border: 1.5px solid #e3b5c3;
+      box-shadow: 0 6px 16px rgba(95, 42, 58, 0.18);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .case-arrow-btn:hover:not(:disabled) {
+      background: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .case-arrow-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    @keyframes shelfSlideIn {
+      0% { opacity: 0.2; transform: translateX(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .animate-shelf-page {
+      animation: shelfSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between">
+
+  <!-- Floating Drag Ghost & Pitcher Pour Stage -->
+  <div id="drag-ghost"></div>
+  <div id="pour-stage"></div>
+
+  <!-- Storefront Global Header (Home, Build Box, My Orders, Sign In / Account, Sound, Box Pill) -->
+  <header class="w-full px-3 sm:px-6 pt-2.5 sm:pt-3 pb-1.5 md:fixed md:top-2.5 md:inset-x-0 flex items-center justify-between z-40 pointer-events-none gap-2">
+    <!-- Left: Butter Days Crest + Primary Nav Pills -->
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+      <button type="button" data-nav="home" class="bg-[#fffdf9]/95 hover:bg-white border-2 border-[#d4a359] rounded-2xl px-3 py-1.5 shadow-md flex flex-col items-center justify-center leading-none cursor-pointer transition active:scale-95">
+        <span class="font-display italic font-bold text-sm sm:text-base tracking-tight text-[#43242b]">
+          Butter Days
+        </span>
+        <span class="text-[7px] uppercase tracking-[0.2em] font-bold text-[#a66d3b] mt-0.5">
+          Bakery
+        </span>
+      </button>
+
+      <!-- Storefront Navigation Bar -->
+      <nav aria-label="Storefront Navigation" class="bg-white/92 backdrop-blur-md border border-[#e3b5c3] rounded-full p-1 shadow-sm flex items-center gap-1">
+        <button type="button" data-nav="home" id="nav-btn-home" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-[#43242b] text-white">
+          Home
+        </button>
+        <button type="button" data-nav="shop" id="nav-btn-shop" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
+          Build Box
+        </button>
+        <button type="button" data-nav="orders" id="nav-btn-orders" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef] flex items-center gap-1.5">
+          <span>Orders</span>
+          <span id="nav-orders-badge" class="hidden w-4 h-4 rounded-full bg-[#d4a359] text-white text-[9px] font-bold items-center justify-center">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Right: Account Sign In / Profile + Sound + Your Box Pill -->
+    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button id="account-btn" type="button" class="bg-white/95 hover:bg-[#fce7ef] border border-[#e2b4c2] rounded-full px-3 py-1.5 shadow-sm flex items-center gap-1.5 text-xs font-bold text-[#43242b] transition active:scale-95 cursor-pointer">
+        <span class="w-5 h-5 rounded-full bg-[#f8d7e4] border border-[#d4a359] flex items-center justify-center text-[10px]">👤</span>
+        <span id="account-btn-label" class="max-w-[92px] truncate">Sign In</span>
+      </button>
+
+      <button id="sound-toggle" type="button" aria-label="Toggle sound effects" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white border border-[#e3b5c3] text-[#43242b] flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer" title="Toggle Bakery Sound Effects">
+        <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="icon-sound-off" class="w-4 h-4 hidden text-[#a3727f]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+
+      <button type="button" data-nav="shop" id="top-box-pill" class="bg-white/95 hover:bg-[#fff6f9] border border-[#e2b4c2] rounded-full px-3 py-1.5 shadow-sm flex items-center gap-1.5 transition-transform cursor-pointer">
+        <span class="hidden sm:inline text-xs font-semibold text-[#5c353f]">Your box</span>
+        <span id="header-box-count" class="w-6 h-6 rounded-full bg-[#43242b] text-white text-xs font-bold flex items-center justify-center">
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Notification Toast Banner -->
+  <div id="toast-banner" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+    <div class="bg-[#43242b] text-[#fff8fa] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-lg border border-[#d4a359] flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Your box is full!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 1: BOUTIQUE STOREFRONT HOME PAGE
+       ========================================================================= -->
+  <div id="view-home" class="view-section w-full flex-1 overflow-y-auto pt-2 md:pt-16 pb-10 px-4 sm:px-8">
+    <div class="max-w-[1160px] mx-auto space-y-6">
+      <!-- Editorial Hero Banner -->
+      <div class="hero-card-glow rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative overflow-hidden">
+        <div class="lg:col-span-7 space-y-4 z-10">
+          <div class="inline-flex items-center gap-2 bg-[#fff9fb] border border-[#e3b5c3] rounded-full px-3.5 py-1 text-xs font-bold text-[#874756]">
+            <span>🎀</span>
+            <span>Small-Batch Parisian &amp; NY Bakery · Baked Warm Hourly</span>
+          </div>
+          <h1 class="font-display font-bold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[#3d1f26]">
+            Hand-packed boxes,<br/>
+            <span class="italic font-medium text-[#9e4f65]">warm from our pink counter.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#663b45] max-w-xl leading-relaxed">
+            Step up to our curved glass display case, drag your favorite thick New York cookies and laminated Viennoiserie into a wax-lined box, and drizzle warm cream cheese frosting or pistachio cream right on top.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" data-nav="shop" class="bg-[#43242b] hover:bg-[#5b313a] active:scale-95 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-lg transition flex items-center gap-2 cursor-pointer">
+              <span>Step Up to the Display Case</span>
+              <span class="text-[#f7a8be]">→</span>
+            </button>
+            <button type="button" id="hero-join-club-btn" class="bg-white/95 hover:bg-[#fce7ef] active:scale-95 text-[#43242b] border border-[#d4a359] font-bold text-sm px-5 py-3.5 rounded-full shadow-xs transition cursor-pointer">
+              Join Sweet Club (10% Off) ✨
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Signature Box Preview Card -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="bakery-box-shell w-full max-w-[360px] rotate-1 hover:rotate-0 transition-transform">
+            <div class="wax-paper-liner p-4 text-center space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9e6b43]">Today's 12-Flavor Counter</div>
+              <div id="home-featured-grid" class="grid grid-cols-3 gap-2 py-1">
+                <!-- Populated with 3 signature baked sprites -->
+              </div>
+              <div class="bg-white/90 border border-[#e3b5c3] rounded-2xl p-2.5 flex items-center justify-between text-left">
+                <div>
+                  <div class="text-xs font-bold text-[#3d1f26]">6-Slot Custom Gift Box</div>
+                  <div class="text-[11px] text-[#7a4b56]">Mix 12 cookies &amp; pastries + 3 warm sauces</div>
+                </div>
+                <button type="button" data-nav="shop" class="bg-[#43242b] text-white text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">
+                  Build
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Storefront Experience Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white/88 border border-[#e6c2d0] rounded-3xl p-5 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">1</div>
+          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Browse 12 Signature Bakes</h3>
+          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Slide across our two-page glass display case to explore both flaky French pastries and chunky NY cookies.</p>
+        </div>
+        <div class="bg-white/88 border border-[#e6c2d0] rounded-3xl p-5 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">2</div>
+          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Drag, Drop &amp; Pour Glaze</h3>
+          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Pack up to 6 treats into your wax-lined box and tilt our porcelain pitchers to drizzle warm frosting or ganache.</p>
+        </div>
+        <div class="bg-white/88 border border-[#e6c2d0] rounded-3xl p-5 shadow-xs">
+          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">3</div>
+          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Schedule &amp; Track Pickup</h3>
+          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Pick your sweet moment on the flip-clock, slide to order, and watch your pink gift bag move from oven to counter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: INTERACTIVE DISPLAY CASE & COUNTERTOP BOX BUILDER
+       ========================================================================= -->
+  <div id="view-shop" class="view-section view-hidden flex-1 flex flex-col justify-between min-h-0">
+    <!-- 1. TOP HALF (~48dvh): WIDE CURVED GLASS PASTRY DISPLAY CASE WITH PAGINATION -->
+    <main class="top-showcase-zone w-full max-w-[1160px] mx-auto px-3 sm:px-8 md:px-14 pt-1 md:pt-12 pb-1 md:pb-2 flex flex-col justify-end shrink-0">
+      <section aria-label="Bakery Display Case" class="glass-case-outer case-warm-glow w-full h-full max-h-[45dvh] px-3 sm:px-10 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 flex flex-col justify-between relative">
+        <div class="glass-reflection"></div>
+
+        <!-- Top Filter & Page Indicator Strip Inside Glass Case -->
+        <div class="relative z-20 flex items-center justify-between gap-2 px-1 mb-0.5">
+          <div class="flex items-center gap-1 bg-white/85 border border-[#e3b5c3] rounded-full p-0.5 shadow-2xs">
+            <button type="button" data-filter="all" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#43242b] text-white cursor-pointer transition">All (12)</button>
+            <button type="button" data-filter="pastry" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#5c353f] hover:bg-[#fce7ef] cursor-pointer transition">Pastries (6)</button>
+            <button type="button" data-filter="cookie" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#5c353f] hover:bg-[#fce7ef] cursor-pointer transition">NY Cookies (6)</button>
+          </div>
+          <div id="case-page-indicator" class="bg-white/85 border border-[#e3b5c3] rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#5c353f]">
+            Tray 1 / 2
+          </div>
+        </div>
+
+        <!-- Left / Right Case Navigation Arrows (For >6 Flavors) -->
+        <button id="case-prev-btn" type="button" aria-label="Previous bakery tray" class="case-arrow-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#43242b] absolute left-1.5 sm:left-2.5 top-1/2 -translate-y-1/2 z-30 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="case-next-btn" type="button" aria-label="Next bakery tray" class="case-arrow-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#43242b] absolute right-1.5 sm:right-2.5 top-1/2 -translate-y-1/2 z-30 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Top Glass Shelf (3 Items) -->
+        <div class="relative z-10 flex-1 flex flex-col justify-end min-h-0">
+          <div id="shelf-top" class="grid grid-cols-3 gap-2 sm:gap-6 items-end pb-0.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+          <div class="glass-shelf w-full shrink-0"></div>
+        </div>
+
+        <!-- Bottom Glass Shelf (3 Items) -->
+        <div class="relative z-10 flex-1 flex flex-col justify-end min-h-0 mt-1 sm:mt-1.5">
+          <div id="shelf-bottom" class="grid grid-cols-3 gap-2 sm:gap-6 items-end pb-0.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+          <div class="glass-shelf w-full shrink-0"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. BOTTOM HALF (~52dvh): 3-COLUMN MARBLE COUNTERTOP (REGISTER | BAKERY BOX | PITCHERS) -->
+    <section aria-label="Bakery Countertop" class="bottom-counter-zone marble-counter w-full pt-2 sm:pt-3 pb-3 sm:pb-4 px-3 sm:px-6 lg:px-10 z-20 flex items-center shrink-0">
+      <div class="countertop-three-col w-full max-w-[1260px] mx-auto flex flex-col md:grid gap-3 md:gap-4 lg:gap-6 items-center">
+
+        <!-- LEFT COLUMN: VINTAGE PINK CASH REGISTER -->
+        <div class="hidden md:flex flex-col items-center justify-center md:justify-self-end order-1">
+          <div class="w-[185px] lg:w-[215px] flex flex-col items-center -rotate-2 transition-transform hover:rotate-0">
+            <!-- Glowing Price Marquee -->
+            <div class="register-marquee w-36 lg:w-44 py-1 px-2.5 rounded-xl text-center relative z-10 -mb-1.5">
+              <div id="register-total" class="font-mono-reg text-lg lg:text-2xl font-bold text-[#fff8ee] tracking-wider">
+                $0.00
+              </div>
+            </div>
+            <!-- Stem -->
+            <div class="w-10 h-2.5 bg-gradient-to-b from-[#b88644] to-[#e3be78] border-x border-[#7a5625]"></div>
+            <!-- Register Casing -->
+            <div class="register-body w-full rounded-t-3xl rounded-b-xl p-2.5 pt-2 relative">
+              <div class="mx-auto w-14 h-4 bg-[#f5e4ea] rounded-t-md border border-[#c9849b] flex items-center justify-center mb-1.5 shadow-inner">
+                <div class="w-9 h-2.5 bg-white border border-gray-200 rounded-xs text-[6px] font-mono text-gray-500 flex items-center justify-center">
+                  BUTTER DAYS
+                </div>
+              </div>
+              <div id="register-keys" class="grid grid-cols-5 gap-1 px-1.5 py-1.5 bg-[#d9859f]/45 rounded-xl border border-[#f5c6d4]">
+                <!-- Populated by JS -->
+              </div>
+              <div class="mt-2 h-4 bg-[#df8ea7] rounded-md border-t border-[#f8d0dc] flex items-center justify-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#f5d58c] to-[#9e7332] border border-[#6e4d1c]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN: 6-SLOT BAKERY BOX + CHECKOUT BAR -->
+        <div class="flex flex-col items-center justify-center w-full max-w-[360px] lg:max-w-[400px] order-2">
+          <div id="bakery-box" class="bakery-box-shell w-full">
+            <div class="wax-paper-liner p-2 sm:p-2.5">
+              <!-- Subtle Butter Days Wax Paper Watermark -->
+              <div class="absolute inset-0 pointer-events-none opacity-25 flex flex-wrap items-center justify-around gap-3 p-2 overflow-hidden">
+                <span class="font-display italic font-bold text-xs text-[#9e6b43] -rotate-12">Butter Days</span>
+                <span class="font-display italic font-bold text-xs text-[#9e6b43] rotate-6">Butter Days</span>
+                <span class="font-display italic font-bold text-xs text-[#9e6b43] -rotate-6">Butter Days</span>
+                <span class="font-display italic font-bold text-xs text-[#9e6b43] rotate-12">Butter Days</span>
+              </div>
+
+              <!-- 6 Pastry Drop Slots (3x2 Grid) -->
+              <div id="box-slots-grid" class="grid grid-cols-3 gap-1.5 sm:gap-2 relative z-10">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Bottom Checkout Pill Bar -->
+          <div class="mt-2 w-full bg-[#fdf6e7]/95 border border-[#dfc5a2] rounded-full p-1 pl-3.5 shadow-md flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#43242b]">
+              <span id="box-fraction" class="text-[#8c584c]">0 / 6</span>
+              <span class="text-[#d6bfa2]">|</span>
+              <span id="bar-total" class="font-mono-reg text-xs sm:text-sm">$0.00</span>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button id="clear-box-btn" type="button" class="hidden text-[11px] font-semibold text-[#8c584c] hover:text-[#43242b] px-2 py-1 rounded-full transition cursor-pointer">
+                Clear
+              </button>
+              <button id="checkout-btn" type="button" disabled class="bg-[#43242b] disabled:bg-[#a88b93] disabled:cursor-not-allowed hover:bg-[#5c323c] active:scale-95 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm transition flex items-center gap-1 cursor-pointer">
+                <span>Checkout</span>
+                <span class="text-[#f7a8be]">♥</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 3 PORCELAIN DIPPING SAUCE PITCHERS -->
+        <div class="flex flex-col items-center justify-center md:justify-self-start order-3">
+          <div id="sauces-container" class="grid grid-cols-3 gap-2 sm:gap-2.5 w-full max-w-[290px] lg:max-w-[315px]">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: LIVE ORDER TRACKING & CUSTOMER ORDER HISTORY
+       ========================================================================= -->
+  <div id="view-orders" class="view-section view-hidden w-full flex-1 overflow-y-auto pt-4 md:pt-18 pb-10 px-4 sm:px-8">
+    <div class="max-w-[920px] mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#3d1f26]">Your Bakery Orders</h2>
+          <p class="text-xs sm:text-sm text-[#6e424c]">Live kitchen prep tracker &amp; past sweet moments</p>
+        </div>
+        <button type="button" data-nav="shop" class="bg-[#43242b] hover:bg-[#5b313a] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm cursor-pointer">
+          + Pack Another Box
+        </button>
+      </div>
+
+      <div id="orders-list-container" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CUSTOMER SIGN UP / SIGN IN & SWEET CLUB ACCOUNT MODAL
+       ========================================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-[#e8b6c8]/55 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="editorial-checkout-card w-full max-w-[430px] rounded-[28px] p-6 sm:p-7 relative text-[#43242b]">
+      <button id="close-auth-modal-btn" type="button" aria-label="Close account modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#e8d5e0]/85 hover:bg-[#dcbdd0] text-[#5b313a] flex items-center justify-center text-sm font-bold cursor-pointer">
+        ×
+      </button>
+
+      <!-- Signed Out Form (Toggle Sign Up / Sign In) -->
+      <div id="auth-form-view">
+        <div class="inline-flex items-center gap-1.5 bg-[#fce7ef] border border-[#d4a359] rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#874756] mb-2">
+          <span>🎀</span>
+          <span>Butter Days Sweet Club</span>
+        </div>
+        <h3 id="auth-modal-title" class="font-display font-bold text-2xl text-[#3d1f26]">
+          Create your bakery pass
+        </h3>
+        <p class="text-xs text-[#6e424c] mt-1 mb-4">
+          Save your custom box orders, earn 10% Sweet Club member perks, and skip the counter line.
+        </p>
+
+        <!-- Mode Switcher -->
+        <div class="grid grid-cols-2 bg-[#f4dce6] p-1 rounded-full mb-4">
+          <button type="button" id="tab-signup" class="py-1.5 rounded-full text-xs font-bold bg-[#43242b] text-white transition cursor-pointer">Sign Up</button>
+          <button type="button" id="tab-signin" class="py-1.5 rounded-full text-xs font-bold text-[#5b313a] transition cursor-pointer">Sign In</button>
+        </div>
+
+        <form id="auth-form" class="space-y-3">
+          <div id="auth-name-group">
+            <label class="block text-[11px] font-bold text-[#5b313a] mb-1">Full Name</label>
+            <input id="auth-name-input" type="text" placeholder="e.g. Camille Laurent" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5b313a] mb-1">Email Address</label>
+            <input id="auth-email-input" type="email" required placeholder="camille@butterdays.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5b313a] mb-1">Phone for Pickup SMS</label>
+            <input id="auth-phone-input" type="tel" placeholder="+63 917 555 0192" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
+          </div>
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-full bg-[#43242b] hover:bg-[#5b313a] active:scale-98 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer mt-1">
+            Join Sweet Club &amp; Unlock 10% Off ✨
+          </button>
+        </form>
+      </div>
+
+      <!-- Signed In Profile Summary -->
+      <div id="auth-profile-view" class="hidden space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-[#fce7ef] border-2 border-[#d4a359] flex items-center justify-center font-display font-bold text-lg text-[#43242b]" id="profile-avatar-initials">
+            CL
+          </div>
+          <div>
+            <h3 id="profile-display-name" class="font-display font-bold text-xl text-[#3d1f26]">Camille Laurent</h3>
+            <p id="profile-display-email" class="text-xs text-[#6e424c]">camille@butterdays.com</p>
+          </div>
+        </div>
+
+        <div class="bg-white/85 border border-[#e3b5c3] rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#9e6b43]">Sweet Club Tier</div>
+            <div class="text-sm font-bold text-[#3d1f26]">Rose Gold Member (10% Off)</div>
+          </div>
+          <span class="text-xl">👑</span>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" id="profile-view-orders-btn" class="flex-1 py-2.5 rounded-full bg-[#43242b] text-white text-xs font-bold cursor-pointer">
+            View My Orders
+          </button>
+          <button type="button" id="auth-signout-btn" class="px-4 py-2.5 rounded-full bg-white border border-[#dfb6c6] text-[#6e424c] text-xs font-bold cursor-pointer">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BESPOKE EDITORIAL CHECKOUT MODAL ("Good things come in pink.") -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 bg-[#e8b6c8]/55 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
+    <div class="editorial-checkout-card w-full max-w-[780px] rounded-[28px] sm:rounded-[34px] p-5 sm:p-8 relative text-[#43242b] overflow-y-auto max-h-[94dvh]">
+      
+      <!-- Top-Right Close Circle Button -->
+      <button id="close-modal-btn" type="button" aria-label="Close checkout" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e8d5e0]/85 hover:bg-[#dcbdd0] text-[#5b313a] flex items-center justify-center text-sm font-bold transition active:scale-95 cursor-pointer z-20">
+        ×
+      </button>
+
+      <!-- Two-Column Asymmetric Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7 items-center">
+        
+        <!-- LEFT COLUMN: 3D Pink Gift Bag with Burgundy Ribbon Bow -->
+        <div class="md:col-span-5 flex flex-col items-center justify-center pt-2 md:pt-4">
+          <div class="w-48 sm:w-60 md:w-full max-w-[250px] drop-shadow-[0_22px_26px_rgba(92,38,58,0.22)]">
+            <svg viewBox="0 0 260 320" class="w-full h-auto overflow-visible">
+              <defs>
+                <linearGradient id="bagFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f9d8e4"/>
+                  <stop offset="55%" stop-color="#f3c1d3"/>
+                  <stop offset="100%" stop-color="#e5a6bd"/>
+                </linearGradient>
+                <linearGradient id="bagSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#df9cb5"/>
+                  <stop offset="100%" stop-color="#c47a96"/>
+                </linearGradient>
+                <linearGradient id="bagInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#b96d89"/>
+                  <stop offset="100%" stop-color="#8d4661"/>
+                </linearGradient>
+                <linearGradient id="ribbonBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9b1c3c"/>
+                  <stop offset="50%" stop-color="#6e0d25"/>
+                  <stop offset="100%" stop-color="#470515"/>
+                </linearGradient>
+                <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#c93b5b"/>
+                  <stop offset="100%" stop-color="#78102a"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Soft Floor Contact Shadow -->
+              <ellipse cx="132" cy="296" rx="92" ry="14" fill="rgba(95, 42, 62, 0.2)"/>
+
+              <!-- Back Cord Handle -->
+              <path d="M 106 105 C 102 36, 178 32, 182 100" fill="none" stroke="#d18da7" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Bag Interior Opening -->
+              <polygon points="52,102 84,88 214,92 192,108" fill="url(#bagInsideGrad)"/>
+
+              <!-- Left Side Gusset Fold -->
+              <polygon points="52,102 84,88 84,274 52,292" fill="url(#bagSideGrad)"/>
+              <polyline points="52,102 68,188 52,292" fill="none" stroke="rgba(130, 58, 86, 0.35)" stroke-width="1.5"/>
+
+              <!-- Front Pink Bag Panel -->
+              <polygon points="84,88 214,92 214,276 84,294" fill="url(#bagFrontGrad)" stroke="#fce7ef" stroke-width="1"/>
+
+              <!-- Front Cord Handle -->
+              <path d="M 118 114 C 114 42, 188 40, 192 112" fill="none" stroke="#eab0c6" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M 118 114 C 114 42, 188 40, 192 112" fill="none" stroke="#fff4f8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="118" cy="115" r="3" fill="#9c526e"/>
+              <circle cx="192" cy="113" r="3" fill="#9c526e"/>
+
+              <!-- Gold-Trimmed Oval Bakery Crest Emblem -->
+              <g transform="translate(150, 192) rotate(-2)">
+                <ellipse cx="0" cy="0" rx="44" ry="30" fill="#fdf6e7" stroke="#d4a359" stroke-width="2.2"/>
+                <ellipse cx="0" cy="0" rx="40" ry="26" fill="none" stroke="#e4c284" stroke-width="0.8"/>
+                <text x="0" y="-3" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="18" fill="#7c1832">Butter</text>
+                <text x="0" y="13" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="16" fill="#7c1832">Days</text>
+                <text x="0" y="21" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="4.5" letter-spacing="1.5" fill="#9e6b43">BAKERY</text>
+              </g>
+
+              <!-- Croissant Stamp Icon in Bottom-Right Bag Corner -->
+              <g transform="translate(194, 256) rotate(-12) scale(0.65)" opacity="0.55">
+                <path d="M-16,4 C-16,-8 16,-8 16,4 C12,10 -12,10 -16,4 Z" fill="none" stroke="#a65270" stroke-width="2.2"/>
+                <path d="M-8,-4 L-6,8 M0,-5 L0,9 M8,-4 L6,8" stroke="#a65270" stroke-width="1.8"/>
+              </g>
+
+              <!-- Lush Burgundy Satin Ribbon Bow Tied on Left Handle -->
+              <g transform="translate(115, 114)">
+                <!-- Left Hanging Ribbon Tail -->
+                <path d="M -4 4 C -16 32, -26 58, -32 82 L -20 76 L -14 86 C -8 60, -2 34, 2 8 Z" fill="url(#ribbonBurgundy)"/>
+                <!-- Right Hanging Ribbon Tail -->
+                <path d="M 4 4 C 12 30, 18 54, 22 76 L 13 70 L 6 79 C 2 55, -1 30, -2 8 Z" fill="url(#ribbonHighlight)"/>
+                <!-- Left Satin Loop -->
+                <path d="M -2 0 C -26 -24, -48 -10, -38 10 C -30 22, -10 12, -2 3 Z" fill="url(#ribbonHighlight)" stroke="#470515" stroke-width="0.6"/>
+                <path d="M -6 1 C -22 -12, -34 -4, -28 6" fill="none" stroke="#e05c7a" stroke-width="1.4" opacity="0.65"/>
+                <!-- Right Satin Loop -->
+                <path d="M 2 0 C 24 -22, 46 -8, 36 12 C 28 22, 10 12, 2 3 Z" fill="url(#ribbonBurgundy)" stroke="#470515" stroke-width="0.6"/>
+                <path d="M 6 1 C 20 -10, 32 -2, 26 7" fill="none" stroke="#e05c7a" stroke-width="1.4" opacity="0.55"/>
+                <!-- Center Ribbon Knot -->
+                <rect x="-7" y="-6" width="14" height="13" rx="4" fill="url(#ribbonHighlight)" stroke="#470515" stroke-width="0.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Editorial Header, Itemized Box Rows, Flip-Clock & Slide-to-Order -->
+        <div class="md:col-span-7 flex flex-col justify-between">
+          <!-- Editorial Stacked Headline -->
+          <div class="mb-3 sm:mb-4 pr-8">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl leading-[1.08] tracking-tight text-[#3d1f26]">
+              Good things<br/>
+              <span class="font-normal text-[#4b2730]">come in pink.</span>
+            </h2>
+          </div>
+
+          <!-- Itemized Pastry List with Individual Remove Buttons -->
+          <div id="receipt-items" class="divide-y divide-[#e4c7d3] border-b border-[#e4c7d3] max-h-[190px] overflow-y-auto pr-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Your Total Row -->
+          <div class="flex items-center justify-between py-3">
+            <span class="text-xs sm:text-sm font-medium text-[#7b5260]">Your total</span>
+            <span id="receipt-total-amount" class="font-mono-reg text-base sm:text-lg font-bold text-[#3d1f26]">
+              $0.00
+            </span>
+          </div>
+
+          <!-- Pickup Time Flip-Clock Scheduler & Slide-to-Confirm -->
+          <div id="pickup-scheduler-section" class="mt-1">
+            <div class="text-center text-xs sm:text-sm font-semibold text-[#4b2730] mb-2.5">
+              When's your sweet moment?
+            </div>
+
+            <!-- Retro Pink & Cream Flip-Clock ("BUTTER DAYS") -->
+            <div class="flex items-center justify-center gap-3 mb-2">
+              <button id="time-prev-btn" type="button" aria-label="Earlier pickup time" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#dfb6c6] text-[#5b313a] flex items-center justify-center text-xs font-bold shadow-2xs transition active:scale-90 cursor-pointer">
+                ‹
+              </button>
+
+              <div class="flip-clock-shell px-4 pt-2 pb-2.5 w-[176px] sm:w-[192px] flex flex-col items-center">
+                <span class="text-[7px] uppercase tracking-[0.22em] font-bold text-[#6e3545] mb-1">
+                  Fresh Pickup
+                </span>
+                <div class="flip-digit-window w-full py-1.5 px-2.5 flex items-center justify-center gap-1">
+                  <span id="flip-clock-time" class="font-mono-reg text-xl sm:text-2xl font-bold text-[#fff9f2] tracking-wider">
+                    10:30
+                  </span>
+                  <span id="flip-clock-ampm" class="text-[9px] font-bold text-[#f3c1d3] self-end mb-1">
+                    AM
+                  </span>
+                </div>
+                <span class="font-display font-bold text-[10px] tracking-[0.18em] text-[#5c2836] mt-1.5">
+                  BUTTER DAYS
+                </span>
+              </div>
+
+              <button id="time-next-btn" type="button" aria-label="Later pickup time" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#dfb6c6] text-[#5b313a] flex items-center justify-center text-xs font-bold shadow-2xs transition active:scale-90 cursor-pointer">
+                ›
+              </button>
+            </div>
+
+            <div class="text-center text-[11px] font-medium text-[#7b5260] mb-3">
+              Pickup · <span id="pickup-label-text" class="font-semibold text-[#4b2730]">Today · 10:30 AM</span>
+            </div>
+
+            <!-- Tactile Slide-to-Confirm Pill Slider -->
+            <div id="slide-track" class="slide-pill-track w-full h-11 sm:h-12 rounded-full p-1 flex items-center justify-center select-none">
+              <div id="slide-fill" class="absolute left-0 top-0 bottom-0 bg-[#9b4d67]/35 rounded-full pointer-events-none" style="width: 44px;"></div>
+              <span id="slide-prompt" class="text-xs sm:text-sm font-semibold text-white/95 tracking-wide pointer-events-none z-10 pl-6">
+                Slide to place order →
+              </span>
+              <div id="slide-thumb" class="slide-pill-thumb w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#5b313a] font-bold text-sm absolute left-1 z-20">
+                ♥
+              </div>
+            </div>
+
+            <div class="text-center text-[10px] text-[#8d6473] mt-2">
+              Free box &amp; ribbon · Pay at counter
+            </div>
+          </div>
+
+          <!-- Order Confirmed Celebration Panel (Shown after sliding to confirm) -->
+          <div id="order-confirmed-panel" class="hidden flex-col items-center text-center bg-white/75 border border-[#e6c2d0] rounded-2xl p-4 mt-1">
+            <div class="w-10 h-10 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center text-lg mb-2 shadow-xs">
+              🎀
+            </div>
+            <h3 class="font-display italic font-bold text-xl text-[#3d1f26]">
+              Your pink bag is being packed!
+            </h3>
+            <p id="confirmed-pickup-summary" class="text-xs text-[#6e424c] mt-1 mb-3">
+              Order #1042 ready for pickup Today at 10:30 AM.
+            </p>
+            <div class="grid grid-cols-2 gap-2 w-full">
+              <button id="track-order-now-btn" type="button" class="py-2.5 rounded-full bg-white hover:bg-[#fce7ef] border border-[#d4a359] text-[#43242b] font-semibold text-xs shadow-xs transition cursor-pointer">
+                Track Order 📍
+              </button>
+              <button id="start-new-box-btn" type="button" class="py-2.5 rounded-full bg-[#43242b] hover:bg-[#5b313a] active:scale-98 text-white font-semibold text-xs shadow-md transition cursor-pointer">
+                Pack New Box ✨
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * BUTTER DAYS — Full End-to-End Boutique Bakery Storefront
+     * Architecture:
+     * 1. SoundEngine: Synthesizes crisp Web Audio API sound effects (pop, plop, viscous pour, remove, cash register chime).
+     * 2. 12-Item Catalog & 3D Flat-Bottom Plate Display + Top-Down Box Generator (6 French Pastries + 6 NY Gourmet Cookies).
+     * 3. Multi-View Storefront Router (Home Landing Page, Paginated Display Case & Box Builder, Live Order Tracker).
+     * 4. Customer Account & Sweet Club Rewards (Sign Up / Sign In with automatic 10% member discount).
+     * 5. Unified Pointer Drag-and-Drop + Click-to-Fly + Pour Physics + Editorial Slide-to-Order Checkout.
+     */
+
+    // ==========================================
+    // 1. WEB AUDIO SOUND SYNTHESIZER
+    // ==========================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playPickup() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+
+      playDrop() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+
+        const chime = this.ctx.createOscillator();
+        const chimeGain = this.ctx.createGain();
+        chime.type = 'sine';
+        chime.frequency.setValueAtTime(880, now + 0.03);
+        chime.frequency.exponentialRampToValueAtTime(1174, now + 0.18);
+        chimeGain.gain.setValueAtTime(0.07, now + 0.03);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        chime.connect(chimeGain);
+        chimeGain.connect(this.ctx.destination);
+        chime.start(now + 0.03);
+        chime.stop(now + 0.2);
+      }
+
+      playPour() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const freqs = [290, 340, 315, 385, 355, 430, 410];
+        freqs.forEach((f, idx) => {
+          const t = now + idx * 0.11;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.24, t + 0.09);
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.11);
+        });
+      }
+
+      playRemove() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      playKeyClick() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(750, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+
+      playChaChing() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [987.77, 1318.51, 1567.98, 1975.53];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.075);
+          osc.stop(now + idx * 0.075 + 0.45);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // ==========================================
+    // 2. 3D FLAT-BOTTOM PLATE DISPLAY + TOP-DOWN BOX GENERATOR
+    // ==========================================
+    function createSeededRandom(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function valueNoise2D(x, y, seed) {
+      const xi = Math.floor(x);
+      const yi = Math.floor(y);
+      const xf = x - xi;
+      const yf = y - yi;
+      const hash = (ix, iy) => {
+        let n = (ix * 374761393 + iy * 668265263 + seed * 1442695041) | 0;
+        n = (n ^ (n >> 13)) * 1274126177;
+        return ((n ^ (n >> 16)) >>> 0) / 4294967296;
+      };
+      const u = xf * xf * (3 - 2 * xf);
+      const v = yf * yf * (3 - 2 * yf);
+      const a = hash(xi, yi);
+      const b = hash(xi + 1, yi);
+      const c = hash(xi, yi + 1);
+      const d = hash(xi + 1, yi + 1);
+      return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+    }
+
+    function fbm2D(x, y, seed) {
+      return (
+        0.55 * valueNoise2D(x, y, seed) +
+        0.30 * valueNoise2D(x * 2.15, y * 2.15, seed + 17) +
+        0.15 * valueNoise2D(x * 4.4, y * 4.4, seed + 43)
+      );
+    }
+
+    // Renders a single 3D heightmap-shaded bakery piece (flat-bottomed for plates OR round top-down for box)
+    function renderBakedItemCanvas(type, seed, isFlatBottom = false) {
+      const size = 220;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = size / 2;
+      const cy = isFlatBottom ? size * 0.56 : size / 2;
+      const rx = isFlatBottom ? 82 : 84;
+      const ry = isFlatBottom ? 66 : 80;
+      const rand = createSeededRandom(seed);
+
+      const palettes = {
+        'cinnamon-roll': {
+          hi: [248, 198, 132], mid: [198, 118, 52], rim: [122, 54, 16], crack: [64, 22, 6]
+        },
+        'classic-og': {
+          hi: [248, 208, 140], mid: [204, 134, 62], rim: [132, 68, 20], crack: [72, 32, 8]
+        },
+        'butter-croissant': {
+          hi: [252, 206, 126], mid: [214, 134, 46], rim: [142, 68, 14], crack: [82, 34, 6]
+        },
+        'cardamom-knot': {
+          hi: [244, 194, 124], mid: [194, 118, 48], rim: [120, 56, 16], crack: [66, 26, 6]
+        },
+        'strawberry-danish': {
+          hi: [250, 204, 132], mid: [212, 136, 52], rim: [140, 68, 18], crack: [78, 32, 6]
+        },
+        'chocolate-babka': {
+          hi: [236, 178, 112], mid: [176, 102, 42], rim: [96, 42, 14], crack: [36, 12, 5]
+        },
+        'blackout-cookie': {
+          hi: [126, 78, 58], mid: [66, 34, 22], rim: [36, 15, 9], crack: [16, 5, 2]
+        },
+        'red-velvet-cookie': {
+          hi: [224, 64, 86], mid: [152, 22, 38], rim: [96, 10, 22], crack: [52, 4, 10]
+        },
+        'bday-bomb': {
+          hi: [254, 224, 158], mid: [226, 164, 78], rim: [168, 104, 34], crack: [110, 62, 16]
+        },
+        'biscoff-crunch': {
+          hi: [242, 188, 116], mid: [196, 126, 54], rim: [138, 76, 24], crack: [84, 42, 10]
+        },
+        'carapretz-cookie': {
+          hi: [248, 198, 124], mid: [206, 134, 54], rim: [144, 80, 22], crack: [88, 44, 10]
+        },
+        'uji-matcha': {
+          hi: [168, 198, 104], mid: [108, 142, 54], rim: [66, 94, 28], crack: [38, 58, 14]
+        }
+      };
+      const pal = palettes[type] || palettes['classic-og'];
+
+      const img = ctx.createImageData(size, size);
+      const data = img.data;
+      const heightMap = new Float32Array(size * size);
+      const alphaMap = new Float32Array(size * size);
+
+      const lx = -0.52, ly = -0.68, lz = 0.52;
+      const flatBottomY = cy + ry * 0.68;
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const idx = y * size + x;
+          const dx = x - cx;
+          const dy = y - cy;
+          const angle = Math.atan2(dy, dx);
+
+          let nx = dx / rx;
+          let ny = dy / ry;
+          if (type === 'butter-croissant') {
+            nx = dx / (rx * 1.14);
+            ny = (dy + 0.16 * (dx * dx) / rx) / (ry * 0.72);
+          }
+
+          // Subtle organic baked rim (eliminates pointy star-like spikes)
+          const edgeNoise =
+            0.025 * Math.sin(angle * 4 + seed) +
+            0.018 * Math.cos(angle * 7 - seed * 1.4) +
+            0.038 * (fbm2D(x * 0.045, y * 0.045, seed) - 0.5);
+
+          let dist = Math.sqrt(nx * nx + ny * ny) + edgeNoise;
+
+          // Flat bottom cut so the item rests solidly on the ceramic plate
+          if (isFlatBottom && y > flatBottomY - 10) {
+            const bottomFactor = (y - (flatBottomY - 10)) / 12;
+            dist = Math.max(dist, 0.85 + bottomFactor * 0.22);
+          }
+
+          if (dist > 1.02) {
+            alphaMap[idx] = 0;
+            continue;
+          }
+
+          const edgeAlpha = dist > 0.96 ? Math.max(0, 1 - (dist - 0.96) / 0.06) : 1;
+          alphaMap[idx] = edgeAlpha;
+
+          const dome = Math.sqrt(Math.max(0, 1 - Math.min(1, dist * dist)));
+          const crag = fbm2D(x * 0.075, y * 0.075, seed + 5);
+          const fineCrumb = valueNoise2D(x * 0.36, y * 0.36, seed + 91);
+
+          let ridgeVal = 0;
+          if (type === 'cinnamon-roll') {
+            const r = Math.sqrt(nx * nx + ny * ny) * 18;
+            ridgeVal = 0.22 * Math.sin(r - angle * 1.0);
+          } else if (type === 'butter-croissant') {
+            ridgeVal = 0.24 * Math.sin(nx * 14 + ny * 2.5);
+          } else if (type === 'cardamom-knot' || type === 'chocolate-babka') {
+            ridgeVal = 0.24 * Math.sin((nx + ny) * 11 + Math.sin(nx * 5) * 2);
+          } else {
+            const fissureNoise = Math.abs(fbm2D(x * 0.06, y * 0.06, seed + 29) - 0.49);
+            ridgeVal = fissureNoise < 0.045 ? -0.26 * (1 - fissureNoise / 0.045) : 0;
+          }
+
+          heightMap[idx] = dome * 0.68 + crag * 0.24 + fineCrumb * 0.07 + ridgeVal;
+        }
+      }
+
+      for (let y = 1; y < size - 1; y++) {
+        for (let x = 1; x < size - 1; x++) {
+          const idx = y * size + x;
+          const a = alphaMap[idx];
+          if (a <= 0) continue;
+
+          const h = heightMap[idx];
+          const hx = (heightMap[idx + 1] - heightMap[idx - 1]) * 18.0;
+          const hy = (heightMap[idx + size] - heightMap[idx - size]) * 18.0;
+          const invLen = 1 / Math.sqrt(hx * hx + hy * hy + 1);
+          const nx = -hx * invLen;
+          const ny = -hy * invLen;
+          const nz = invLen;
+
+          const diff = Math.max(0.12, nx * lx + ny * ly + nz * lz);
+          const spec = Math.pow(Math.max(0, nz * 0.86 - ny * 0.35 - nx * 0.25), 14) * 0.24;
+
+          const dx = (x - cx) / rx;
+          const dy = (y - cy) / ry;
+          const radial = Math.min(1, Math.sqrt(dx * dx + dy * dy));
+          const isBottomCrust = isFlatBottom && y > flatBottomY - 6;
+          const crackFactor = h < 0.30 ? Math.min(1, (0.30 - h) * 4.0) : 0;
+
+          let r, g, b;
+          if (isBottomCrust) {
+            r = pal.rim[0] * 0.88;
+            g = pal.rim[1] * 0.84;
+            b = pal.rim[2] * 0.80;
+          } else if (radial > 0.72) {
+            const t = (radial - 0.72) / 0.28;
+            r = pal.mid[0] * (1 - t) + pal.rim[0] * t;
+            g = pal.mid[1] * (1 - t) + pal.rim[1] * t;
+            b = pal.mid[2] * (1 - t) + pal.rim[2] * t;
+          } else {
+            const t = Math.min(1, Math.max(0, (h - 0.34) / 0.56));
+            r = pal.mid[0] * (1 - t) + pal.hi[0] * t;
+            g = pal.mid[1] * (1 - t) + pal.hi[1] * t;
+            b = pal.mid[2] * (1 - t) + pal.hi[2] * t;
+          }
+
+          if (type === 'chocolate-babka') {
+            const swirl = Math.sin((dx + dy) * 11 + Math.sin(dx * 5) * 2);
+            if (swirl < -0.15) {
+              r = 46; g = 20; b = 12;
+            }
+          }
+
+          r = r * (1 - crackFactor) + pal.crack[0] * crackFactor;
+          g = g * (1 - crackFactor) + pal.crack[1] * crackFactor;
+          b = b * (1 - crackFactor) + pal.crack[2] * crackFactor;
+
+          const shade = 0.52 + diff * 0.68;
+          const p = idx * 4;
+          data[p] = Math.min(255, Math.max(0, r * shade + spec * 255));
+          data[p + 1] = Math.min(255, Math.max(0, g * shade + spec * 235));
+          data[p + 2] = Math.min(255, Math.max(0, b * shade + spec * 210));
+          data[p + 3] = Math.round(a * 255);
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+
+      // Specialty Toppings & Glossy Bakery Glazes
+      if (type === 'classic-og' || type === 'blackout-cookie' || type === 'red-velvet-cookie' || type === 'uji-matcha') {
+        const isWhite = type === 'red-velvet-cookie' || type === 'uji-matcha';
+        const drawChunk = (x, y, cw, ch, rot, isNut = false) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.fillStyle = 'rgba(22, 6, 1, 0.45)';
+          ctx.beginPath();
+          ctx.ellipse(2, 3, cw * 0.58, ch * 0.54, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const g = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+          if (isNut) {
+            g.addColorStop(0, '#e3b278');
+            g.addColorStop(0.6, '#b0743c');
+            g.addColorStop(1, '#683a12');
+          } else if (isWhite) {
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.6, '#f6ebd4');
+            g.addColorStop(1, '#d8c39c');
+          } else {
+            g.addColorStop(0, '#5a2c1b');
+            g.addColorStop(0.5, '#291008');
+            g.addColorStop(1, '#0e0301');
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 5);
+          ctx.fill();
+
+          ctx.strokeStyle = isWhite ? 'rgba(255,255,255,0.95)' : 'rgba(235,185,158,0.85)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-cw * 0.3, -ch * 0.25);
+          ctx.lineTo(cw * 0.25, -ch * 0.3);
+          ctx.stroke();
+          ctx.restore();
+        };
+        if (type === 'classic-og') {
+          drawChunk(cx - 34, cy - 18, 22, 16, 0.3, true);
+          drawChunk(cx + 36, cy - 12, 22, 16, -0.35, true);
+        }
+        drawChunk(cx - 10, cy - 26, 26, 19, -0.2);
+        drawChunk(cx - 28, cy + 8, 28, 20, 0.22);
+        drawChunk(cx + 16, cy + 6, 26, 20, -0.15);
+        drawChunk(cx + 12, cy + 30, 26, 18, -0.25);
+      } else if (type === 'bday-bomb') {
+        const colors = ['#ff4d79', '#38bdf8', '#facc15', '#4ade80', '#c084fc'];
+        for (let i = 0; i < 24; i++) {
+          const sx = cx + (rand() - 0.5) * 105;
+          const sy = cy + (rand() - 0.5) * 78;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(rand() * Math.PI);
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.beginPath();
+          ctx.roundRect(-5, -2, 10, 4, 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (type === 'biscoff-crunch') {
+        ctx.save();
+        ctx.translate(cx, cy - 2);
+        ctx.rotate(-0.18);
+        ctx.fillStyle = 'rgba(42, 16, 4, 0.45)';
+        ctx.beginPath();
+        ctx.roundRect(-24, -15, 52, 34, 5);
+        ctx.fill();
+        const bg = ctx.createLinearGradient(-26, -17, 26, 17);
+        bg.addColorStop(0, '#dd883c');
+        bg.addColorStop(1, '#944810');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(-26, -17, 52, 34, 5);
+        ctx.fill();
+        ctx.strokeStyle = '#f6be7a';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(-22, -13, 44, 26);
+        ctx.restore();
+      } else if (type === 'carapretz-cookie') {
+        [[-22, -10, -0.2], [20, -6, 0.25], [-2, 16, 0.1]].forEach(([px, py, rot]) => {
+          ctx.save();
+          ctx.translate(cx + px, cy + py);
+          ctx.rotate(rot);
+          ctx.strokeStyle = '#7c3910';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.ellipse(-5, 0, 8, 6, 0, 0, Math.PI * 2);
+          ctx.ellipse(5, 0, 8, 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#c87228';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+      } else if (type === 'strawberry-danish') {
+        ctx.save();
+        ctx.fillStyle = '#fff5d6';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - 4, 44, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const drawBerry = (bx, by, rot) => {
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(rot);
+          const sg = ctx.createRadialGradient(-4, -6, 2, 0, 0, 24);
+          sg.addColorStop(0, '#ff6b81');
+          sg.addColorStop(0.55, '#d91636');
+          sg.addColorStop(1, '#7a0619');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.moveTo(0, -18);
+          ctx.bezierCurveTo(18, -16, 20, 12, 0, 20);
+          ctx.bezierCurveTo(-20, 12, -18, -16, 0, -18);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(-4, -5, 6, Math.PI * 1.1, Math.PI * 1.6);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawBerry(cx - 12, cy - 4, -0.2);
+        drawBerry(cx + 13, cy - 3, 0.25);
+        ctx.restore();
+      } else if (type === 'cinnamon-roll') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 250, 242, 0.88)';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - 38, cy - 18);
+        ctx.bezierCurveTo(cx - 10, cy - 36, cx + 14, cy + 8, cx + 38, cy - 12);
+        ctx.moveTo(cx - 32, cy + 8);
+        ctx.bezierCurveTo(cx - 4, cy - 12, cx + 18, cy + 28, cx + 34, cy + 12);
+        ctx.stroke();
+        ctx.restore();
+      } else if (type === 'cardamom-knot') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        for (let i = 0; i < 18; i++) {
+          ctx.fillRect(cx + (rand() - 0.5) * 90, cy + (rand() - 0.5) * 65, 3.2, 3.2);
+        }
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
+    // Generates a single centered display plate graphic + single top-down box graphic using direct <img> tags
+    function buildBakerySprites(type, name, seed) {
+      const frontDataUrl = renderBakedItemCanvas(type, seed, true);
+      const topDownDataUrl = renderBakedItemCanvas(type, seed, false);
+
+      const shelfSvg = `
+        <div class="relative w-full h-full flex items-end justify-center pointer-events-none">
+          <div class="w-[72%] h-3 rounded-full bg-[#3a160c]/30 blur-[2px] absolute bottom-1"></div>
+          <img src="${frontDataUrl}" alt="${name}" draggable="false" class="w-[74%] h-[88%] object-contain drop-shadow-[0_6px_6px_rgba(58,22,12,0.42)] relative z-10"/>
+        </div>
+      `;
+
+      const boxSvg = `
+        <img src="${topDownDataUrl}" alt="${name}" draggable="false" class="w-full h-full object-contain drop-shadow-[0_7px_8px_rgba(58,22,12,0.42)] pointer-events-none select-none"/>
+      `;
+
+      return { shelfSvg, boxSvg };
+    }
+
+    const ITEM_SPECS = [
+      // Tray 1: Signature Artisanal Pastries & Classic Cookie
+      { id: 'cinnamon-roll', name: 'Cinnamon Roll', price: 5.00, category: 'pastry' },
+      { id: 'classic-og', name: 'Classic OG Cookie', price: 4.50, category: 'cookie' },
+      { id: 'butter-croissant', name: 'Butter Croissant', price: 4.50, category: 'pastry' },
+      { id: 'cardamom-knot', name: 'Cardamom Knot', price: 4.75, category: 'pastry' },
+      { id: 'strawberry-danish', name: 'Strawberry Danish', price: 5.50, category: 'pastry' },
+      { id: 'chocolate-babka', name: 'Chocolate Babka', price: 5.25, category: 'pastry' },
+      // Tray 2: Chunky New York Gourmet Cookies (>6 Flavors)
+      { id: 'blackout-cookie', name: 'Blackout Fudge', price: 5.25, category: 'cookie' },
+      { id: 'red-velvet-cookie', name: 'Red Velvet Cream', price: 5.25, category: 'cookie' },
+      { id: 'bday-bomb', name: 'Bday Sprinkle Bomb', price: 5.00, category: 'cookie' },
+      { id: 'biscoff-crunch', name: 'Biscoff Lotus Crunch', price: 5.50, category: 'cookie' },
+      { id: 'carapretz-cookie', name: 'Carapretz Salted', price: 5.50, category: 'cookie' },
+      { id: 'uji-matcha', name: 'Uji Matcha White Choc', price: 5.50, category: 'cookie' }
+    ];
+
+    const PASTRIES = ITEM_SPECS.map((spec, idx) => {
+      const sprites = buildBakerySprites(spec.id, spec.name, (idx + 1) * 137);
+      return {
+        ...spec,
+        shelfSvg: sprites.shelfSvg,
+        svg: sprites.boxSvg
+      };
+    });
+
+    const SAUCES = [
+      {
+        id: 'cream-cheese',
+        name: 'Cream cheese frosting',
+        shortName: 'Cream cheese',
+        price: 1.00,
+        streamColor: '#fffdf9',
+        streamHighlight: '#ffffff',
+        streamShadow: '#e6d8cc',
+        drizzleColor: '#fffdf8',
+        drizzleStroke: '#e2d2c3',
+        dotColor: '#f5e6d3',
+        svg: `
+          <svg viewBox="0 0 110 100" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="pitcherPink1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9d2df"/>
+                <stop offset="60%" stop-color="#e39bb2"/>
+                <stop offset="100%" stop-color="#c4758f"/>
+              </linearGradient>
+              <filter id="pShadow1" x="-20%" y="-20%" width="140%" height="145%">
+                <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#5a2636" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow1)">
+              <path d="M78,34 C98,30 102,66 76,68" fill="none" stroke="#d98da6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M78,34 C96,31 100,64 76,68" fill="none" stroke="#f7cada" stroke-width="3" stroke-linecap="round"/>
+              <path d="M16,24 L26,28 C20,45 20,76 34,86 L72,86 C86,76 86,45 78,28 L26,28 Z" fill="url(#pitcherPink1)"/>
+              <ellipse cx="52" cy="27" rx="28" ry="10" fill="#f5c4d4" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M27,27 C30,12 44,8 54,14 C62,8 75,14 77,27 C66,34 38,34 27,27 Z" fill="#ffffff"/>
+              <path d="M36,22 C44,16 56,16 66,23" fill="none" stroke="#e8dfd5" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 'choc-ganache',
+        name: 'Chocolate crunch',
+        shortName: 'Choc ganache',
+        price: 1.50,
+        streamColor: '#3b180c',
+        streamHighlight: '#7c3f26',
+        streamShadow: '#1f0903',
+        drizzleColor: '#3d190d',
+        drizzleStroke: '#220b04',
+        dotColor: '#c48d46',
+        svg: `
+          <svg viewBox="0 0 110 100" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="pitcherPink2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9d2df"/>
+                <stop offset="60%" stop-color="#e39bb2"/>
+                <stop offset="100%" stop-color="#c4758f"/>
+              </linearGradient>
+              <filter id="pShadow2" x="-20%" y="-20%" width="140%" height="145%">
+                <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#5a2636" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow2)">
+              <path d="M78,34 C98,30 102,66 76,68" fill="none" stroke="#d98da6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M78,34 C96,31 100,64 76,68" fill="none" stroke="#f7cada" stroke-width="3" stroke-linecap="round"/>
+              <path d="M16,24 L26,28 C20,45 20,76 34,86 L72,86 C86,76 86,45 78,28 L26,28 Z" fill="url(#pitcherPink2)"/>
+              <ellipse cx="52" cy="27" rx="28" ry="10" fill="#f5c4d4" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M27,27 C32,14 48,12 56,16 C64,12 75,16 77,27 C66,34 38,34 27,27 Z" fill="#3d190d"/>
+              <path d="M38,21 C45,17 55,17 62,21" fill="none" stroke="#854832" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 'pistachio-cream',
+        name: 'Pistachio cream',
+        shortName: 'Pistachio cream',
+        price: 1.50,
+        streamColor: '#98b465',
+        streamHighlight: '#cfe4a4',
+        streamShadow: '#5e7832',
+        drizzleColor: '#9ab668',
+        drizzleStroke: '#6b853e',
+        dotColor: '#4e6927',
+        svg: `
+          <svg viewBox="0 0 110 100" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="pitcherPink3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9d2df"/>
+                <stop offset="60%" stop-color="#e39bb2"/>
+                <stop offset="100%" stop-color="#c4758f"/>
+              </linearGradient>
+              <filter id="pShadow3" x="-20%" y="-20%" width="140%" height="145%">
+                <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#5a2636" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow3)">
+              <path d="M78,34 C98,30 102,66 76,68" fill="none" stroke="#d98da6" stroke-width="8" stroke-linecap="round"/>
+              <path d="M78,34 C96,31 100,64 76,68" fill="none" stroke="#f7cada" stroke-width="3" stroke-linecap="round"/>
+              <path d="M16,24 L26,28 C20,45 20,76 34,86 L72,86 C86,76 86,45 78,28 L26,28 Z" fill="url(#pitcherPink3)"/>
+              <ellipse cx="52" cy="27" rx="28" ry="10" fill="#f5c4d4" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M27,27 C32,14 48,12 56,16 C64,12 75,16 77,27 C66,34 38,34 27,27 Z" fill="#9ab668"/>
+              <path d="M38,21 C45,17 55,17 62,21" fill="none" stroke="#cfe3a8" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    // ==========================================
+    // 3. APPLICATION STATE (STOREFRONT, CATALOG PAGINATION, USER & ORDERS)
+    // ==========================================
+    const MAX_SLOTS = 6;
+    const state = {
+      activeView: 'home', // 'home' | 'shop' | 'orders'
+      caseFilter: 'all',  // 'all' | 'pastry' | 'cookie'
+      casePage: 0,
+      boxSlots: Array(MAX_SLOTS).fill(null), // Array of pastry objects ({ ...pastry, drizzles: [] }) or null
+      displayedTotal: 0,
+      isCheckedOut: false,
+      isPouring: false,
+      user: null, // { name, email, phone, initials }
+      orders: []  // Array of placed order records
+    };
+
+    const shelfTopEl = document.getElementById('shelf-top');
+    const shelfBottomEl = document.getElementById('shelf-bottom');
+    const saucesContainerEl = document.getElementById('sauces-container');
+    const boxSlotsGridEl = document.getElementById('box-slots-grid');
+    const bakeryBoxEl = document.getElementById('bakery-box');
+    const registerTotalEl = document.getElementById('register-total');
+    const barTotalEl = document.getElementById('bar-total');
+    const boxFractionEl = document.getElementById('box-fraction');
+    const headerBoxCountEl = document.getElementById('header-box-count');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const clearBoxBtn = document.getElementById('clear-box-btn');
+    const dragGhostEl = document.getElementById('drag-ghost');
+    const pourStageEl = document.getElementById('pour-stage');
+
+    // ==========================================
+    // 4. INITIAL RENDERING & STOREFRONT VIEW NAVIGATION
+    // ==========================================
+    function switchStorefrontView(viewName) {
+      state.activeView = viewName;
+      ['home', 'shop', 'orders'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-btn-${v}`);
+        if (el) el.classList.toggle('view-hidden', v !== viewName);
+        if (navBtn) {
+          if (v === viewName) {
+            navBtn.classList.add('bg-[#43242b]', 'text-white');
+            navBtn.classList.remove('text-[#5c353f]', 'hover:bg-[#fce7ef]');
+          } else {
+            navBtn.classList.remove('bg-[#43242b]', 'text-white');
+            navBtn.classList.add('text-[#5c353f]', 'hover:bg-[#fce7ef]');
+          }
+        }
+      });
+
+      if (viewName === 'orders') renderOrdersList();
+      if (viewName === 'shop') renderBoxSlots(-1, -1);
+    }
+
+    function getFilteredCatalog() {
+      if (state.caseFilter === 'all') return PASTRIES;
+      return PASTRIES.filter(p => p.category === state.caseFilter);
+    }
+
+    function renderDisplayCaseShelf() {
+      const items = getFilteredCatalog();
+      const perPage = 6;
+      const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+      if (state.casePage >= totalPages) state.casePage = totalPages - 1;
+      if (state.casePage < 0) state.casePage = 0;
+
+      const pageItems = items.slice(state.casePage * perPage, (state.casePage + 1) * perPage);
+      shelfTopEl.innerHTML = '';
+      shelfBottomEl.innerHTML = '';
+
+      pageItems.forEach((pastry, idx) => {
+        const container = idx < 3 ? shelfTopEl : shelfBottomEl;
+        const card = document.createElement('div');
+        card.className = 'flex flex-col items-center justify-end relative group animate-shelf-page';
+        card.innerHTML = `
+          <div 
+            class="pastry-draggable w-24 h-16 sm:w-32 sm:h-[74px] lg:w-36 lg:h-[82px] flex items-end justify-center relative z-10 -mb-3.5 sm:-mb-4"
+            data-type="pastry"
+            data-id="${pastry.id}"
+            title="Drag or tap to add ${pastry.name}"
+          >
+            ${pastry.shelfSvg}
+          </div>
+          <div class="oval-plate w-28 h-6 sm:w-36 sm:h-7 lg:w-40 lg:h-7"></div>
+          <div class="price-pill -mt-1.5 relative z-20 px-2.5 py-0.5 rounded-full text-center leading-tight">
+            <div class="text-[9px] sm:text-[11px] font-bold text-[#43242b] truncate max-w-[105px] sm:max-w-[138px]">${pastry.name}</div>
+            <div class="text-[9px] sm:text-[10px] font-semibold text-[#9e4f65]">$${pastry.price.toFixed(2)}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      const pageIndicator = document.getElementById('case-page-indicator');
+      const prevBtn = document.getElementById('case-prev-btn');
+      const nextBtn = document.getElementById('case-next-btn');
+      if (pageIndicator) pageIndicator.textContent = `Tray ${state.casePage + 1} / ${totalPages}`;
+      if (prevBtn) prevBtn.disabled = state.casePage === 0;
+      if (nextBtn) nextBtn.disabled = state.casePage >= totalPages - 1;
+    }
+
+    function initHomeFeaturedGrid() {
+      const homeGrid = document.getElementById('home-featured-grid');
+      if (!homeGrid) return;
+      const picks = [PASTRIES[0], PASTRIES[1], PASTRIES[9]];
+      homeGrid.innerHTML = picks.map(p => `
+        <div class="bg-white/85 border border-[#e6c2d0] rounded-2xl p-2 flex flex-col items-center">
+          <div class="w-16 h-14 flex items-center justify-center">${p.svg}</div>
+          <span class="text-[10px] font-bold text-[#3d1f26] truncate w-full text-center mt-1">${p.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function initSauces() {
+      saucesContainerEl.innerHTML = '';
+      SAUCES.forEach(sauce => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col items-center justify-end';
+        wrapper.innerHTML = `
+          <div 
+            class="sauce-draggable w-16 h-14 sm:w-20 sm:h-16 lg:w-[88px] lg:h-[74px] flex items-center justify-center relative z-10"
+            data-type="sauce"
+            data-id="${sauce.id}"
+            title="Drag onto a pastry in your box (or tap) to pour ${sauce.name}"
+          >
+            ${sauce.svg}
+          </div>
+          <div class="price-pill mt-0.5 px-2 py-0.5 rounded-full text-center w-full max-w-[96px]">
+            <div class="text-[8px] sm:text-[9px] font-bold text-[#43242b] leading-tight truncate">${sauce.shortName}</div>
+            <div class="text-[8px] sm:text-[9px] font-semibold text-[#9e4f65]">+$${sauce.price.toFixed(2)}</div>
+          </div>
+        `;
+        saucesContainerEl.appendChild(wrapper);
+      });
+    }
+
+    function initRegisterKeys() {
+      const keysEl = document.getElementById('register-keys');
+      const labels = ['7', '8', '9', 'C', 'AC', '4', '5', '6', '+', '-', '1', '2', '3', '0', '♥'];
+      keysEl.innerHTML = labels.map(lbl => `
+        <button type="button" class="reg-key h-3.5 lg:h-4 rounded-full text-[6px] lg:text-[7px] font-bold text-[#43242b] flex items-center justify-center cursor-pointer" data-key="${lbl}">
+          ${lbl}
+        </button>
+      `).join('');
+
+      keysEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sound.playKeyClick();
+          if (btn.dataset.key === 'C' || btn.dataset.key === 'AC') {
+            clearBox();
+          }
+        });
+      });
+    }
+
+    /**
+     * Renders realistic hand-drizzled frosting/ganache/pistachio ribbons directly over a pastry inside the box.
+     */
+    function renderDrizzleOverlaySVG(drizzles, animateLatest = false) {
+      if (!drizzles || drizzles.length === 0) return '';
+      const paths = [
+        'M32,48 C55,34 88,36 108,48 C82,58 42,56 30,68 C62,78 96,72 112,84 C84,96 48,94 36,104',
+        'M44,34 C66,52 40,76 66,94 C86,74 72,50 96,36',
+        'M28,60 C58,42 84,82 112,58'
+      ];
+
+      const layers = drizzles.map((d, idx) => {
+        const dPath = paths[idx % paths.length];
+        const isLatest = animateLatest && idx === drizzles.length - 1;
+        const animStyle = isLatest
+          ? 'stroke-dasharray: 320; stroke-dashoffset: 320; animation: revealDrizzle 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;'
+          : '';
+
+        return `
+          <path d="${dPath}" fill="none" stroke="${d.drizzleStroke}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" style="${animStyle}"/>
+          <path d="${dPath}" fill="none" stroke="${d.drizzleColor}" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" style="${animStyle}"/>
+          <path d="${dPath}" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" style="${animStyle}"/>
+          <circle cx="${48 + idx * 18}" cy="${52 + idx * 14}" r="2.6" fill="${d.dotColor}" opacity="0.85"/>
+          <circle cx="${86 - idx * 14}" cy="${74 - idx * 10}" r="2.3" fill="${d.dotColor}" opacity="0.85"/>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 140 130" class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
+          <style>
+            @keyframes revealDrizzle {
+              to { stroke-dashoffset: 0; }
+            }
+          </style>
+          ${layers}
+        </svg>
+      `;
+    }
+
+    function renderBoxSlots(newlyAddedIndex = -1, newlyDrizzledIndex = -1) {
+      boxSlotsGridEl.innerHTML = '';
+      state.boxSlots.forEach((item, idx) => {
+        const slot = document.createElement('div');
+        slot.dataset.slotIndex = idx;
+        slot.className = `box-slot aspect-square flex flex-col items-center justify-center p-1 ${item ? 'occupied' : ''}`;
+
+        if (item) {
+          const isPop = idx === newlyAddedIndex;
+          const isNewDrizzle = idx === newlyDrizzledIndex;
+          const hasDrizzles = item.drizzles && item.drizzles.length > 0;
+          const badgeText = hasDrizzles
+            ? `${item.name} + ${item.drizzles.map(d => d.shortName).join(', ')}`
+            : item.name;
+
+          slot.innerHTML = `
+            <div class="relative w-full h-full flex items-center justify-center group ${isPop ? 'animate-slot-pop' : ''}">
+              <div class="w-[90%] h-[90%] flex items-center justify-center relative">
+                ${item.svg}
+                ${renderDrizzleOverlaySVG(item.drizzles, isNewDrizzle)}
+              </div>
+              <button 
+                type="button" 
+                aria-label="Remove ${badgeText}"
+                data-remove-index="${idx}"
+                class="remove-item-btn absolute -top-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#43242b] text-white text-xs font-bold shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center hover:bg-[#9e2a47] cursor-pointer z-20"
+                title="Remove ${badgeText}"
+              >
+                ×
+              </button>
+              ${hasDrizzles ? `
+                <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 bg-[#fffdf9]/95 border border-[#d4a359] text-[8px] font-bold text-[#43242b] px-1.5 py-0.2 rounded-full shadow-xs whitespace-nowrap z-20">
+                  +${item.drizzles[item.drizzles.length - 1].shortName}
+                </span>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          slot.innerHTML = `
+            <span class="text-[10px] font-semibold text-[#b8926c]/55 pointer-events-none">+</span>
+          `;
+        }
+
+        boxSlotsGridEl.appendChild(slot);
+      });
+
+      boxSlotsGridEl.querySelectorAll('.remove-item-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.removeIndex);
+          removeItemFromBox(idx);
+        });
+      });
+
+      updateTotalsAndUI();
+    }
+
+    // ==========================================
+    // 5. BOX MANAGEMENT, ANIMATIONS & TOTALS
+    // ==========================================
+    function getFilledCount() {
+      return state.boxSlots.filter(Boolean).length;
+    }
+
+    function calculateTotal() {
+      const subtotal = state.boxSlots.reduce((acc, item) => {
+        if (!item) return acc;
+        const drizzleCost = (item.drizzles || []).reduce((sum, d) => sum + d.price, 0);
+        return acc + item.price + drizzleCost;
+      }, 0);
+      return state.user ? subtotal * 0.9 : subtotal;
+    }
+
+    function updateTotalsAndUI() {
+      const count = getFilledCount();
+      const targetTotal = calculateTotal();
+
+      boxFractionEl.textContent = `${count} / ${MAX_SLOTS}`;
+      headerBoxCountEl.textContent = count;
+      checkoutBtn.disabled = count === 0;
+      clearBoxBtn.classList.toggle('hidden', count === 0);
+
+      const startVal = state.displayedTotal;
+      const duration = 260;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = startVal + (targetTotal - startVal) * eased;
+        const formatted = `$${current.toFixed(2)}`;
+        registerTotalEl.textContent = formatted;
+        barTotalEl.textContent = formatted;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          state.displayedTotal = targetTotal;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    let toastTimeout = null;
+    function showToast(message, icon = '✨') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', '-translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function spawnFloatingPrice(x, y, price) {
+      const tag = document.createElement('div');
+      tag.className = 'floating-price-tag bg-[#43242b] text-[#fff8ee] font-mono-reg text-xs sm:text-sm font-bold px-2.5 py-1 rounded-full shadow-lg border border-[#d4a359]';
+      tag.style.left = `${x}px`;
+      tag.style.top = `${y}px`;
+      tag.textContent = `+$${price.toFixed(2)}`;
+      document.body.appendChild(tag);
+      setTimeout(() => tag.remove(), 900);
+    }
+
+    function spawnSparkles(x, y) {
+      const colors = ['#d4a359', '#f49cb8', '#ffffff', '#ffdf8e'];
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement('div');
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 24 + Math.random() * 22;
+        dot.style.cssText = `
+          position: fixed;
+          left: ${x}px;
+          top: ${y}px;
+          width: 6px;
+          height: 6px;
+          border-radius: 999px;
+          background: ${colors[i % colors.length]};
+          pointer-events: none;
+          z-index: 9999;
+          transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+        `;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.2)`;
+          dot.style.opacity = '0';
+        });
+        setTimeout(() => dot.remove(), 600);
+      }
+    }
+
+    function addPastryToBox(pastryId, dropCoords = null, preferredSlot = -1) {
+      const pastry = PASTRIES.find(p => p.id === pastryId);
+      if (!pastry) return false;
+
+      let targetIndex = -1;
+      if (preferredSlot >= 0 && preferredSlot < MAX_SLOTS && state.boxSlots[preferredSlot] === null) {
+        targetIndex = preferredSlot;
+      } else {
+        targetIndex = state.boxSlots.findIndex(slot => slot === null);
+      }
+
+      if (targetIndex === -1) {
+        showToast('Your 6-pastry box is full! Checkout or remove one.', '🎀');
+        bakeryBoxEl.classList.add('scale-95');
+        setTimeout(() => bakeryBoxEl.classList.remove('scale-95'), 160);
+        return false;
+      }
+
+      state.boxSlots[targetIndex] = { ...pastry, drizzles: [] };
+      sound.playDrop();
+      renderBoxSlots(targetIndex, -1);
+
+      const pill = document.getElementById('top-box-pill');
+      pill.classList.add('scale-110');
+      setTimeout(() => pill.classList.remove('scale-110'), 200);
+
+      const slotEl = boxSlotsGridEl.children[targetIndex];
+      const rect = slotEl ? slotEl.getBoundingClientRect() : bakeryBoxEl.getBoundingClientRect();
+      const fxX = dropCoords ? dropCoords.x : rect.left + rect.width / 2;
+      const fxY = dropCoords ? dropCoords.y : rect.top + rect.height / 2;
+
+      spawnFloatingPrice(fxX, fxY - 12, pastry.price);
+      spawnSparkles(fxX, fxY);
+      return true;
+    }
+
+    // ==========================================
+    // 6. PITCHER POURING ANIMATION ENGINE
+    // ==========================================
+    function findTargetSlotForPour(preferredSlot = -1) {
+      if (preferredSlot >= 0 && preferredSlot < MAX_SLOTS && state.boxSlots[preferredSlot]) {
+        return preferredSlot;
+      }
+      for (let i = 0; i < MAX_SLOTS; i++) {
+        if (state.boxSlots[i] && (!state.boxSlots[i].drizzles || state.boxSlots[i].drizzles.length === 0)) {
+          return i;
+        }
+      }
+      return state.boxSlots.findIndex(item => item !== null);
+    }
+
+    function triggerPourAnimation(sauceId, preferredSlot = -1, startOrigin = null) {
+      if (state.isPouring) return;
+      const sauce = SAUCES.find(s => s.id === sauceId);
+      if (!sauce) return;
+
+      const targetIndex = findTargetSlotForPour(preferredSlot);
+      if (targetIndex === -1) {
+        showToast('Add a pastry to your box first, then pour sauce on top!', '🥐');
+        return;
+      }
+
+      const targetPastry = state.boxSlots[targetIndex];
+      const slotEl = boxSlotsGridEl.children[targetIndex];
+      if (!slotEl) return;
+
+      state.isPouring = true;
+      sound.playPour();
+
+      const slotRect = slotEl.getBoundingClientRect();
+      const targetCenterX = slotRect.left + slotRect.width * 0.5;
+      const targetCenterY = slotRect.top + slotRect.height * 0.48;
+
+      const pourPitcherX = targetCenterX + 46;
+      const pourPitcherY = targetCenterY - 82;
+
+      const pitcherEl = document.createElement('div');
+      pitcherEl.style.cssText = `
+        position: fixed;
+        width: 96px;
+        height: 88px;
+        left: ${startOrigin ? startOrigin.x - 48 : pourPitcherX}px;
+        top: ${startOrigin ? startOrigin.y - 44 : pourPitcherY - 24}px;
+        transform: rotate(0deg) scale(1.08);
+        transform-origin: 24% 32%;
+        transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1), top 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+        filter: drop-shadow(0 16px 22px rgba(67, 36, 43, 0.32));
+        z-index: 9997;
+      `;
+      pitcherEl.innerHTML = sauce.svg;
+      pourStageEl.appendChild(pitcherEl);
+
+      requestAnimationFrame(() => {
+        pitcherEl.style.left = `${pourPitcherX}px`;
+        pitcherEl.style.top = `${pourPitcherY}px`;
+        pitcherEl.style.transform = 'rotate(-56deg) scale(1.14)';
+      });
+
+      const streamCanvas = document.createElement('canvas');
+      streamCanvas.width = window.innerWidth;
+      streamCanvas.height = window.innerHeight;
+      streamCanvas.style.cssText = 'position: fixed; inset: 0; pointer-events: none; z-index: 9996;';
+      pourStageEl.appendChild(streamCanvas);
+      const ctx = streamCanvas.getContext('2d');
+
+      const spoutX = pourPitcherX + 12;
+      const spoutY = pourPitcherY + 46;
+
+      let drizzleCommitted = false;
+      const pourStartTime = performance.now() + 260;
+      const pourDuration = 1050;
+
+      function animatePourStream(now) {
+        ctx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
+
+        if (now < pourStartTime) {
+          requestAnimationFrame(animatePourStream);
+          return;
+        }
+
+        const elapsed = now - pourStartTime;
+        const progress = Math.min(elapsed / pourDuration, 1);
+
+        const swayX = Math.sin(progress * Math.PI * 4.5) * 14;
+        const swayY = Math.cos(progress * Math.PI * 3.5) * 6;
+        const endX = targetCenterX + swayX;
+        const endY = targetCenterY + swayY;
+
+        let tipRatio = 1;
+        let tailRatio = 0;
+        if (progress < 0.22) {
+          tipRatio = progress / 0.22;
+        } else if (progress > 0.78) {
+          tailRatio = (progress - 0.78) / 0.22;
+        }
+
+        if (progress >= 0.32 && !drizzleCommitted) {
+          drizzleCommitted = true;
+          if (!targetPastry.drizzles) targetPastry.drizzles = [];
+          targetPastry.drizzles.push({
+            id: sauce.id,
+            shortName: sauce.shortName,
+            price: sauce.price,
+            drizzleColor: sauce.drizzleColor,
+            drizzleStroke: sauce.drizzleStroke,
+            dotColor: sauce.dotColor
+          });
+          renderBoxSlots(-1, targetIndex);
+          spawnFloatingPrice(targetCenterX, targetCenterY - 22, sauce.price);
+          spawnSparkles(targetCenterX, targetCenterY);
+        }
+
+        const steps = 28;
+        const startStep = Math.floor(tailRatio * steps);
+        const endStep = Math.ceil(tipRatio * steps);
+
+        if (endStep > startStep) {
+          const pts = [];
+          for (let i = startStep; i <= endStep; i++) {
+            const t = i / steps;
+            const ctrlX = spoutX - 10;
+            const ctrlY = spoutY + (endY - spoutY) * 0.45;
+            const bx = (1 - t) * (1 - t) * spoutX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+            const by = (1 - t) * (1 - t) * spoutY + 2 * (1 - t) * t * ctrlY + t * t * endY;
+            pts.push({ x: bx, y: by, t });
+          }
+
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x + 2, p.y) : ctx.lineTo(p.x + 2, p.y)));
+          ctx.strokeStyle = sauce.streamShadow;
+          ctx.lineWidth = 10;
+          ctx.globalAlpha = 0.28;
+          ctx.stroke();
+
+          ctx.beginPath();
+          pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = sauce.streamColor;
+          ctx.lineWidth = 8.5;
+          ctx.globalAlpha = 0.96;
+          ctx.stroke();
+
+          ctx.beginPath();
+          pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x - 1.8, p.y) : ctx.lineTo(p.x - 1.8, p.y)));
+          ctx.strokeStyle = sauce.streamHighlight;
+          ctx.lineWidth = 2.4;
+          ctx.globalAlpha = 0.85;
+          ctx.stroke();
+
+          if (tipRatio > 0.85 && tailRatio < 0.25) {
+            ctx.beginPath();
+            ctx.ellipse(endX, endY + 2, 13, 6, 0, 0, Math.PI * 2);
+            ctx.fillStyle = sauce.streamColor;
+            ctx.globalAlpha = 0.9;
+            ctx.fill();
+          }
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animatePourStream);
+        } else {
+          streamCanvas.remove();
+          pitcherEl.style.transform = 'rotate(0deg) scale(0.85)';
+          pitcherEl.style.opacity = '0';
+          setTimeout(() => {
+            pitcherEl.remove();
+            state.isPouring = false;
+            showToast(`Drizzled ${sauce.shortName} on ${targetPastry.name}!`, '🍯');
+          }, 260);
+        }
+      }
+
+      requestAnimationFrame(animatePourStream);
+    }
+
+    function removeItemFromBox(index) {
+      if (!state.boxSlots[index]) return;
+      state.boxSlots[index] = null;
+      sound.playRemove();
+      renderBoxSlots(-1, -1);
+    }
+
+    function clearBox() {
+      if (getFilledCount() === 0) return;
+      state.boxSlots = Array(MAX_SLOTS).fill(null);
+      sound.playRemove();
+      renderBoxSlots(-1, -1);
+    }
+
+    function flyItemToBox(sourceEl, type, id) {
+      if (type === 'sauce') {
+        const rect = sourceEl.getBoundingClientRect();
+        triggerPourAnimation(id, -1, {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2
+        });
+        return;
+      }
+
+      const itemObj = PASTRIES.find(p => p.id === id);
+      if (!itemObj) return;
+
+      const emptyIdx = state.boxSlots.findIndex(slot => slot === null);
+      if (emptyIdx === -1) {
+        showToast('Your 6-pastry box is full!', '🎀');
+        return;
+      }
+
+      sound.playPickup();
+      const srcRect = sourceEl.getBoundingClientRect();
+      const targetSlot = boxSlotsGridEl.children[emptyIdx];
+      const dstRect = targetSlot ? targetSlot.getBoundingClientRect() : bakeryBoxEl.getBoundingClientRect();
+
+      const flyer = document.createElement('div');
+      flyer.innerHTML = itemObj.svg;
+      flyer.style.cssText = `
+        position: fixed;
+        left: ${srcRect.left}px;
+        top: ${srcRect.top}px;
+        width: ${srcRect.width}px;
+        height: ${srcRect.height}px;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: drop-shadow(0 14px 18px rgba(67, 36, 43, 0.3));
+      `;
+      document.body.appendChild(flyer);
+
+      requestAnimationFrame(() => {
+        flyer.style.left = `${dstRect.left + dstRect.width * 0.12}px`;
+        flyer.style.top = `${dstRect.top + dstRect.height * 0.12}px`;
+        flyer.style.width = `${dstRect.width * 0.76}px`;
+        flyer.style.height = `${dstRect.height * 0.76}px`;
+        flyer.style.transform = 'rotate(8deg)';
+      });
+
+      setTimeout(() => {
+        flyer.remove();
+        addPastryToBox(id, {
+          x: dstRect.left + dstRect.width / 2,
+          y: dstRect.top + dstRect.height / 2
+        }, emptyIdx);
+      }, 400);
+    }
+
+    // ==========================================
+    // 7. UNIFIED POINTER DRAG & DROP + TAP HANDLER
+    // ==========================================
+    function clearSauceSlotHighlights() {
+      boxSlotsGridEl.querySelectorAll('.box-slot').forEach(slot => {
+        slot.classList.remove('sauce-target-glow');
+      });
+    }
+
+    function getHoveredBoxSlotIndex(clientX, clientY) {
+      const slots = Array.from(boxSlotsGridEl.children);
+      for (let i = 0; i < slots.length; i++) {
+        const r = slots[i].getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    function setupPointerInteractions() {
+      let activeDrag = null;
+
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest('.pastry-draggable, .sauce-draggable');
+        if (!target) return;
+
+        e.preventDefault();
+        sound.playPickup();
+
+        const type = target.dataset.type;
+        const id = target.dataset.id;
+        const itemObj = type === 'pastry' ? PASTRIES.find(p => p.id === id) : SAUCES.find(s => s.id === id);
+
+        activeDrag = {
+          sourceEl: target,
+          type,
+          id,
+          itemObj,
+          startX: e.clientX,
+          startY: e.clientY,
+          hasMoved: false
+        };
+
+        target.setPointerCapture(e.pointerId);
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        if (!activeDrag) return;
+        const dx = e.clientX - activeDrag.startX;
+        const dy = e.clientY - activeDrag.startY;
+
+        if (!activeDrag.hasMoved && Math.hypot(dx, dy) > 8) {
+          activeDrag.hasMoved = true;
+          dragGhostEl.innerHTML = activeDrag.itemObj.svg;
+          dragGhostEl.style.width = activeDrag.type === 'pastry' ? '108px' : '84px';
+          dragGhostEl.style.height = activeDrag.type === 'pastry' ? '98px' : '78px';
+          dragGhostEl.style.display = 'block';
+          activeDrag.sourceEl.style.opacity = '0.45';
+        }
+
+        if (activeDrag.hasMoved) {
+          dragGhostEl.style.left = `${e.clientX}px`;
+          dragGhostEl.style.top = `${e.clientY}px`;
+
+          const boxRect = bakeryBoxEl.getBoundingClientRect();
+          const isOverBox =
+            e.clientX >= boxRect.left - 24 &&
+            e.clientX <= boxRect.right + 24 &&
+            e.clientY >= boxRect.top - 24 &&
+            e.clientY <= boxRect.bottom + 24;
+
+          bakeryBoxEl.classList.toggle('drag-over', isOverBox);
+
+          if (activeDrag.type === 'sauce') {
+            clearSauceSlotHighlights();
+            if (isOverBox) {
+              const hoveredSlot = getHoveredBoxSlotIndex(e.clientX, e.clientY);
+              const targetSlotIdx = findTargetSlotForPour(hoveredSlot);
+              if (targetSlotIdx >= 0 && boxSlotsGridEl.children[targetSlotIdx]) {
+                boxSlotsGridEl.children[targetSlotIdx].classList.add('sauce-target-glow');
+              }
+            }
+          }
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!activeDrag) return;
+        const drag = activeDrag;
+        activeDrag = null;
+
+        drag.sourceEl.style.opacity = '1';
+        dragGhostEl.style.display = 'none';
+        bakeryBoxEl.classList.remove('drag-over');
+        clearSauceSlotHighlights();
+
+        if (!drag.hasMoved) {
+          flyItemToBox(drag.sourceEl, drag.type, drag.id);
+          return;
+        }
+
+        const boxRect = bakeryBoxEl.getBoundingClientRect();
+        const isInsideBox =
+          e.clientX >= boxRect.left - 24 &&
+          e.clientX <= boxRect.right + 24 &&
+          e.clientY >= boxRect.top - 24 &&
+          e.clientY <= boxRect.bottom + 24;
+
+        if (isInsideBox) {
+          const hoveredSlot = getHoveredBoxSlotIndex(e.clientX, e.clientY);
+          if (drag.type === 'sauce') {
+            triggerPourAnimation(drag.id, hoveredSlot, { x: e.clientX, y: e.clientY });
+          } else {
+            addPastryToBox(drag.id, { x: e.clientX, y: e.clientY }, hoveredSlot);
+          }
+        }
+      };
+
+      document.addEventListener('pointerup', endDrag);
+      document.addEventListener('pointercancel', endDrag);
+    }
+
+    // ==========================================
+    // 8. BESPOKE EDITORIAL CHECKOUT MODAL, FLIP-CLOCK & SLIDER
+    // ==========================================
+    const checkoutModal = document.getElementById('checkout-modal');
+    const receiptItemsEl = document.getElementById('receipt-items');
+    const receiptTotalAmountEl = document.getElementById('receipt-total-amount');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const startNewBoxBtn = document.getElementById('start-new-box-btn');
+    const pickupSchedulerSection = document.getElementById('pickup-scheduler-section');
+    const orderConfirmedPanel = document.getElementById('order-confirmed-panel');
+    const confirmedPickupSummary = document.getElementById('confirmed-pickup-summary');
+
+    const PICKUP_TIMES = [
+      { time: '10:30', ampm: 'AM', label: 'Today · 10:30 AM' },
+      { time: '11:00', ampm: 'AM', label: 'Today · 11:00 AM' },
+      { time: '11:30', ampm: 'AM', label: 'Today · 11:30 AM' },
+      { time: '12:00', ampm: 'PM', label: 'Today · 12:00 PM' },
+      { time: '12:30', ampm: 'PM', label: 'Today · 12:30 PM' },
+      { time: '01:00', ampm: 'PM', label: 'Today · 1:00 PM' }
+    ];
+    let selectedTimeIndex = 0;
+
+    function updateFlipClockDisplay() {
+      const slot = PICKUP_TIMES[selectedTimeIndex];
+      document.getElementById('flip-clock-time').textContent = slot.time;
+      document.getElementById('flip-clock-ampm').textContent = slot.ampm;
+      document.getElementById('pickup-label-text').textContent = slot.label;
+    }
+
+    document.getElementById('time-prev-btn').addEventListener('click', () => {
+      sound.playKeyClick();
+      selectedTimeIndex = (selectedTimeIndex - 1 + PICKUP_TIMES.length) % PICKUP_TIMES.length;
+      updateFlipClockDisplay();
+    });
+
+    document.getElementById('time-next-btn').addEventListener('click', () => {
+      sound.playKeyClick();
+      selectedTimeIndex = (selectedTimeIndex + 1) % PICKUP_TIMES.length;
+      updateFlipClockDisplay();
+    });
+
+    function renderEditorialCheckoutItems() {
+      const filledEntries = state.boxSlots
+        .map((item, slotIdx) => (item ? { item, slotIdx } : null))
+        .filter(Boolean);
+
+      if (filledEntries.length === 0) {
+        receiptItemsEl.innerHTML = `
+          <div class="py-6 text-center text-xs text-[#8d6473]">
+            Your pink box is empty — close to add pastries!
+          </div>
+        `;
+        receiptTotalAmountEl.textContent = '$0.00';
+        return;
+      }
+
+      receiptItemsEl.innerHTML = filledEntries.map(({ item, slotIdx }) => {
+        const drizzleCost = (item.drizzles || []).reduce((sum, d) => sum + d.price, 0);
+        const lineTotal = item.price + drizzleCost;
+        const subtitle = item.drizzles && item.drizzles.length > 0
+          ? item.drizzles.map(d => d.name).join(' · ')
+          : '';
+
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-white/85 border border-[#e6c5d4] flex items-center justify-center p-1 relative shrink-0 shadow-2xs">
+                ${item.svg}
+                ${renderDrizzleOverlaySVG(item.drizzles, false)}
+              </div>
+              <div class="min-w-0 leading-tight">
+                <div class="text-xs sm:text-sm font-semibold text-[#3d1f26] truncate">
+                  ${item.name}
+                </div>
+                ${subtitle ? `<div class="text-[11px] text-[#7e5564] truncate mt-0.5">${subtitle}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="font-mono-reg text-xs sm:text-sm font-semibold text-[#4b2730]">
+                $${lineTotal.toFixed(2)}
+              </span>
+              <button
+                type="button"
+                data-checkout-remove="${slotIdx}"
+                aria-label="Remove ${item.name}"
+                class="w-6 h-6 rounded-full bg-[#e5cde0] hover:bg-[#d5b3ce] text-[#5b313a] text-xs font-bold flex items-center justify-center transition active:scale-90 cursor-pointer"
+                title="Remove from box"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      receiptItemsEl.querySelectorAll('[data-checkout-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.checkoutRemove);
+          removeItemFromBox(idx);
+          renderEditorialCheckoutItems();
+          if (getFilledCount() === 0) {
+            setTimeout(() => closeEditorialCheckoutModal(), 250);
+          }
+        });
+      });
+
+      receiptTotalAmountEl.innerHTML = state.user
+        ? `<span class="text-[10px] font-sans font-bold text-[#9e4f65] mr-1.5">(10% Sweet Club)</span>$${calculateTotal().toFixed(2)}`
+        : `$${calculateTotal().toFixed(2)}`;
+    }
+
+    function resetSlideToOrder() {
+      const thumb = document.getElementById('slide-thumb');
+      const fill = document.getElementById('slide-fill');
+      const prompt = document.getElementById('slide-prompt');
+      thumb.style.transition = 'left 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+      fill.style.transition = 'width 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+      thumb.style.left = '4px';
+      fill.style.width = '44px';
+      prompt.style.opacity = '1';
+      pickupSchedulerSection.classList.remove('hidden');
+      orderConfirmedPanel.classList.add('hidden');
+      orderConfirmedPanel.classList.remove('flex');
+    }
+
+    function setupSlideToOrder() {
+      const track = document.getElementById('slide-track');
+      const thumb = document.getElementById('slide-thumb');
+      const fill = document.getElementById('slide-fill');
+      const prompt = document.getElementById('slide-prompt');
+      let dragging = false;
+      let startX = 0;
+
+      thumb.addEventListener('pointerdown', (e) => {
+        if (getFilledCount() === 0) return;
+        dragging = true;
+        startX = e.clientX;
+        thumb.style.transition = 'none';
+        fill.style.transition = 'none';
+        thumb.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxTravel = track.clientWidth - thumb.clientWidth - 8;
+        const offset = Math.max(0, Math.min(e.clientX - startX, maxTravel));
+        thumb.style.left = `${4 + offset}px`;
+        fill.style.width = `${44 + offset}px`;
+        prompt.style.opacity = `${Math.max(0, 1 - (offset / maxTravel) * 1.4)}`;
+      });
+
+      const releaseSlide = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const maxTravel = track.clientWidth - thumb.clientWidth - 8;
+        const offset = Math.max(0, Math.min(e.clientX - startX, maxTravel));
+
+        if (offset >= maxTravel * 0.82) {
+          thumb.style.transition = 'left 0.18s ease';
+          fill.style.transition = 'width 0.18s ease';
+          thumb.style.left = `${4 + maxTravel}px`;
+          fill.style.width = `${track.clientWidth}px`;
+          prompt.style.opacity = '0';
+          setTimeout(() => completeSlideOrder(), 180);
+        } else {
+          resetSlideToOrder();
+        }
+      };
+
+      window.addEventListener('pointerup', releaseSlide);
+      window.addEventListener('pointercancel', releaseSlide);
+    }
+
+    function completeSlideOrder() {
+      sound.playChaChing();
+      const slot = PICKUP_TIMES[selectedTimeIndex];
+      const orderNum = Math.floor(1000 + Math.random() * 9000);
+      const totalPaid = calculateTotal();
+      const packedItems = state.boxSlots.filter(Boolean).map(item => ({
+        name: item.name,
+        svg: item.svg,
+        drizzles: [...(item.drizzles || [])]
+      }));
+
+      // Save order into customer order history & live status tracker
+      state.orders.unshift({
+        id: orderNum,
+        pickupLabel: slot.label,
+        total: totalPaid,
+        customerName: state.user ? state.user.name : 'Guest Sweet Tooth',
+        items: packedItems,
+        stage: 1,
+        createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      const badge = document.getElementById('nav-orders-badge');
+      if (badge) {
+        badge.textContent = state.orders.length;
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+      }
+
+      pickupSchedulerSection.classList.add('hidden');
+      orderConfirmedPanel.classList.remove('hidden');
+      orderConfirmedPanel.classList.add('flex');
+      confirmedPickupSummary.innerHTML = `Order #<span class="font-bold">${orderNum}</span> ready for pickup Today at <span class="font-bold">${slot.label}</span>.`;
+
+      const rect = checkoutModal.getBoundingClientRect();
+      spawnSparkles(rect.width / 2, rect.height / 2);
+      setTimeout(() => spawnSparkles(rect.width * 0.38, rect.height * 0.45), 140);
+      setTimeout(() => spawnSparkles(rect.width * 0.62, rect.height * 0.45), 240);
+    }
+
+    function renderOrdersList() {
+      const container = document.getElementById('orders-list-container');
+      if (!container) return;
+
+      if (state.orders.length === 0) {
+        container.innerHTML = `
+          <div class="hero-card-glow rounded-3xl p-8 text-center space-y-3">
+            <div class="text-3xl">🎀</div>
+            <h3 class="font-display font-bold text-xl text-[#3d1f26]">No pink boxes packed yet</h3>
+            <p class="text-xs sm:text-sm text-[#6e424c] max-w-md mx-auto">Head over to our display case, drag your favorite cookies and pastries into a gift box, and place your first order.</p>
+            <button type="button" data-nav="shop" class="bg-[#43242b] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full cursor-pointer">
+              Build Your First Box →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const stages = ['Order Placed', 'Glazing & Packing', 'Tying Satin Bow', 'Ready at Counter'];
+      container.innerHTML = state.orders.map((order, idx) => `
+        <div class="hero-card-glow rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4c7d3] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono-reg font-bold text-base text-[#3d1f26]">Order #${order.id}</span>
+                <span class="bg-[#fce7ef] border border-[#d4a359] text-[#874756] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                  ${stages[order.stage]}
+                </span>
+              </div>
+              <div class="text-xs text-[#6e424c] mt-0.5">For <span class="font-semibold">${order.customerName}</span> · Pickup Today at <span class="font-bold">${order.pickupLabel}</span></div>
+            </div>
+            <div class="text-right">
+              <div class="font-mono-reg font-bold text-lg text-[#3d1f26]">$${order.total.toFixed(2)}</div>
+              <button type="button" data-advance-order="${idx}" class="text-[11px] font-bold text-[#9e4f65] hover:underline cursor-pointer">
+                ${order.stage < 3 ? 'Simulate Next Kitchen Step →' : 'Completed ✓'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Bar -->
+          <div class="grid grid-cols-4 gap-2">
+            ${stages.map((label, sIdx) => `
+              <div class="space-y-1">
+                <div class="h-1.5 rounded-full ${sIdx <= order.stage ? 'bg-[#43242b]' : 'bg-[#e8ccd7]'}"></div>
+                <div class="text-[10px] font-bold ${sIdx <= order.stage ? 'text-[#3d1f26]' : 'text-[#9e7580]'}">${label}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Packed Box Preview -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            ${order.items.map(it => `
+              <div class="bg-white/90 border border-[#e3b5c3] rounded-2xl px-2.5 py-1.5 flex items-center gap-2">
+                <div class="w-8 h-8 relative flex items-center justify-center">
+                  ${it.svg}
+                  ${renderDrizzleOverlaySVG(it.drizzles, false)}
+                </div>
+                <span class="text-xs font-semibold text-[#3d1f26]">${it.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-advance-order]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const oIdx = Number(btn.dataset.advanceOrder);
+          if (state.orders[oIdx] && state.orders[oIdx].stage < 3) {
+            state.orders[oIdx].stage += 1;
+            sound.playChaChing();
+            renderOrdersList();
+          }
+        });
+      });
+    }
+
+    function openEditorialCheckoutModal() {
+      if (getFilledCount() === 0) return;
+      sound.playPickup();
+      updateFlipClockDisplay();
+      renderEditorialCheckoutItems();
+      resetSlideToOrder();
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
+
+    function closeEditorialCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    checkoutBtn.addEventListener('click', openEditorialCheckoutModal);
+    clearBoxBtn.addEventListener('click', clearBox);
+    closeModalBtn.addEventListener('click', () => {
+      sound.playKeyClick();
+      closeEditorialCheckoutModal();
+    });
+
+    startNewBoxBtn.addEventListener('click', () => {
+      sound.playPickup();
+      closeEditorialCheckoutModal();
+      state.boxSlots = Array(MAX_SLOTS).fill(null);
+      state.isPouring = false;
+      renderBoxSlots(-1, -1);
+    });
+
+    document.getElementById('track-order-now-btn').addEventListener('click', () => {
+      sound.playPickup();
+      closeEditorialCheckoutModal();
+      state.boxSlots = Array(MAX_SLOTS).fill(null);
+      state.isPouring = false;
+      renderBoxSlots(-1, -1);
+      switchStorefrontView('orders');
+    });
+
+    // ==========================================
+    // 9. AUTHENTICATION & SWEET CLUB ACCOUNT FLOW
+    // ==========================================
+    function setupAccountAuth() {
+      const authModal = document.getElementById('auth-modal');
+      const authFormView = document.getElementById('auth-form-view');
+      const authProfileView = document.getElementById('auth-profile-view');
+      const tabSignup = document.getElementById('tab-signup');
+      const tabSignin = document.getElementById('tab-signin');
+      const nameGroup = document.getElementById('auth-name-group');
+      const modalTitle = document.getElementById('auth-modal-title');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      let isSignUpMode = true;
+
+      const openAuthModal = () => {
+        sound.playPickup();
+        if (state.user) {
+          authFormView.classList.add('hidden');
+          authProfileView.classList.remove('hidden');
+          document.getElementById('profile-avatar-initials').textContent = state.user.initials;
+          document.getElementById('profile-display-name').textContent = state.user.name;
+          document.getElementById('profile-display-email').textContent = state.user.email;
+        } else {
+          authFormView.classList.remove('hidden');
+          authProfileView.classList.add('hidden');
+        }
+        authModal.classList.remove('hidden');
+        authModal.classList.add('flex');
+      };
+
+      document.getElementById('account-btn').addEventListener('click', openAuthModal);
+      document.getElementById('hero-join-club-btn').addEventListener('click', openAuthModal);
+      document.getElementById('close-auth-modal-btn').addEventListener('click', () => {
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      });
+
+      tabSignup.addEventListener('click', () => {
+        isSignUpMode = true;
+        tabSignup.classList.add('bg-[#43242b]', 'text-white');
+        tabSignup.classList.remove('text-[#5b313a]');
+        tabSignin.classList.remove('bg-[#43242b]', 'text-white');
+        tabSignin.classList.add('text-[#5b313a]');
+        nameGroup.classList.remove('hidden');
+        modalTitle.textContent = 'Create your bakery pass';
+        submitBtn.textContent = 'Join Sweet Club & Unlock 10% Off ✨';
+      });
+
+      tabSignin.addEventListener('click', () => {
+        isSignUpMode = false;
+        tabSignin.classList.add('bg-[#43242b]', 'text-white');
+        tabSignin.classList.remove('text-[#5b313a]');
+        tabSignup.classList.remove('bg-[#43242b]', 'text-white');
+        tabSignup.classList.add('text-[#5b313a]');
+        nameGroup.classList.add('hidden');
+        modalTitle.textContent = 'Welcome back, sweet tooth';
+        submitBtn.textContent = 'Sign In to Sweet Club ♥';
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawEmail = document.getElementById('auth-email-input').value.trim();
+        const rawName = document.getElementById('auth-name-input').value.trim();
+        const displayName = (isSignUpMode && rawName) ? rawName : rawEmail.split('@')[0];
+        const initials = displayName.slice(0, 2).toUpperCase();
+
+        state.user = {
+          name: displayName,
+          email: rawEmail,
+          phone: document.getElementById('auth-phone-input').value.trim(),
+          initials
+        };
+
+        document.getElementById('account-btn-label').textContent = displayName;
+        sound.playChaChing();
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+        updateTotalsAndUI();
+        showToast(`Welcome ${displayName}! 10% Sweet Club discount applied.`, '👑');
+      });
+
+      document.getElementById('auth-signout-btn').addEventListener('click', () => {
+        state.user = null;
+        document.getElementById('account-btn-label').textContent = 'Sign In';
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+        updateTotalsAndUI();
+        showToast('Signed out of Sweet Club.', '👋');
+      });
+
+      document.getElementById('profile-view-orders-btn').addEventListener('click', () => {
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+        switchStorefrontView('orders');
+      });
+    }
+
+    // Sound Mute Toggle
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', sound.muted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !sound.muted);
+      if (!sound.muted) sound.playKeyClick();
+    });
+
+    // ==========================================
+    // 10. BOOTSTRAP FULL STOREFRONT APP
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initHomeFeaturedGrid();
+      renderDisplayCaseShelf();
+      initSauces();
+      initRegisterKeys();
+      renderBoxSlots(-1);
+      setupPointerInteractions();
+      setupSlideToOrder();
+      setupAccountAuth();
+
+      // Wire Global Storefront Navigation Buttons
+      document.addEventListener('click', (e) => {
+        const navTarget = e.target.closest('[data-nav]');
+        if (navTarget) {
+          sound.playKeyClick();
+          switchStorefrontView(navTarget.dataset.nav);
+        }
+      });
+
+      // Wire Display Case Category Filters & Tray Pagination Arrows
+      document.querySelectorAll('.case-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sound.playKeyClick();
+          state.caseFilter = btn.dataset.filter;
+          state.casePage = 0;
+          document.querySelectorAll('.case-filter-btn').forEach(b => {
+            b.classList.remove('bg-[#43242b]', 'text-white');
+            b.classList.add('text-[#5c353f]', 'hover:bg-[#fce7ef]');
+          });
+          btn.classList.add('bg-[#43242b]', 'text-white');
+          btn.classList.remove('text-[#5c353f]', 'hover:bg-[#fce7ef]');
+          renderDisplayCaseShelf();
+        });
+      });
+
+      document.getElementById('case-prev-btn').addEventListener('click', () => {
+        if (state.casePage > 0) {
+          sound.playKeyClick();
+          state.casePage -= 1;
+          renderDisplayCaseShelf();
+        }
+      });
+
+      document.getElementById('case-next-btn').addEventListener('click', () => {
+        const totalPages = Math.ceil(getFilteredCatalog().length / 6);
+        if (state.casePage < totalPages - 1) {
+          sound.playKeyClick();
+          state.casePage += 1;
+          renderDisplayCaseShelf();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
