@@ -1,6 +1,22 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore, doc, setDoc, onSnapshot } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  onSnapshot,
+  collection,
+  query,
+  where,
+  serverTimestamp
+} from 'firebase/firestore';
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+  onAuthStateChanged
+} from 'firebase/auth';
 
 const env = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
 
@@ -26,6 +42,51 @@ if (isFirebaseConfigured) {
 }
 
 export { db, auth };
+
+/**
+ * Auth helpers (Email/Password via Firebase Auth when configured).
+ */
+export async function firebaseSignUp(email, password, displayName, phone = '') {
+  if (!auth) return null;
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  if (displayName) {
+    await updateProfile(cred.user, { displayName });
+  }
+  if (db) {
+    await setDoc(
+      doc(db, 'customers', cred.user.uid),
+      {
+        uid: cred.user.uid,
+        name: displayName || email.split('@')[0],
+        email,
+        phone,
+        points: 25,
+        totalSpend: 0,
+        orderCount: 0,
+        tags: ['Sweet Club'],
+        createdAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  }
+  return cred.user;
+}
+
+export async function firebaseSignIn(email, password) {
+  if (!auth) return null;
+  const cred = await signInWithEmailAndPassword(auth, email, password);
+  return cred.user;
+}
+
+export async function firebaseSignOut() {
+  if (!auth) return;
+  await signOut(auth);
+}
+
+export function subscribeToAuthChanges(callback) {
+  if (!auth) return () => {};
+  return onAuthStateChanged(auth, callback);
+}
 
 /**
  * Subscribes to live Firestore storeConfig/main updates when Firebase is configured.
@@ -57,4 +118,56 @@ export async function pushCloudStoreConfig(configPayload) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Saves a placed order to Firestore for signed-in customers.
+ */
+export async function saveOrderToCloud(orderRecord) {
+  if (!db || !auth || !auth.currentUser) return false;
+  try {
+    const uid = auth.currentUser.uid;
+    await setDoc(doc(db, 'orders', String(orderRecord.id)), {
+      id: orderRecord.id,
+      customerUid: uid,
+      customerName: orderRecord.customerName,
+      customerEmail: orderRecord.customerEmail || auth.currentUser.email || '',
+      pickupLabel: orderRecord.pickupLabel,
+      total: orderRecord.total,
+      paymentMethod: orderRecord.paymentMethod || 'counter',
+      paymentStatus: orderRecord.paymentStatus || 'pay_at_counter',
+      promoCode: orderRecord.promoCode || '',
+      stage: orderRecord.stage ?? 1,
+      createdAtText: orderRecord.createdAt || '',
+      createdAt: serverTimestamp(),
+      items: (orderRecord.items || []).map((it) => ({
+        id: it.id,
+        name: it.name,
+        drizzleIds: (it.drizzles || []).map((d) => d.id)
+      }))
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Subscribes to the signed-in customer's live orders in Firestore.
+ */
+export function subscribeToCustomerOrders(uid, onOrders) {
+  if (!db || !uid) return () => {};
+  const q = query(collection(db, 'orders'), where('customerUid', '==', uid));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      if (typeof onOrders === 'function') onOrders(list);
+    },
+    () => {
+      // Ignore permission/offline errors
+    }
+  );
 }

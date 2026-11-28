@@ -1,9 +1,15 @@
 import { sound } from './sound.js';
 import { state, saveState } from './state.js';
 import { upsertCustomer, getCustomerByEmail, getCustomerTier, storeConfig } from './storeConfig.js';
+import {
+  isFirebaseConfigured,
+  firebaseSignUp,
+  firebaseSignIn,
+  firebaseSignOut
+} from './firebase.js';
 import { updateTotalsAndUI, showToast, switchStorefrontView } from './ui.js';
 
-function getInitials(name) {
+export function getInitials(name) {
   const parts = String(name || '')
     .trim()
     .split(/\s+/)
@@ -21,6 +27,19 @@ export function syncAccountUI() {
   }
 }
 
+function friendlyAuthError(err) {
+  const code = err?.code || '';
+  if (code.includes('email-already-in-use')) return 'That email is already registered — try Sign In.';
+  if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
+    return 'Incorrect email or password.';
+  }
+  if (code.includes('weak-password')) return 'Password must be at least 6 characters.';
+  if (code.includes('operation-not-allowed')) {
+    return 'Enable Email/Password sign-in in Firebase Console → Authentication.';
+  }
+  return err?.message || 'Could not sign in right now.';
+}
+
 export function setupAccountAuth() {
   const authModal = document.getElementById('auth-modal');
   const authFormView = document.getElementById('auth-form-view');
@@ -32,15 +51,18 @@ export function setupAccountAuth() {
   const phoneGroup = document.getElementById('auth-phone-group');
   const modalTitle = document.getElementById('auth-modal-title');
   const submitBtn = document.getElementById('auth-submit-btn');
+  const errorMsg = document.getElementById('auth-error-msg');
   let isSignUpMode = true;
 
   const closeAuthModal = () => {
     authModal.classList.add('hidden');
     authModal.classList.remove('flex');
+    if (errorMsg) errorMsg.textContent = '';
   };
 
   const openAuthModal = () => {
     sound.playPickup();
+    if (errorMsg) errorMsg.textContent = '';
     if (state.user) {
       authFormView.classList.add('hidden');
       authProfileView.classList.remove('hidden');
@@ -82,6 +104,7 @@ export function setupAccountAuth() {
 
   tabSignup.addEventListener('click', () => {
     isSignUpMode = true;
+    if (errorMsg) errorMsg.textContent = '';
     tabSignup.classList.add('bg-[#43242b]', 'text-white');
     tabSignup.classList.remove('text-[#5b313a]');
     tabSignin.classList.remove('bg-[#43242b]', 'text-white');
@@ -89,11 +112,12 @@ export function setupAccountAuth() {
     nameGroup.classList.remove('hidden');
     if (phoneGroup) phoneGroup.classList.remove('hidden');
     modalTitle.textContent = 'Create your bakery pass';
-    submitBtn.textContent = 'Join Sweet Club & Unlock 10% Off ✨';
+    submitBtn.textContent = `Join Sweet Club & Unlock ${storeConfig.loyalty.memberDiscountPct}% Off ✨`;
   });
 
   tabSignin.addEventListener('click', () => {
     isSignUpMode = false;
+    if (errorMsg) errorMsg.textContent = '';
     tabSignin.classList.add('bg-[#43242b]', 'text-white');
     tabSignin.classList.remove('text-[#5b313a]');
     tabSignup.classList.remove('bg-[#43242b]', 'text-white');
@@ -104,33 +128,67 @@ export function setupAccountAuth() {
     submitBtn.textContent = 'Sign In to Sweet Club ♥';
   });
 
-  authForm.addEventListener('submit', (e) => {
+  authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (errorMsg) errorMsg.textContent = '';
+
     const rawEmail = document.getElementById('auth-email-input').value.trim();
+    const rawPassword = document.getElementById('auth-password-input').value;
     const rawName = document.getElementById('auth-name-input').value.trim();
-    const displayName = isSignUpMode && rawName ? rawName : rawEmail.split('@')[0];
-    const initials = getInitials(displayName);
+    const rawPhone = isSignUpMode ? document.getElementById('auth-phone-input').value.trim() : '';
 
-    state.user = {
-      name: displayName,
-      email: rawEmail,
-      phone: isSignUpMode ? document.getElementById('auth-phone-input').value.trim() : '',
-      initials
-    };
+    let displayName = isSignUpMode && rawName ? rawName : rawEmail.split('@')[0];
+    let uid = null;
 
-    upsertCustomer(state.user);
-    saveState();
-    syncAccountUI();
-    sound.playChaChing();
-    closeAuthModal();
-    updateTotalsAndUI();
-    showToast(
-      `Welcome ${displayName}! ${storeConfig.loyalty.memberDiscountPct}% Sweet Club discount applied.`,
-      '👑'
-    );
+    submitBtn.disabled = true;
+    const prevLabel = submitBtn.textContent;
+    submitBtn.textContent = isSignUpMode ? 'Creating bakery pass…' : 'Signing in…';
+
+    try {
+      if (isFirebaseConfigured) {
+        const fbUser = isSignUpMode
+          ? await firebaseSignUp(rawEmail, rawPassword, displayName, rawPhone)
+          : await firebaseSignIn(rawEmail, rawPassword);
+        if (fbUser) {
+          uid = fbUser.uid;
+          if (fbUser.displayName) displayName = fbUser.displayName;
+        }
+      }
+
+      const initials = getInitials(displayName);
+      state.user = {
+        uid,
+        name: displayName,
+        email: rawEmail,
+        phone: rawPhone,
+        initials
+      };
+
+      upsertCustomer(state.user);
+      saveState();
+      syncAccountUI();
+      sound.playChaChing();
+      closeAuthModal();
+      updateTotalsAndUI();
+      showToast(
+        `Welcome ${displayName}! ${storeConfig.loyalty.memberDiscountPct}% Sweet Club discount applied.`,
+        '👑'
+      );
+    } catch (err) {
+      sound.playRemove();
+      if (errorMsg) errorMsg.textContent = friendlyAuthError(err);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevLabel;
+    }
   });
 
-  document.getElementById('auth-signout-btn').addEventListener('click', () => {
+  document.getElementById('auth-signout-btn').addEventListener('click', async () => {
+    try {
+      await firebaseSignOut();
+    } catch {
+      // Ignore sign-out errors
+    }
     state.user = null;
     authForm.reset();
     saveState();

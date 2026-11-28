@@ -1,5 +1,6 @@
 import { getPickupTimes } from './catalog.js';
 import { submitCheckoutOrder } from './payments.js';
+import { saveOrderToCloud } from './firebase.js';
 import {
   storeConfig,
   formatMoney,
@@ -303,7 +304,7 @@ async function completeSlideOrder() {
     });
   }
 
-  state.orders.unshift({
+  const newOrderRecord = {
     id: orderNum,
     pickupLabel: slot.label,
     total: orderResult.total,
@@ -315,7 +316,10 @@ async function completeSlideOrder() {
     items: packedItems,
     stage: 1,
     createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  });
+  };
+
+  state.orders.unshift(newOrderRecord);
+  saveOrderToCloud(newOrderRecord);
 
   state.boxSlots = Array(MAX_SLOTS).fill(null);
   state.pendingSlots.clear();

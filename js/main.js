@@ -1,7 +1,19 @@
 import { sound } from './sound.js';
-import { loadStoreConfig, storeConfig, saveStoreConfig } from './storeConfig.js';
-import { isFirebaseConfigured, subscribeToCloudStoreConfig } from './firebase.js';
-import { state, loadState, getFilteredCatalog } from './state.js';
+import {
+  loadStoreConfig,
+  storeConfig,
+  saveStoreConfig,
+  getLiveCatalog,
+  getLiveSauces,
+  upsertCustomer
+} from './storeConfig.js';
+import {
+  isFirebaseConfigured,
+  subscribeToCloudStoreConfig,
+  subscribeToAuthChanges,
+  subscribeToCustomerOrders
+} from './firebase.js';
+import { state, loadState, saveState, getFilteredCatalog } from './state.js';
 import {
   initHomeFeaturedGrid,
   renderDisplayCaseShelf,
@@ -10,6 +22,8 @@ import {
   renderBoxSlots,
   clearBox,
   updateOrdersBadge,
+  updateTotalsAndUI,
+  renderOrdersList,
   switchStorefrontView,
   setBeforeViewSwitchCallback,
   setAdminViewEnterCallback,
@@ -18,7 +32,7 @@ import {
 import { cancelActivePour } from './pourEngine.js';
 import { setupPointerInteractions } from './interactions.js';
 import { setupCheckout, openEditorialCheckoutModal } from './checkout.js';
-import { setupAccountAuth, syncAccountUI } from './auth.js';
+import { setupAccountAuth, syncAccountUI, getInitials } from './auth.js';
 import { setupAdminDashboard, renderAdminDashboard } from './admin.js';
 
 window.addEventListener('error', () => {
@@ -50,7 +64,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setupAccountAuth();
   setupAdminDashboard();
 
-  // Live Firestore store sync when Firebase env vars are configured
+  // Live Firestore store & Auth session sync when Firebase env vars are configured
   if (isFirebaseConfigured) {
     subscribeToCloudStoreConfig((cloudData) => {
       if (cloudData.catalog) storeConfig.catalog = cloudData.catalog;
@@ -63,6 +77,60 @@ window.addEventListener('DOMContentLoaded', () => {
       renderDisplayCaseShelf();
       initSauces();
       updateTotalsAndUI();
+    });
+
+    let unsubOrders = null;
+    subscribeToAuthChanges((fbUser) => {
+      if (unsubOrders) {
+        unsubOrders();
+        unsubOrders = null;
+      }
+      if (fbUser) {
+        const displayName = fbUser.displayName || (fbUser.email ? fbUser.email.split('@')[0] : 'Member');
+        state.user = {
+          uid: fbUser.uid,
+          name: displayName,
+          email: fbUser.email || '',
+          phone: state.user?.phone || '',
+          initials: getInitials(displayName)
+        };
+        upsertCustomer(state.user);
+        saveState();
+        syncAccountUI();
+        updateTotalsAndUI();
+
+        unsubOrders = subscribeToCustomerOrders(fbUser.uid, (cloudOrders) => {
+          if (!Array.isArray(cloudOrders) || cloudOrders.length === 0) return;
+          const catalog = getLiveCatalog();
+          const sauces = getLiveSauces();
+          state.orders = cloudOrders.map((ord) => ({
+            id: ord.id,
+            pickupLabel: ord.pickupLabel,
+            total: ord.total,
+            paymentMethod: ord.paymentMethod || 'counter',
+            paymentStatus: ord.paymentStatus || 'pay_at_counter',
+            customerName: ord.customerName || displayName,
+            customerEmail: ord.customerEmail || fbUser.email || '',
+            promoCode: ord.promoCode || '',
+            stage: ord.stage ?? 1,
+            createdAt: ord.createdAtText || '',
+            items: (ord.items || []).map((it) => {
+              const p = catalog.find((c) => c.id === it.id);
+              return {
+                id: it.id,
+                name: it.name || p?.name || 'Bakery Treat',
+                svg: p?.svg || '',
+                drizzles: (it.drizzleIds || [])
+                  .map((dId) => sauces.find((s) => s.id === dId))
+                  .filter(Boolean)
+              };
+            })
+          }));
+          saveState();
+          updateOrdersBadge();
+          if (state.activeView === 'orders') renderOrdersList();
+        });
+      }
     });
   }
 

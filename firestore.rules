@@ -15,7 +15,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Orders: customers can read their own orders; writes go through Cloud Function or Admin
+    // Orders: signed-in customers can create & read their own orders; admins manage all
     match /orders/{orderId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
       allow create: if isSignedIn() && request.resource.data.customerUid == request.auth.uid;
@@ -25,8 +25,12 @@ service cloud.firestore {
     // Customer CRM profiles
     match /customers/{customerId} {
       allow read: if isAdmin() || (isSignedIn() && request.auth.uid == customerId);
-      allow create, update: if isAdmin() || (isSignedIn() && request.auth.uid == customerId
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['points', 'totalSpend', 'orderCount']));
+      allow create: if isAdmin() || (isSignedIn() && request.auth.uid == customerId);
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.uid == customerId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['points', 'totalSpend', 'orderCount'])
+      );
       allow delete: if isAdmin();
     }
   }

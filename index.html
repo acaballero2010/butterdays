@@ -506,10 +506,15 @@
             <label for="auth-email-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Email Address</label>
             <input id="auth-email-input" type="email" required placeholder="camille@butterdays.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
           </div>
+          <div>
+            <label for="auth-password-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Password</label>
+            <input id="auth-password-input" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
+          </div>
           <div id="auth-phone-group">
             <label for="auth-phone-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Phone for Pickup SMS</label>
             <input id="auth-phone-input" type="tel" placeholder="+63 917 555 0192" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
           </div>
+          <div id="auth-error-msg" class="text-[11px] font-semibold text-[#a4133c] min-h-[14px]"></div>
           <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-full bg-[#43242b] hover:bg-[#5b313a] active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer mt-1">
             Join Sweet Club &amp; Unlock 10% Off ✨
           </button>
