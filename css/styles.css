@@ -1,0 +1,652 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pink-wall: #f8dce6;
+  --pink-deep: #874756;
+  --rose-gold: #b86b7d;
+  --cream-paper: #fdf6e7;
+  --espresso: #43242b;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    /* Diagonal sunlit bakery window beam */
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 250, 252, 0.16) 24%,
+      transparent 42%,
+      rgba(255, 245, 248, 0.28) 58%,
+      transparent 74%
+    ),
+    /* Warm boutique interior lighting */
+    radial-gradient(ellipse at 88% 12%, rgba(255, 246, 232, 0.78) 0%, transparent 42%),
+    radial-gradient(ellipse at 14% 16%, rgba(255, 238, 244, 0.72) 0%, transparent 45%),
+    /* Subtle Parisian wall paneling molding */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 2px,
+      transparent 2px,
+      transparent 128px,
+      rgba(186, 114, 138, 0.14) 128px,
+      rgba(186, 114, 138, 0.14) 130px,
+      transparent 130px,
+      transparent 148px
+    ),
+    linear-gradient(180deg, #f6cddb 0%, #f1b8cc 46%, #e7a7be 100%);
+  color: var(--espresso);
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .countertop-three-col {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 740px) {
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .top-showcase-zone {
+    height: 48dvh;
+  }
+
+  .bottom-counter-zone {
+    height: 52dvh;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+.font-mono-reg {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Curved Glass Pastry Display Case (Translucent Boutique Cabinet) */
+.glass-case-outer {
+  background:
+    /* Curved side-glass edge highlights */
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.06) 5%,
+      transparent 14%,
+      transparent 86%,
+      rgba(255, 255, 255, 0.08) 95%,
+      rgba(255, 255, 255, 0.38) 100%
+    ),
+    /* Warm translucent glass tint letting the sunlit pink shop wall glow through */
+    linear-gradient(
+      172deg,
+      rgba(255, 248, 251, 0.44) 0%,
+      rgba(252, 232, 240, 0.24) 48%,
+      rgba(232, 180, 198, 0.34) 100%
+    );
+  border: 5px solid #741e35;
+  border-bottom-width: 11px;
+  border-radius: 58px 58px 14px 14px;
+  box-shadow:
+    0 24px 44px -8px rgba(76, 20, 38, 0.42),
+    inset 0 6px 18px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 22px rgba(118, 32, 54, 0.24),
+    0 0 0 2px #e09ab0,
+    0 3px 0 3px #521122;
+  backdrop-filter: blur(2.5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.12) 19%,
+    transparent 34%,
+    rgba(255, 255, 255, 0.14) 64%,
+    rgba(255, 255, 255, 0.04) 74%,
+    transparent 84%
+  );
+  pointer-events: none;
+  z-index: 25;
+}
+
+.case-warm-glow {
+  background-image:
+    radial-gradient(ellipse at 50% 4%, rgba(255, 234, 186, 0.56) 0%, transparent 56%),
+    radial-gradient(ellipse at 50% 54%, rgba(255, 234, 194, 0.42) 0%, transparent 58%);
+}
+
+/* Soft Depth-of-Field Parisian Shop Interior Backdrop */
+.shop-interior-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shop-window-light {
+  position: absolute;
+  top: -10%;
+  right: -4%;
+  width: 34vw;
+  height: 58vh;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.35) 0px,
+      rgba(255, 255, 255, 0.35) 48px,
+      rgba(232, 182, 200, 0.32) 48px,
+      rgba(232, 182, 200, 0.32) 56px
+    ),
+    radial-gradient(ellipse at 65% 30%, rgba(255, 250, 240, 0.78) 0%, rgba(255, 238, 244, 0.15) 68%, transparent 100%);
+  transform: skewX(-14deg);
+  filter: blur(7px);
+  opacity: 0.72;
+}
+
+.shop-wall-molding-left {
+  position: absolute;
+  top: 6%;
+  left: 2%;
+  width: 18vw;
+  height: 46vh;
+  border: 6px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 2px rgba(196, 126, 150, 0.16);
+  border-radius: 6px;
+  filter: blur(1.5px);
+  opacity: 0.65;
+}
+
+.glass-shelf {
+  height: 8px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(220, 235, 242, 0.62) 60%,
+    rgba(164, 128, 140, 0.45) 100%
+  );
+  border-radius: 999px;
+  box-shadow: 0 6px 12px rgba(85, 38, 52, 0.16);
+}
+
+.oval-plate {
+  background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f6efe2 72%, #dfcfb8 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 5px 10px rgba(74, 34, 46, 0.22),
+    inset 0 -2px 3px rgba(168, 144, 114, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.price-pill {
+  background: rgba(255, 252, 247, 0.95);
+  border: 1px solid rgba(196, 166, 142, 0.55);
+  box-shadow: 0 3px 8px rgba(74, 34, 46, 0.14);
+}
+
+/* Fluted Pastel-Pink Bakery Counter Base + Rose Marble Countertop */
+.shop-scene-counter {
+  position: relative;
+  background:
+    /* Subtle rose-marble diagonal veins */
+    linear-gradient(
+      118deg,
+      transparent 16%,
+      rgba(206, 152, 174, 0.24) 18%,
+      transparent 20%,
+      transparent 52%,
+      rgba(196, 138, 162, 0.2) 54%,
+      transparent 56%,
+      transparent 76%,
+      rgba(214, 162, 184, 0.24) 78%,
+      transparent 80%
+    ),
+    /* Warm sunlit reflection across the marble counter */
+    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 251, 0.52) 44%, transparent 74%),
+    radial-gradient(ellipse at 10% 88%, rgba(218, 174, 196, 0.62) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 84%, rgba(212, 164, 188, 0.66) 0%, transparent 55%),
+    linear-gradient(180deg, #f6e9ef 0%, #eedae3 50%, #e1c4d2 100%);
+  border-top: none;
+  box-shadow: 0 -18px 36px rgba(88, 28, 48, 0.22);
+}
+
+.shop-fluted-apron {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 132px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* Deep realistic overhang shadow cast by the display case onto the pink flutes */
+    linear-gradient(
+      180deg,
+      rgba(78, 22, 40, 0.44) 0%,
+      rgba(96, 34, 54, 0.22) 22%,
+      rgba(112, 42, 64, 0.05) 52%,
+      transparent 100%
+    ),
+    /* 3D cylindrical pastel-pink vertical flutes */
+    repeating-linear-gradient(
+      90deg,
+      #de9fb6 0px,
+      #f6d4e1 6px,
+      #ffeff5 11px,
+      #e9b2c6 17px,
+      #cf8aa4 22px
+    );
+  border-bottom: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 22px rgba(102, 42, 62, 0.18);
+}
+
+/* Vintage 3D Mechanical Pink Cash Register */
+.vintage-register {
+  position: relative;
+  filter: drop-shadow(0 18px 18px rgba(78, 30, 46, 0.28));
+}
+
+.register-marquee {
+  background: linear-gradient(180deg, #6d1f33 0%, #4c1120 62%, #3a0b17 100%);
+  border: 2.5px solid #e7c598;
+  box-shadow:
+    0 6px 12px rgba(68, 20, 34, 0.34),
+    inset 0 2px 5px rgba(255, 210, 222, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.55);
+}
+
+.register-upper-deck {
+  background: linear-gradient(168deg, #fbd2e0 0%, #f1b3c7 48%, #dc92aa 100%);
+  border: 1.5px solid #fde8ef;
+  border-bottom-color: #c1728c;
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.85),
+    inset 0 -6px 10px rgba(154, 76, 102, 0.32),
+    0 6px 10px rgba(84, 34, 50, 0.22);
+}
+
+.register-keypad-well {
+  background: linear-gradient(180deg, #d78da6 0%, #e5a4ba 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(102, 42, 62, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.reg-key-round {
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f7ecd6 68%, #d7c099 100%);
+  border: 1.5px solid #4d2932;
+  box-shadow:
+    0 2px 0 #3a1a22,
+    0 3px 4px rgba(56, 20, 30, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.reg-key-round:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #3a1a22;
+}
+
+.reg-key-burgundy {
+  background: linear-gradient(180deg, #982846 0%, #6b152c 65%, #4d0d1e 100%);
+  border: 1.5px solid #3c0916;
+  box-shadow:
+    0 2px 0 #320813,
+    0 3px 4px rgba(56, 16, 26, 0.35),
+    inset 0 1px 1px rgba(255, 190, 206, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.reg-key-burgundy:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #320813;
+}
+
+.register-drawer {
+  background: linear-gradient(180deg, #f4bfd1 0%, #e29db5 55%, #cf829d 100%);
+  border: 1.5px solid #fce4ec;
+  border-top-color: #c27490;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(132, 58, 84, 0.35);
+}
+
+@keyframes crankPull {
+  0% { transform: rotate(0deg); }
+  45% { transform: rotate(38deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-crank {
+  animation: crankPull 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Wax-Lined 3D Pink Bakery Box */
+.bakery-box-shell {
+  background: linear-gradient(152deg, #fbd2e0 0%, #e7a0b8 55%, #d685a0 100%);
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow:
+    0 22px 36px -8px rgba(78, 28, 46, 0.38),
+    0 6px 12px -2px rgba(78, 28, 46, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(154, 72, 98, 0.42),
+    0 0 0 1.5px #cf7e99;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+  position: relative;
+}
+
+.bakery-box-shell.drag-over {
+  transform: scale(1.03);
+  box-shadow:
+    0 24px 40px -8px rgba(184, 107, 125, 0.56),
+    0 0 0 3px #d4a359;
+}
+
+.wax-paper-liner {
+  background-color: #fbf2dd;
+  background-image:
+    /* Soft crinkled parchment paper folds & corner creases */
+    linear-gradient(135deg, rgba(226, 200, 158, 0.45) 0%, transparent 18%),
+    linear-gradient(225deg, rgba(222, 194, 150, 0.42) 0%, transparent 18%),
+    linear-gradient(45deg, rgba(218, 188, 142, 0.38) 0%, transparent 16%),
+    linear-gradient(315deg, rgba(218, 188, 142, 0.4) 0%, transparent 16%),
+    radial-gradient(ellipse at 24% 26%, rgba(255, 253, 246, 0.82) 0%, transparent 48%),
+    radial-gradient(ellipse at 76% 74%, rgba(232, 206, 164, 0.36) 0%, transparent 52%);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 8px 16px rgba(120, 74, 48, 0.24),
+    inset 0 -4px 10px rgba(120, 74, 48, 0.16),
+    0 0 0 1px rgba(206, 146, 166, 0.55);
+  position: relative;
+  overflow: hidden;
+}
+
+.box-slot {
+  border-radius: 999px;
+  border: 1px solid rgba(196, 162, 120, 0.22);
+  background: radial-gradient(circle, rgba(235, 212, 174, 0.18) 0%, transparent 72%);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.box-slot.occupied {
+  border-color: transparent;
+  background: transparent;
+}
+
+.box-slot.sauce-target-glow {
+  border: 2px solid #d4a359;
+  background: rgba(255, 246, 224, 0.72);
+  box-shadow: 0 0 14px rgba(212, 163, 89, 0.55);
+  transform: scale(1.05);
+}
+
+/* White-Gloved Baker's Hand Custom Cursors */
+.glove-cursor-zone,
+.pastry-draggable,
+.sauce-draggable {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='1.5' stdDeviation='1.2' flood-color='%2343242b' flood-opacity='0.35'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M12 4.5c1.1 0 2 .9 2 2V13h.8V5.5c0-1.1.9-2 2-2s2 .9 2 2V13h.8V7c0-1.1.9-2 2-2s2 .9 2 2v7.5h.6V10c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v8.8c0 4.6-3.4 8.2-8 8.2h-2.6c-3.2 0-5.8-1.8-7.2-4.6l-3-5.6c-.5-1-.1-2.2.9-2.7s2.2-.1 2.8.8l1.3 2V6.5c0-1.1.9-2 2-2z' fill='%23ffffff' stroke='%238c6d76' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M12 24.5h10.5' stroke='%23e2ccd4' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M14.2 14.5v4.5M17.5 14v5M20.8 14.8v4' stroke='%23e7d6dc' stroke-width='1' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 14 8, grab;
+}
+
+body.is-grabbing,
+body.is-grabbing *,
+.pastry-draggable:active,
+.sauce-draggable:active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='1.5' stdDeviation='1.2' flood-color='%2343242b' flood-opacity='0.38'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M9.5 13.5c0-1.3 1-2.3 2.2-2.3.7 0 1.3.3 1.7.8.3-1 1.2-1.7 2.2-1.7.8 0 1.5.4 1.9 1 .4-.7 1.1-1.1 2-1.1 1.2 0 2.2.9 2.3 2.1.4-.3.9-.5 1.5-.5 1.3 0 2.2 1 2.2 2.3v5.4c0 4.5-3.4 8-7.9 8h-2.8c-3.5 0-6.3-2.2-7.3-5.4l-1.1-3.5c-.4-1.2.3-2.5 1.5-2.8.6-.2 1.1-.1 1.6.2v-2.5z' fill='%23ffffff' stroke='%23785560' stroke-width='1.25' stroke-linejoin='round'/%3E%3Cpath d='M13.3 12.2v4.6M17.3 11.4v5.2M21.2 12.2v4.4' stroke='%23dec7d0' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M12 24.6h10' stroke='%23e2ccd4' stroke-width='1.2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 15 14, grabbing !important;
+}
+
+/* Interactive Draggables & Animations */
+.pastry-draggable,
+.sauce-draggable {
+  touch-action: none;
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.2s ease;
+}
+
+.pastry-draggable:hover,
+.sauce-draggable:hover {
+  transform: translateY(-4px) scale(1.06);
+  filter: drop-shadow(0 8px 12px rgba(74, 34, 46, 0.22));
+}
+
+.pastry-draggable:active,
+.sauce-draggable:active {
+  transform: scale(0.96);
+}
+
+@keyframes slotPopIn {
+  0% {
+    transform: scale(0.35) rotate(-10deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-slot-pop {
+  animation: slotPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes revealDrizzle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    transform: translate(-50%, 0) scale(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -44px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.floating-price-tag {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUpFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) scale(1.15) rotate(-5deg);
+  filter: drop-shadow(0 16px 20px rgba(67, 36, 43, 0.35));
+  display: none;
+}
+
+#pour-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9995;
+  overflow: hidden;
+}
+
+/* Editorial Checkout Modal & Flip-Clock */
+.editorial-checkout-card {
+  background: linear-gradient(155deg, #fbf4f8 0%, #f5e6f0 55%, #eed9e8 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 60px -12px rgba(92, 42, 62, 0.32),
+    0 0 0 1px rgba(214, 174, 194, 0.45);
+}
+
+.bag-pickup-band {
+  background: linear-gradient(180deg, #faf2c8 0%, #f3e6a8 100%);
+  border: 1px solid rgba(212, 185, 114, 0.65);
+  box-shadow:
+    0 8px 18px rgba(84, 34, 52, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+@keyframes bandReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-6deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+}
+
+.animate-band-reveal {
+  animation: bandReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.flip-clock-shell {
+  background: linear-gradient(165deg, #f9d5df 0%, #eab5c5 55%, #d693a7 100%);
+  border: 2px solid #fce7ee;
+  border-radius: 22px 22px 16px 16px;
+  box-shadow:
+    0 12px 24px rgba(102, 45, 60, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(145, 72, 92, 0.35);
+}
+
+.flip-digit-window {
+  background: linear-gradient(180deg, #2b1d22 0%, #1c1215 48%, #26181d 52%, #170e11 100%);
+  border: 2px solid #d4a359;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.flip-digit-window::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.slide-pill-track {
+  background: linear-gradient(180deg, #cfa6be 0%, #bc8ea9 100%);
+  box-shadow: inset 0 2px 6px rgba(78, 38, 56, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-pill-thumb {
+  background: linear-gradient(145deg, #ffffff 0%, #f9edf3 100%);
+  box-shadow: 0 4px 12px rgba(78, 38, 56, 0.28);
+  border: 1.5px solid #e7c5d6;
+  cursor: grab;
+  touch-action: none;
+}
+
+.slide-pill-thumb:active {
+  cursor: grabbing;
+}
+
+/* Storefront Navigation & Multi-View Transitions */
+.view-section {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view-hidden {
+  display: none !important;
+}
+
+.hero-card-glow {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 253, 0.92) 0%,
+    rgba(252, 234, 241, 0.88) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 54px -12px rgba(110, 48, 66, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.case-arrow-btn {
+  background: rgba(255, 252, 253, 0.94);
+  border: 1.5px solid #e3b5c3;
+  box-shadow: 0 6px 16px rgba(95, 42, 58, 0.18);
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.2s ease;
+}
+
+.case-arrow-btn:hover:not(:disabled) {
+  background: #ffffff;
+  transform: scale(1.1);
+}
+
+.case-arrow-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+@keyframes shelfSlideIn {
+  0% {
+    opacity: 0.2;
+    transform: translateX(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-shelf-page {
+  animation: shelfSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

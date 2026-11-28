@@ -1,0 +1,16 @@
+{
+  "name": "Butter Days — Boutique Bakery Storefront",
+  "short_name": "Butter Days",
+  "description": "Hand-packed Parisian pastries and chunky New York cookies, warm from our pink counter.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6cddb",
+  "theme_color": "#43242b",
+  "icons": [
+    {
+      "src": "./assets/items/cinnamon-roll.png",
+      "sizes": "340x340",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "butterdays-bakery-storefront",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Butter Days — Production Boutique Bakery Storefront (Vite + Tailwind + Firebase)",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --port 3000",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "firebase": "^11.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  }
+}
