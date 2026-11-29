@@ -10,6 +10,8 @@ function buildDefaultCatalog() {
     name: p.name,
     price: p.price,
     category: p.category,
+    tastingNote: p.tastingNote || '',
+    allergens: p.allergens || ['Wheat', 'Dairy', 'Eggs'],
     imageUrl: `./assets/items/${p.id}.png`,
     inStock: true,
     stockCount: 24,
@@ -213,9 +215,14 @@ function buildCustomItemSprites(item) {
 
 export function getLiveCatalog() {
   return storeConfig.catalog.map((item) => {
+    const base = PASTRIES.find((p) => p.id === item.id);
     const sprites = buildCustomItemSprites(item);
     return {
       ...item,
+      tastingNote: item.tastingNote || base?.tastingNote || 'Freshly baked in small batches every hour.',
+      allergens: Array.isArray(item.allergens) && item.allergens.length > 0
+        ? item.allergens
+        : base?.allergens || ['Wheat', 'Dairy', 'Eggs'],
       shelfSvg: sprites.shelfSvg,
       svg: sprites.boxSvg
     };

@@ -124,6 +124,7 @@ export function saveState() {
         customerName: order.customerName,
         customerEmail: order.customerEmail || '',
         promoCode: order.promoCode || '',
+        giftNote: order.giftNote || '',
         stage: order.stage,
         createdAt: order.createdAt,
         items: order.items.map((it) => ({

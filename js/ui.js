@@ -1,4 +1,4 @@
-import { ORDER_STAGES } from './catalog.js';
+import { ORDER_STAGES, PRESET_BOXES } from './catalog.js';
 import {
   storeConfig,
   getLiveCatalog,
@@ -342,12 +342,40 @@ export function renderDisplayCaseShelf() {
         }
       </div>
       <div class="oval-plate w-32 h-6 sm:w-40 sm:h-7 lg:w-44 lg:h-8"></div>
-      <div class="price-pill -mt-1.5 relative z-20 px-2.5 py-0.5 rounded-full text-center leading-tight">
-        <div class="text-[9px] sm:text-[11px] font-bold text-[#43242b] truncate max-w-[115px] sm:max-w-[144px]">${escapeHtml(pastry.name)}</div>
-        <div class="text-[9px] sm:text-[10px] font-semibold text-[#9e4f65]">${formatMoney(pastry.price)}</div>
+      <div class="price-pill -mt-1.5 relative z-20 px-2.5 py-0.5 rounded-full text-center leading-tight flex items-center gap-1.5">
+        <div class="min-w-0">
+          <div class="text-[9px] sm:text-[11px] font-bold text-[#43242b] truncate max-w-[100px] sm:max-w-[128px]">${escapeHtml(pastry.name)}</div>
+          <div class="text-[9px] sm:text-[10px] font-semibold text-[#9e4f65]">${formatMoney(pastry.price)}</div>
+        </div>
+        <button
+          type="button"
+          data-info-id="${pastry.id}"
+          aria-label="Tasting notes & allergens for ${escapeHtml(pastry.name)}"
+          title="Tasting notes & allergens"
+          class="treat-info-btn w-4 h-4 rounded-full bg-[#fce7ef] hover:bg-[#43242b] hover:text-white text-[#874756] text-[9px] font-bold flex items-center justify-center shrink-0 transition cursor-pointer"
+        >
+          i
+        </button>
       </div>
     `;
     container.appendChild(card);
+  });
+
+  shelfTopEl.querySelectorAll('.treat-info-btn').forEach((btn) => {
+    btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sound.playKeyClick();
+      openTreatInfoModal(btn.dataset.infoId);
+    });
+  });
+  shelfBottomEl.querySelectorAll('.treat-info-btn').forEach((btn) => {
+    btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sound.playKeyClick();
+      openTreatInfoModal(btn.dataset.infoId);
+    });
   });
 
   const pageIndicator = document.getElementById('case-page-indicator');
@@ -362,6 +390,103 @@ export function renderDisplayCaseShelf() {
     nextBtn.disabled = state.casePage >= totalPages - 1;
     nextBtn.classList.toggle('hidden', totalPages <= 1);
   }
+}
+
+export function openTreatInfoModal(pastryId) {
+  const modal = document.getElementById('treat-info-modal');
+  if (!modal) return;
+  const pastry = getLiveCatalog().find((p) => p.id === pastryId);
+  if (!pastry) return;
+
+  document.getElementById('treat-info-image').innerHTML = pastry.svg;
+  document.getElementById('treat-info-name').textContent = pastry.name;
+  document.getElementById('treat-info-price').textContent = formatMoney(pastry.price);
+  document.getElementById('treat-info-note').textContent = pastry.tastingNote;
+  document.getElementById('treat-info-allergens').innerHTML = (pastry.allergens || [])
+    .map(
+      (a) =>
+        `<span class="bg-[#fce7ef] border border-[#e3b5c3] text-[#6e3545] text-[10px] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(a)}</span>`
+    )
+    .join('');
+
+  const addBtn = document.getElementById('treat-info-add-btn');
+  addBtn.disabled = pastry.inStock === false;
+  addBtn.textContent = pastry.inStock === false ? 'Currently Sold Out' : 'Add to My Box +';
+  addBtn.onclick = () => {
+    if (addPastryToBox(pastry.id)) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  };
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+export function initPresetBoxes() {
+  const container = document.getElementById('home-preset-boxes');
+  if (!container) return;
+  const catalog = getLiveCatalog();
+
+  container.innerHTML = PRESET_BOXES.map((preset) => {
+    const resolved = preset.itemIds
+      .map((id) => catalog.find((p) => p.id === id))
+      .filter(Boolean);
+    const total = resolved.reduce((s, p) => s + p.price, 0);
+    return `
+      <div class="bg-white/90 border border-[#e6c2d0] rounded-3xl p-4 shadow-sm flex flex-col justify-between gap-3">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-base text-[#3d1f26]">${preset.emoji} ${escapeHtml(preset.name)}</span>
+            <span class="font-mono-reg text-xs font-bold text-[#9e4f65]">${formatMoney(total)}</span>
+          </div>
+          <p class="text-xs text-[#6e424c] mt-0.5">${escapeHtml(preset.tagline)}</p>
+          <div class="flex items-center -space-x-2 mt-2.5">
+            ${resolved
+              .slice(0, 6)
+              .map(
+                (p) =>
+                  `<div class="w-9 h-9 rounded-full bg-[#fdf6e7] border border-[#e3b5c3] p-1 shadow-sm flex items-center justify-center">${p.svg}</div>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <button
+          type="button"
+          data-pack-preset="${preset.id}"
+          class="w-full py-2 rounded-full bg-[#43242b] hover:bg-[#5b313a] active:scale-[0.98] text-white text-xs font-bold transition cursor-pointer"
+        >
+          Pack This 6-Box →
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('[data-pack-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = PRESET_BOXES.find((p) => p.id === btn.dataset.packPreset);
+      if (!preset) return;
+      const liveCat = getLiveCatalog();
+      const packed = Array(MAX_SLOTS).fill(null);
+      let filled = 0;
+      preset.itemIds.slice(0, MAX_SLOTS).forEach((id, idx) => {
+        const item = liveCat.find((p) => p.id === id && p.inStock !== false);
+        if (item) {
+          packed[idx] = { ...item, drizzles: [] };
+          filled += 1;
+        }
+      });
+      if (filled === 0) {
+        showToast('Items in this preset are currently sold out.', '🎀');
+        return;
+      }
+      state.boxSlots = packed;
+      saveState();
+      sound.playChaChing();
+      switchStorefrontView('shop');
+      showToast(`Packed "${preset.name}" — customize glazes or checkout!`, preset.emoji);
+    });
+  });
 }
 
 export function initHomeFeaturedGrid() {
@@ -497,6 +622,27 @@ export function initRegisterKeys(onOpenCheckout) {
   }
 }
 
+function renderPickupPassBarcode(orderId) {
+  const seed = String(orderId || '1042');
+  const bars = [];
+  let x = 2;
+  for (let i = 0; i < 24; i++) {
+    const code = seed.charCodeAt(i % seed.length) + i * 7;
+    const w = (code % 3) + 1;
+    bars.push(`<rect x="${x}" y="0" width="${w}" height="20" fill="#43242b" rx="0.5"/>`);
+    x += w + ((code % 2) + 1.4);
+  }
+  return `
+    <div class="inline-flex items-center gap-2 bg-[#fdf6e7] border border-[#d4a359] rounded-xl px-2.5 py-1.5">
+      <svg viewBox="0 0 ${Math.ceil(x + 2)} 20" class="h-5 w-20" aria-hidden="true">${bars.join('')}</svg>
+      <div class="leading-none">
+        <div class="text-[8px] uppercase tracking-wider font-bold text-[#9e6b43]">Counter Pass</div>
+        <div class="font-mono-reg text-[10px] font-bold text-[#3d1f26]">BD-${escapeHtml(seed)}</div>
+      </div>
+    </div>
+  `;
+}
+
 export function renderOrdersList() {
   const container = document.getElementById('orders-list-container');
   if (!container) return;
@@ -551,21 +697,40 @@ export function renderOrdersList() {
           ).join('')}
         </div>
 
-        <!-- Packed Box Preview -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          ${order.items
-            .map(
-              (it) => `
-            <div class="bg-white/90 border border-[#e3b5c3] rounded-2xl px-2.5 py-1.5 flex items-center gap-2">
-              <div class="w-8 h-8 relative flex items-center justify-center">
-                ${it.svg}
-                ${renderDrizzleOverlaySVG(it.drizzles, false)}
+        <!-- Gift Note & Packed Box Preview + Counter Pass + Reorder -->
+        ${
+          order.giftNote
+            ? `<div class="bg-[#faf2c8]/80 border border-[#e3d18d] rounded-xl px-3 py-1.5 text-xs text-[#5c353f] font-display italic">
+                💌 "${escapeHtml(order.giftNote)}"
+              </div>`
+            : ''
+        }
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            ${order.items
+              .map(
+                (it) => `
+              <div class="bg-white/90 border border-[#e3b5c3] rounded-2xl px-2.5 py-1.5 flex items-center gap-2">
+                <div class="w-8 h-8 relative flex items-center justify-center">
+                  ${it.svg}
+                  ${renderDrizzleOverlaySVG(it.drizzles, false)}
+                </div>
+                <span class="text-xs font-semibold text-[#3d1f26]">${escapeHtml(it.name)}</span>
               </div>
-              <span class="text-xs font-semibold text-[#3d1f26]">${escapeHtml(it.name)}</span>
-            </div>
-          `
-            )
-            .join('')}
+            `
+              )
+              .join('')}
+          </div>
+          <div class="flex items-center gap-2 ml-auto">
+            ${renderPickupPassBarcode(order.id)}
+            <button
+              type="button"
+              data-reorder-idx="${idx}"
+              class="bg-[#43242b] hover:bg-[#5b313a] text-white text-[11px] font-bold px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer"
+            >
+              Reorder Box ↻
+            </button>
+          </div>
         </div>
       </div>
     `
@@ -581,6 +746,35 @@ export function renderOrdersList() {
         sound.playChaChing();
         renderOrdersList();
       }
+    });
+  });
+
+  container.querySelectorAll('[data-reorder-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const oIdx = Number(btn.dataset.reorderIdx);
+      const order = state.orders[oIdx];
+      if (!order) return;
+      const liveCat = getLiveCatalog();
+      const packed = Array(MAX_SLOTS).fill(null);
+      let filled = 0;
+      (order.items || []).slice(0, MAX_SLOTS).forEach((it, sIdx) => {
+        const match = liveCat.find(
+          (p) => (p.id === it.id || p.name === it.name) && p.inStock !== false
+        );
+        if (match) {
+          packed[sIdx] = { ...match, drizzles: [...(it.drizzles || [])] };
+          filled += 1;
+        }
+      });
+      if (filled === 0) {
+        showToast('Those treats are currently sold out.', '🎀');
+        return;
+      }
+      state.boxSlots = packed;
+      saveState();
+      sound.playChaChing();
+      switchStorefrontView('shop');
+      showToast(`Reordered box from Order #${order.id}!`, '🎀');
     });
   });
 }

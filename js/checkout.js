@@ -249,6 +249,9 @@ async function completeSlideOrder() {
   const confirmedPickupTime = document.getElementById('confirmed-pickup-time');
   const confirmedOrderNum = document.getElementById('confirmed-order-num');
 
+  const giftNoteInput = document.getElementById('gift-note-input');
+  const giftNote = giftNoteInput ? giftNoteInput.value.trim().slice(0, 80) : '';
+
   const slot = pickupTimes[selectedTimeIndex] || pickupTimes[0];
   const pricing = calculatePricingBreakdown();
   const packedItems = state.boxSlots.filter(Boolean).map((item) => ({
@@ -313,6 +316,7 @@ async function completeSlideOrder() {
     customerName: state.user ? state.user.name : 'Guest Sweet Tooth',
     customerEmail: state.user ? state.user.email : '',
     promoCode: pricing.activePromo ? pricing.activePromo.code : '',
+    giftNote,
     items: packedItems,
     stage: 1,
     createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -340,6 +344,16 @@ async function completeSlideOrder() {
   if (confirmedOrderNum) confirmedOrderNum.textContent = String(orderNum);
   if (bagBandPickupText) bagBandPickupText.textContent = `Pickup · ${displayTime}`;
 
+  const confirmedGiftNoteEl = document.getElementById('confirmed-gift-note');
+  if (confirmedGiftNoteEl) {
+    if (giftNote) {
+      confirmedGiftNoteEl.textContent = `💌 “${giftNote}”`;
+      confirmedGiftNoteEl.classList.remove('hidden');
+    } else {
+      confirmedGiftNoteEl.classList.add('hidden');
+    }
+  }
+
   checkoutFormCol.classList.add('hidden');
   orderConfirmedPanel.classList.remove('hidden');
   orderConfirmedPanel.classList.add('flex');
@@ -359,8 +373,10 @@ export function openEditorialCheckoutModal() {
   const checkoutModal = document.getElementById('checkout-modal');
   const promoInput = document.getElementById('promo-code-input');
   const promoFeedback = document.getElementById('promo-feedback-text');
+  const giftNoteInput = document.getElementById('gift-note-input');
   if (promoInput) promoInput.value = state.appliedPromoCode || '';
   if (promoFeedback) promoFeedback.textContent = '';
+  if (giftNoteInput) giftNoteInput.value = '';
 
   sound.playPickup();
   refreshAvailablePickupTimes();

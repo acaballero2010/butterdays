@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getPickupTimes } from '../js/catalog.js';
+import { getPickupTimes, PRESET_BOXES } from '../js/catalog.js';
 import {
   storeConfig,
   resetStoreConfig,
   clampNumber,
   sanitizeImageUrl,
-  validatePromoCode
+  validatePromoCode,
+  getLiveCatalog
 } from '../js/storeConfig.js';
 import { state, MAX_SLOTS, calculatePricingBreakdown } from '../js/state.js';
 
@@ -75,4 +76,19 @@ test('calculatePricingBreakdown stacks Sweet Club, 6-box bundle, and promo accur
   state.boxSlots = Array(MAX_SLOTS).fill(null);
   state.user = null;
   state.appliedPromoCode = null;
+});
+
+test('PRESET_BOXES map to valid 6-slot catalog treats with tasting notes and allergens', () => {
+  resetStoreConfig();
+  const catalog = getLiveCatalog();
+  assert.equal(PRESET_BOXES.length, 3);
+  for (const preset of PRESET_BOXES) {
+    assert.equal(preset.itemIds.length, 6);
+    for (const id of preset.itemIds) {
+      const item = catalog.find((c) => c.id === id);
+      assert.ok(item, `Preset item ${id} must exist in catalog`);
+      assert.ok(item.tastingNote && item.tastingNote.length > 10);
+      assert.ok(Array.isArray(item.allergens) && item.allergens.length > 0);
+    }
+  }
 });

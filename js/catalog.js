@@ -4,19 +4,148 @@ export const MAX_DRIZZLES_PER_ITEM = 3;
 
 export const ITEM_SPECS = [
   // Tray 1: Signature Artisanal Pastries & Classic Cookie
-  { id: 'cinnamon-roll', name: 'Cinnamon Roll', price: 5.00, category: 'pastry' },
-  { id: 'classic-og', name: 'Classic OG Cookie', price: 4.50, category: 'cookie' },
-  { id: 'butter-croissant', name: 'Butter Croissant', price: 4.50, category: 'pastry' },
-  { id: 'cardamom-knot', name: 'Cardamom Knot', price: 4.75, category: 'pastry' },
-  { id: 'strawberry-danish', name: 'Strawberry Danish', price: 5.50, category: 'pastry' },
-  { id: 'chocolate-babka', name: 'Chocolate Babka', price: 5.25, category: 'pastry' },
+  {
+    id: 'cinnamon-roll',
+    name: 'Cinnamon Roll',
+    price: 5.00,
+    category: 'pastry',
+    tastingNote: 'Pillow-soft brioche spiraled with Ceylon cinnamon brown butter and a warm vanilla bean glaze.',
+    allergens: ['Wheat', 'Dairy', 'Eggs']
+  },
+  {
+    id: 'classic-og',
+    name: 'Classic OG Cookie',
+    price: 4.50,
+    category: 'cookie',
+    tastingNote: 'Thick NY-style brown-butter cookie packed with 70% dark chocolate chunks and toasted walnuts.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Tree Nuts']
+  },
+  {
+    id: 'butter-croissant',
+    name: 'Butter Croissant',
+    price: 4.50,
+    category: 'pastry',
+    tastingNote: '27-layer laminated French cultured-butter pastry with a shattering golden crust and honeycomb crumb.',
+    allergens: ['Wheat', 'Dairy', 'Eggs']
+  },
+  {
+    id: 'cardamom-knot',
+    name: 'Cardamom Knot',
+    price: 4.75,
+    category: 'pastry',
+    tastingNote: 'Hand-braided Swedish sweet dough infused with freshly mortar-ground cardamom and sparkling pearl sugar.',
+    allergens: ['Wheat', 'Dairy', 'Eggs']
+  },
+  {
+    id: 'strawberry-danish',
+    name: 'Strawberry Danish',
+    price: 5.50,
+    category: 'pastry',
+    tastingNote: 'Crisp laminated pastry cradling silky Madagascar vanilla pastry cream and glazed fresh strawberries.',
+    allergens: ['Wheat', 'Dairy', 'Eggs']
+  },
+  {
+    id: 'chocolate-babka',
+    name: 'Chocolate Babka',
+    price: 5.25,
+    category: 'pastry',
+    tastingNote: 'Rich twisted brioche ribboned with dark Valrhona fudge and brushed with warm sugar syrup.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  },
   // Tray 2: Chunky New York Gourmet Cookies
-  { id: 'blackout-cookie', name: 'Blackout Fudge', price: 5.25, category: 'cookie' },
-  { id: 'red-velvet-cookie', name: 'Red Velvet Cream', price: 5.25, category: 'cookie' },
-  { id: 'bday-bomb', name: 'Bday Sprinkle Bomb', price: 5.00, category: 'cookie' },
-  { id: 'biscoff-crunch', name: 'Biscoff Lotus Crunch', price: 5.50, category: 'cookie' },
-  { id: 'carapretz-cookie', name: 'Carapretz Salted', price: 5.50, category: 'cookie' },
-  { id: 'uji-matcha', name: 'Uji Matcha White Choc', price: 5.50, category: 'cookie' }
+  {
+    id: 'blackout-cookie',
+    name: 'Blackout Fudge',
+    price: 5.25,
+    category: 'cookie',
+    tastingNote: 'Double Dutch-process dark cocoa dough with molten bittersweet chocolate pools in every bite.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  },
+  {
+    id: 'red-velvet-cookie',
+    name: 'Red Velvet Cream',
+    price: 5.25,
+    category: 'cookie',
+    tastingNote: 'Velvety crimson cocoa dough studded with caramelized creamy white chocolate chunks.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  },
+  {
+    id: 'bday-bomb',
+    name: 'Bday Sprinkle Bomb',
+    price: 5.00,
+    category: 'cookie',
+    tastingNote: 'Nostalgic vanilla cake-batter cookie loaded with rainbow jimmies and sweet white chocolate.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  },
+  {
+    id: 'biscoff-crunch',
+    name: 'Biscoff Lotus Crunch',
+    price: 5.50,
+    category: 'cookie',
+    tastingNote: 'Spiced caramelized speculoos cookie stuffed with cookie butter and crowned with a Lotus biscuit.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  },
+  {
+    id: 'carapretz-cookie',
+    name: 'Carapretz Salted',
+    price: 5.50,
+    category: 'cookie',
+    tastingNote: 'Sweet-and-salty brown butter dough with gooey amber caramel, crisp mini pretzels, and flaky sea salt.',
+    allergens: ['Wheat', 'Dairy', 'Eggs']
+  },
+  {
+    id: 'uji-matcha',
+    name: 'Uji Matcha White Choc',
+    price: 5.50,
+    category: 'cookie',
+    tastingNote: 'Vibrant Kyoto ceremonial Uji matcha dough balanced with creamy melted white chocolate chunks.',
+    allergens: ['Wheat', 'Dairy', 'Eggs', 'Soy']
+  }
+];
+
+export const PRESET_BOXES = [
+  {
+    id: 'parisian-morning',
+    name: 'Parisian Morning',
+    tagline: 'Flaky viennoiserie & spiced knots',
+    emoji: '🥐',
+    itemIds: [
+      'cinnamon-roll',
+      'butter-croissant',
+      'cardamom-knot',
+      'strawberry-danish',
+      'chocolate-babka',
+      'classic-og'
+    ]
+  },
+  {
+    id: 'choco-lovers',
+    name: "Chocolate Lover's",
+    tagline: 'Rich fudge, babka & dark chunks',
+    emoji: '🍫',
+    itemIds: [
+      'blackout-cookie',
+      'blackout-cookie',
+      'chocolate-babka',
+      'chocolate-babka',
+      'classic-og',
+      'red-velvet-cookie'
+    ]
+  },
+  {
+    id: 'bestsellers',
+    name: 'Best-Sellers Sampler',
+    tagline: 'Our 6 most-loved counter icons',
+    emoji: '🎀',
+    itemIds: [
+      'cinnamon-roll',
+      'classic-og',
+      'butter-croissant',
+      'red-velvet-cookie',
+      'bday-bomb',
+      'uji-matcha'
+    ]
+  }
 ];
 
 export const PASTRIES = ITEM_SPECS.map((spec, idx) => {

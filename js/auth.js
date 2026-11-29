@@ -5,6 +5,8 @@ import {
   isFirebaseConfigured,
   firebaseSignUp,
   firebaseSignIn,
+  firebaseGoogleSignIn,
+  firebaseResetPassword,
   firebaseSignOut
 } from './firebase.js';
 import { updateTotalsAndUI, showToast, switchStorefrontView } from './ui.js';
@@ -52,6 +54,8 @@ export function setupAccountAuth() {
   const modalTitle = document.getElementById('auth-modal-title');
   const submitBtn = document.getElementById('auth-submit-btn');
   const errorMsg = document.getElementById('auth-error-msg');
+  const forgotBtn = document.getElementById('auth-forgot-btn');
+  const googleBtn = document.getElementById('auth-google-btn');
   let isSignUpMode = true;
 
   const closeAuthModal = () => {
@@ -111,6 +115,7 @@ export function setupAccountAuth() {
     tabSignin.classList.add('text-[#5b313a]');
     nameGroup.classList.remove('hidden');
     if (phoneGroup) phoneGroup.classList.remove('hidden');
+    if (forgotBtn) forgotBtn.classList.add('hidden');
     modalTitle.textContent = 'Create your bakery pass';
     submitBtn.textContent = `Join Sweet Club & Unlock ${storeConfig.loyalty.memberDiscountPct}% Off ✨`;
   });
@@ -124,9 +129,71 @@ export function setupAccountAuth() {
     tabSignup.classList.add('text-[#5b313a]');
     nameGroup.classList.add('hidden');
     if (phoneGroup) phoneGroup.classList.add('hidden');
+    if (forgotBtn) forgotBtn.classList.remove('hidden');
     modalTitle.textContent = 'Welcome back, sweet tooth';
     submitBtn.textContent = 'Sign In to Sweet Club ♥';
   });
+
+  if (forgotBtn) {
+    forgotBtn.addEventListener('click', async () => {
+      const email = document.getElementById('auth-email-input').value.trim();
+      if (!email) {
+        if (errorMsg) errorMsg.textContent = 'Enter your email address above first.';
+        return;
+      }
+      if (!isFirebaseConfigured) {
+        showToast('Password reset requires Firebase Auth.', '✉️');
+        return;
+      }
+      try {
+        await firebaseResetPassword(email);
+        if (errorMsg) errorMsg.textContent = '';
+        showToast(`Password reset email sent to ${email}!`, '✉️');
+      } catch (err) {
+        if (errorMsg) errorMsg.textContent = friendlyAuthError(err);
+      }
+    });
+  }
+
+  if (googleBtn) {
+    googleBtn.addEventListener('click', async () => {
+      if (errorMsg) errorMsg.textContent = '';
+      if (!isFirebaseConfigured) {
+        showToast('Configure Firebase Auth to enable Google Sign-In.', '🔐');
+        return;
+      }
+      try {
+        const fbUser = await firebaseGoogleSignIn();
+        if (!fbUser) return;
+        const displayName = fbUser.displayName || (fbUser.email ? fbUser.email.split('@')[0] : 'Member');
+        state.user = {
+          uid: fbUser.uid,
+          name: displayName,
+          email: fbUser.email || '',
+          phone: '',
+          initials: getInitials(displayName)
+        };
+        upsertCustomer(state.user);
+        saveState();
+        syncAccountUI();
+        sound.playChaChing();
+        closeAuthModal();
+        updateTotalsAndUI();
+        showToast(
+          `Welcome ${displayName}! ${storeConfig.loyalty.memberDiscountPct}% Sweet Club discount applied.`,
+          '👑'
+        );
+      } catch (err) {
+        sound.playRemove();
+        if (errorMsg) {
+          errorMsg.textContent =
+            err?.code === 'auth/operation-not-allowed'
+              ? 'Enable Google provider in Firebase Console → Authentication.'
+              : friendlyAuthError(err);
+        }
+      }
+    });
+  }
 
   authForm.addEventListener('submit', async (e) => {
     e.preventDefault();

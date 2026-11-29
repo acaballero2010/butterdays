@@ -13,6 +13,9 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  sendPasswordResetEmail,
   signOut,
   updateProfile,
   onAuthStateChanged
@@ -78,6 +81,32 @@ export async function firebaseSignIn(email, password) {
   return cred.user;
 }
 
+export async function firebaseGoogleSignIn() {
+  if (!auth) return null;
+  const provider = new GoogleAuthProvider();
+  const cred = await signInWithPopup(auth, provider);
+  if (db && cred.user) {
+    await setDoc(
+      doc(db, 'customers', cred.user.uid),
+      {
+        uid: cred.user.uid,
+        name: cred.user.displayName || (cred.user.email ? cred.user.email.split('@')[0] : 'Member'),
+        email: cred.user.email || '',
+        tags: ['Sweet Club'],
+        lastLoginAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  }
+  return cred.user;
+}
+
+export async function firebaseResetPassword(email) {
+  if (!auth) return false;
+  await sendPasswordResetEmail(auth, email);
+  return true;
+}
+
 export async function firebaseSignOut() {
   if (!auth) return;
   await signOut(auth);
@@ -137,6 +166,7 @@ export async function saveOrderToCloud(orderRecord) {
       paymentMethod: orderRecord.paymentMethod || 'counter',
       paymentStatus: orderRecord.paymentStatus || 'pay_at_counter',
       promoCode: orderRecord.promoCode || '',
+      giftNote: orderRecord.giftNote || '',
       stage: orderRecord.stage ?? 1,
       createdAtText: orderRecord.createdAt || '',
       createdAt: serverTimestamp(),

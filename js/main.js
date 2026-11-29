@@ -16,6 +16,7 @@ import {
 import { state, loadState, saveState, getFilteredCatalog } from './state.js';
 import {
   initHomeFeaturedGrid,
+  initPresetBoxes,
   renderDisplayCaseShelf,
   initSauces,
   initRegisterKeys,
@@ -33,7 +34,21 @@ import { cancelActivePour } from './pourEngine.js';
 import { setupPointerInteractions } from './interactions.js';
 import { setupCheckout, openEditorialCheckoutModal } from './checkout.js';
 import { setupAccountAuth, syncAccountUI, getInitials } from './auth.js';
-import { setupAdminDashboard, renderAdminDashboard } from './admin.js';
+
+let adminModulePromise = null;
+let adminInitialized = false;
+
+async function loadAndRenderAdmin() {
+  if (!adminModulePromise) {
+    adminModulePromise = import('./admin.js');
+  }
+  const mod = await adminModulePromise;
+  if (!adminInitialized) {
+    mod.setupAdminDashboard();
+    adminInitialized = true;
+  }
+  mod.renderAdminDashboard();
+}
 
 window.addEventListener('error', () => {
   cancelActivePour();
@@ -52,9 +67,10 @@ window.addEventListener('DOMContentLoaded', () => {
   syncAccountUI();
   updateOrdersBadge();
   setBeforeViewSwitchCallback(() => cancelActivePour());
-  setAdminViewEnterCallback(() => renderAdminDashboard());
+  setAdminViewEnterCallback(() => loadAndRenderAdmin());
 
   initHomeFeaturedGrid();
+  initPresetBoxes();
   renderDisplayCaseShelf();
   initSauces();
   initRegisterKeys(openEditorialCheckoutModal);
@@ -62,7 +78,23 @@ window.addEventListener('DOMContentLoaded', () => {
   setupPointerInteractions();
   setupCheckout();
   setupAccountAuth();
-  setupAdminDashboard();
+
+  // Treat info modal close handlers
+  const treatInfoModal = document.getElementById('treat-info-modal');
+  const closeTreatInfoBtn = document.getElementById('close-treat-info-btn');
+  if (treatInfoModal && closeTreatInfoBtn) {
+    const closeInfo = () => {
+      treatInfoModal.classList.add('hidden');
+      treatInfoModal.classList.remove('flex');
+    };
+    closeTreatInfoBtn.addEventListener('click', closeInfo);
+    treatInfoModal.addEventListener('click', (e) => {
+      if (e.target === treatInfoModal) closeInfo();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !treatInfoModal.classList.contains('hidden')) closeInfo();
+    });
+  }
 
   // Live Firestore store & Auth session sync when Firebase env vars are configured
   if (isFirebaseConfigured) {

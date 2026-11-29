@@ -380,6 +380,13 @@ function renderKitchenOrdersTab(panel) {
               }
             </div>
           </div>
+          ${
+            order.giftNote
+              ? `<div class="bg-[#faf2c8]/85 border border-[#e3d18d] rounded-xl px-3 py-1.5 text-xs text-[#5c353f] font-display italic">
+                  💌 Gift Card Note: "${escapeHtml(order.giftNote)}"
+                </div>`
+              : ''
+          }
           <div class="flex flex-wrap gap-1.5">
             ${order.items
               .map(
