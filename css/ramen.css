@@ -1,0 +1,89 @@
+/* NIGI NIGI Noodle Delivery — Ramen Bowl & Steam Layer */
+
+.ramen-bowl-outer {
+  width: 310px;
+  height: 310px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #d62828 0%, #a4161a 58%, #660708 100%);
+  padding: 16px;
+  box-shadow:
+    0 28px 54px rgba(4, 16, 48, 0.65),
+    0 10px 22px rgba(0, 0, 0, 0.48),
+    inset 0 4px 10px rgba(255, 190, 190, 0.42),
+    inset 0 -8px 18px rgba(46, 2, 4, 0.72);
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .ramen-bowl-outer {
+    width: 380px;
+    height: 380px;
+    padding: 20px;
+  }
+}
+
+.ramen-bowl-outer.drag-over {
+  transform: scale(1.03);
+  box-shadow:
+    0 32px 60px rgba(246, 212, 54, 0.36),
+    0 0 0 5px #f6d436;
+}
+
+.ramen-bowl-rim-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 3px solid rgba(255, 240, 224, 0.68);
+  box-shadow:
+    inset 0 0 0 4px rgba(132, 16, 20, 0.9),
+    inset 0 0 0 6px rgba(255, 240, 224, 0.42);
+  padding: 10px;
+  position: relative;
+}
+
+.ramen-bowl-well {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 46% 42%, #7f1014 0%, #52080a 72%, #330405 100%);
+  box-shadow: inset 0 12px 26px rgba(24, 2, 3, 0.78);
+  position: relative;
+  overflow: hidden;
+}
+
+.ramen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes brothRise {
+  0% { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-broth-rise {
+  animation: brothRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes steamFloat {
+  0% { transform: translateY(10px) scale(0.9); opacity: 0; }
+  45% { opacity: 0.55; }
+  100% { transform: translateY(-28px) scale(1.18); opacity: 0; }
+}
+
+.ramen-steam-wisp {
+  animation: steamFloat 2.8s ease-in-out infinite;
+}
+
+.ramen-steam-wisp:nth-child(2) {
+  animation-delay: 0.9s;
+}
+
+.ramen-steam-wisp:nth-child(3) {
+  animation-delay: 1.8s;
+}

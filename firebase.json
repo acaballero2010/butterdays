@@ -11,10 +11,10 @@
       }
     ],
     "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
+      { "source": "/butterdays", "destination": "/butterdays.html" },
+      { "source": "/niginigi", "destination": "/niginigi.html" },
+      { "source": "/ramen", "destination": "/ramen.html" },
+      { "source": "**", "destination": "/index.html" }
     ]
   },
   "firestore": {

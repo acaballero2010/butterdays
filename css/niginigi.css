@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+body.nigi-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #0e4ec2;
+  color: #18181b;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-mono-receipt {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-poster {
+  font-family: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom Black-Gloved Chef Hand + Wooden Chopsticks Cursor */
+.chopsticks-zone,
+.dish-bowl-draggable {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cline x1='3' y1='20' x2='27' y2='8' stroke='%23291910' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='3' y1='20' x2='27' y2='8' stroke='%23e0ae6e' stroke-width='1.7' stroke-linecap='round'/%3E%3Cline x1='4' y1='25' x2='28' y2='14' stroke='%23291910' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='4' y1='25' x2='28' y2='14' stroke='%23ecc084' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M18 11c2-2 6-3 9-1 3 2 5 6 4 10-1 3-4 5-8 5-3 0-6-2-6-5 0-2 2-3 4-3-2-1-4-4-3-6z' fill='%2318181b' stroke='%233f3f46' stroke-width='1'/%3E%3C/svg%3E") 4 21, grab;
+}
+
+body.nigi-grabbing,
+body.nigi-grabbing * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cline x1='3' y1='21' x2='27' y2='10' stroke='%23291910' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='3' y1='21' x2='27' y2='10' stroke='%23e0ae6e' stroke-width='1.7' stroke-linecap='round'/%3E%3Cline x1='3' y1='23' x2='27' y2='13' stroke='%23291910' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='3' y1='23' x2='27' y2='13' stroke='%23ecc084' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M18 11c2-2 6-3 9-1 3 2 5 6 4 10-1 3-4 5-8 5-3 0-6-2-6-5 0-2 2-3 4-3-2-1-4-4-3-6z' fill='%2318181b' stroke='%233f3f46' stroke-width='1'/%3E%3C/svg%3E") 4 22, grabbing !important;
+}
+
+/* Vintage Tokyo Bento Poster Collage Wall */
+.tokyo-poster-wall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(30, 108, 240, 0.35) 0%, rgba(12, 58, 168, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 3px,
+      transparent 3px,
+      transparent 14px
+    ),
+    #1152cc;
+}
+
+.poster-strip {
+  position: absolute;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  line-height: 0.95;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+
+.poster-top-main {
+  top: -12px;
+  left: 20%;
+  background: #f8f4ea;
+  color: #dc2626;
+  font-size: clamp(4.2rem, 9vw, 7.6rem);
+  padding: 12px 34px 16px;
+  transform: rotate(-3.5deg);
+}
+
+.poster-top-right {
+  top: -8px;
+  right: 14%;
+  background: #f6d436;
+  color: #123e9e;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  padding: 12px 24px 16px;
+  transform: rotate(3deg);
+}
+
+.poster-bottom-left {
+  bottom: -10px;
+  left: 22%;
+  background: #f8f4ea;
+  color: #123e9e;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  padding: 12px 20px;
+  transform: rotate(-2.5deg);
+}
+
+.poster-bottom-mid {
+  bottom: -14px;
+  left: 42%;
+  background: #f6d436;
+  color: #dc2626;
+  font-size: clamp(3rem, 5.8vw, 4.8rem);
+  padding: 10px 28px 14px;
+  transform: rotate(-1.2deg);
+}
+
+.poster-bottom-right {
+  bottom: -10px;
+  right: 16%;
+  background: #14378c;
+  color: #f8f4ea;
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  padding: 12px 22px;
+  transform: rotate(2.4deg);
+}
+
+/* Guaranteed 3-Column Desktop Counter Stage */
+.nigi-stage {
+  position: relative;
+  z-index: 20;
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .nigi-stage {
+    grid-template-columns: 310px minmax(460px, 1fr) 256px;
+    gap: 20px;
+    padding: 8px 28px 20px 0;
+    min-height: calc(100dvh - 58px);
+  }
+}
+
+/* Left Curved Hinoki Wood Semicircular Turntable */
+.hinoki-turntable {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(168, 112, 54, 0.09) 0px,
+      rgba(255, 232, 194, 0.16) 16px,
+      rgba(150, 96, 42, 0.09) 32px
+    ),
+    radial-gradient(circle at 25% 48%, #f6dca9 0%, #e5b877 58%, #ce9f5c 100%);
+  border: 7px solid #d42b2b;
+  border-radius: 36px;
+  padding: 18px 18px 28px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow:
+    16px 0 38px rgba(5, 20, 62, 0.48),
+    inset -8px 0 18px rgba(122, 68, 22, 0.28),
+    inset 0 0 0 3px #f9e6c4;
+}
+
+@media (min-width: 1024px) {
+  .hinoki-turntable {
+    border-left: none;
+    border-radius: 0 260px 260px 0;
+    padding: 20px 34px 36px 20px;
+    max-width: 310px;
+  }
+}
+
+/* 4 Ceramic Dish Bowls Grid */
+.nigi-dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  justify-items: center;
+}
+
+/* Ceramic Side Dish Bowl */
+.ceramic-bowl {
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 38% 35%, #ffffff 0%, #f1f5f9 68%, #cbd5e1 100%);
+  border: 3px solid #2c5282;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 10px 18px rgba(48, 24, 8, 0.32),
+    inset 0 4px 8px rgba(15, 23, 42, 0.16);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.ceramic-bowl:hover {
+  transform: scale(1.09) translateY(-3px);
+  box-shadow:
+    0 16px 24px rgba(48, 24, 8, 0.42),
+    0 0 0 3px #f6d436;
+}
+
+/* Taxi-Yellow Step Plaque */
+.step-plaque {
+  background: linear-gradient(180deg, #fae04b 0%, #f0c929 100%);
+  border: 3px solid #18181b;
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: center;
+  width: 100%;
+  max-width: 268px;
+  margin-top: -18px;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 6px 0 #18181b,
+    0 14px 24px rgba(0, 0, 0, 0.38);
+}
+
+/* Glossy 3D Red-and-Black Lacquer Bento Box */
+.bento-outer-shell {
+  background: linear-gradient(145deg, #27272a 0%, #111113 55%, #09090b 100%);
+  padding: 12px;
+  border-radius: 26px;
+  width: 100%;
+  max-width: 560px;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 28px 52px rgba(4, 16, 48, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bento-outer-shell:hover {
+  transform: rotate(-1deg);
+}
+
+.bento-outer-shell.drag-over {
+  transform: rotate(-1deg) scale(1.02);
+  box-shadow:
+    0 30px 56px rgba(246, 212, 54, 0.38),
+    0 0 0 4px #f6d436;
+}
+
+.bento-inner-tray {
+  background: linear-gradient(155deg, #e0242a 0%, #bc151b 52%, #8c0c11 100%);
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 3px 8px rgba(255, 160, 160, 0.4),
+    inset 0 -4px 10px rgba(64, 4, 8, 0.65);
+}
+
+/* Explicit Asymmetric 6-Compartment Bento Box Grid */
+.bento-grid-6 {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.85fr 0.85fr;
+  grid-template-rows: repeat(6, 56px);
+  grid-template-areas:
+    'rice rice side side'
+    'rice rice side side'
+    'rice rice sauce pickle'
+    'main main sauce pickle'
+    'main main extra extra'
+    'main main extra extra';
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .bento-grid-6 {
+    grid-template-rows: repeat(6, 62px);
+  }
+}
+
+.slot-area-0 { grid-area: rice; }
+.slot-area-1 { grid-area: main; }
+.slot-area-2 { grid-area: side; }
+.slot-area-3 { grid-area: sauce; }
+.slot-area-4 { grid-area: pickle; }
+.slot-area-5 { grid-area: extra; }
+
+.bento-compartment {
+  background: linear-gradient(160deg, #a61116 0%, #870b10 60%, #6d070b 100%);
+  border-radius: 13px;
+  border: 2px solid rgba(255, 130, 130, 0.28);
+  box-shadow:
+    inset 0 6px 14px rgba(45, 2, 4, 0.68),
+    inset 0 -2px 5px rgba(255, 140, 140, 0.24);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-compartment.active-step {
+  border-color: #f6d436;
+  box-shadow:
+    inset 0 6px 14px rgba(45, 2, 4, 0.52),
+    0 0 18px rgba(246, 212, 54, 0.62);
+}
+
+@keyframes bentoPop {
+  0% { transform: scale(0.45) rotate(-8deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-bento-pop {
+  animation: bentoPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Crisp Thermal Paper Receipt */
+.thermal-receipt {
+  width: 100%;
+  max-width: 248px;
+  padding: 22px 18px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 65%, #e8eef5 100%);
+  box-shadow:
+    0 22px 42px rgba(5, 18, 52, 0.48),
+    inset 0 1px 0 #ffffff;
+  position: relative;
+}
+
+.thermal-receipt::before,
+.thermal-receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-size: 16px 8px;
+}
+
+.thermal-receipt::before {
+  top: -8px;
+  background-image: linear-gradient(135deg, transparent 50%, #f8fafc 50%), linear-gradient(225deg, transparent 50%, #f8fafc 50%);
+}
+
+.thermal-receipt::after {
+  bottom: -8px;
+  background-image: linear-gradient(45deg, transparent 50%, #e8eef5 50%), linear-gradient(315deg, transparent 50%, #e8eef5 50%);
+}
+
+#nigi-drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.42));
+  display: none;
+}

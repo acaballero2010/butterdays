@@ -3,875 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Butter Days — Boutique Bakery Storefront</title>
-  <meta name="description" content="Hand-packed Parisian pastries and chunky New York cookies, warm from our pink counter." />
-  <meta name="theme-color" content="#43242b" />
-  <meta property="og:title" content="Butter Days — Boutique Bakery Storefront" />
-  <meta property="og:description" content="Build your custom 6-slot bakery box, pour warm glazes, and schedule fresh pickup." />
-  <meta property="og:type" content="website" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fdf6e7' stroke='%23d4a359' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='28' fill='%237c1832'%3EBD%3C/text%3E%3C/svg%3E" />
+  <title>Tactile Storefront Studio — Interactive Web Storefront Portfolio</title>
+  <meta name="description" content="A curated portfolio of tactile, counter-inspired interactive e-commerce storefronts — including Butter Days Bakery and NIGI NIGI Tokyo Bento Bar." />
+  <meta name="theme-color" content="#181216" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23181216' stroke='%23d4a359' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='26' fill='%23fdf6e7'%3ETS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .hub-body {
+      background:
+        radial-gradient(ellipse at 16% 12%, rgba(248, 212, 226, 0.55) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 18%, rgba(190, 214, 255, 0.52) 0%, transparent 48%),
+        linear-gradient(180deg, #faf7f5 0%, #f3ece9 55%, #ece3df 100%);
+      color: #23191d;
+      height: auto !important;
+      overflow-y: auto !important;
+      min-height: 100dvh;
+    }
+
+    .hub-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 54px -14px rgba(38, 22, 30, 0.22);
+    }
+  </style>
 </head>
-<body class="flex flex-col justify-between">
+<body class="hub-body flex flex-col min-h-screen">
 
-  <!-- Shared SVG Defs (avoids duplicate ID collisions when cloning pitchers) -->
-  <svg aria-hidden="true" width="0" height="0" class="absolute pointer-events-none">
-    <defs>
-      <linearGradient id="pitcherPinkGrad" x1="0" y1="0" x2="1" y2="0.6">
-        <stop offset="0%" stop-color="#fff0f5"/>
-        <stop offset="22%" stop-color="#f8cad9"/>
-        <stop offset="62%" stop-color="#df93ad"/>
-        <stop offset="88%" stop-color="#be6d89"/>
-        <stop offset="100%" stop-color="#a55672"/>
-      </linearGradient>
-      <filter id="pitcherShadowFilter" x="-20%" y="-20%" width="140%" height="145%">
-        <feDropShadow dx="0" dy="7" stdDeviation="4.5" flood-color="#5a2636" flood-opacity="0.28"/>
-      </filter>
-      <filter id="glazeSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#3c1810" flood-opacity="0.34"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Floating Drag Ghost & Pitcher Pour Stage -->
-  <div id="drag-ghost"></div>
-  <div id="pour-stage"></div>
-
-  <!-- Storefront Global Header -->
-  <header class="w-full px-3 sm:px-6 pt-2.5 sm:pt-3 pb-1.5 md:fixed md:top-2.5 md:inset-x-0 flex flex-wrap items-center justify-between z-40 pointer-events-none gap-2">
-    <!-- Left: Butter Days Crest + Primary Nav Pills -->
-    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
-      <button type="button" data-nav="home" class="bg-[#fffdf9]/95 hover:bg-white border-2 border-[#d4a359] rounded-2xl px-3 py-1.5 shadow-md flex flex-col items-center justify-center leading-none cursor-pointer transition active:scale-95 shrink-0">
-        <span class="font-display italic font-bold text-sm sm:text-base tracking-tight text-[#43242b]">
-          Butter Days
-        </span>
-        <span class="text-[7px] uppercase tracking-[0.2em] font-bold text-[#a66d3b] mt-0.5">
-          Bakery
-        </span>
-      </button>
-
-      <!-- Storefront Navigation Bar (Desktop inline, Mobile wraps cleanly) -->
-      <nav aria-label="Storefront Navigation" class="hidden sm:flex bg-white/90 backdrop-blur-md border border-[#e3b5c3] rounded-full p-1 shadow-sm items-center gap-1">
-        <button type="button" data-nav="home" id="nav-btn-home" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-[#43242b] text-white">
-          Home
-        </button>
-        <button type="button" data-nav="shop" id="nav-btn-shop" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          Build Box
-        </button>
-        <button type="button" data-nav="orders" id="nav-btn-orders" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef] flex items-center gap-1.5">
-          <span>Orders</span>
-          <span id="nav-orders-badge" class="hidden w-4 h-4 rounded-full bg-[#d4a359] text-white text-[9px] font-bold items-center justify-center">0</span>
-        </button>
-        <button type="button" data-nav="admin" id="nav-btn-admin" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          Admin
-        </button>
-      </nav>
-    </div>
-
-    <!-- Right: Account Sign In / Profile + Sound + Your Box Pill -->
-    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-      <button id="account-btn" type="button" class="bg-white/95 hover:bg-[#fce7ef] border border-[#e2b4c2] rounded-full px-2.5 sm:px-3 py-1.5 shadow-sm flex items-center gap-1.5 text-xs font-bold text-[#43242b] transition active:scale-95 cursor-pointer">
-        <span class="w-5 h-5 rounded-full bg-[#f8d7e4] border border-[#d4a359] flex items-center justify-center text-[10px]">👤</span>
-        <span id="account-btn-label" class="max-w-[76px] sm:max-w-[92px] truncate">Sign In</span>
-      </button>
-
-      <button id="sound-toggle" type="button" aria-label="Toggle sound effects" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white border border-[#e3b5c3] text-[#43242b] flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer" title="Toggle Bakery Sound Effects">
-        <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
-        </svg>
-        <svg id="icon-sound-off" class="w-4 h-4 hidden text-[#a3727f]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
-        </svg>
-      </button>
-
-      <button type="button" data-nav="shop" id="top-box-pill" class="bg-white/95 hover:bg-[#fff6f9] border border-[#e2b4c2] rounded-full px-2.5 sm:px-3 py-1.5 shadow-sm flex items-center gap-1.5 transition-transform cursor-pointer">
-        <span class="hidden sm:inline text-xs font-semibold text-[#5c353f]">Your box</span>
-        <span id="header-box-count" class="w-6 h-6 rounded-full bg-[#43242b] text-white text-xs font-bold flex items-center justify-center">
-          0
-        </span>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation Row (< sm) -->
-    <nav aria-label="Mobile Storefront Navigation" class="pointer-events-auto flex sm:hidden w-full justify-center">
-      <div class="bg-white/90 backdrop-blur-md border border-[#e3b5c3] rounded-full p-1 shadow-sm flex items-center gap-1">
-        <button type="button" data-nav="home" data-nav-sync="home" class="nav-pill px-3.5 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-[#43242b] text-white">
-          Home
-        </button>
-        <button type="button" data-nav="shop" data-nav-sync="shop" class="nav-pill px-3.5 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          Build Box
-        </button>
-        <button type="button" data-nav="orders" data-nav-sync="orders" class="nav-pill px-3.5 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef] flex items-center gap-1.5">
-          <span>Orders</span>
-          <span class="nav-orders-badge-sync hidden w-4 h-4 rounded-full bg-[#d4a359] text-white text-[9px] font-bold items-center justify-center">0</span>
-        </button>
-        <button type="button" data-nav="admin" data-nav-sync="admin" class="nav-pill px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          Admin
-        </button>
+  <!-- Top Studio Header -->
+  <header class="w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-[#23191d] border-2 border-[#d4a359] flex items-center justify-center font-display italic font-bold text-[#fdf6e7] text-base shadow-md">
+        TS
       </div>
-    </nav>
+      <div>
+        <div class="font-display font-bold text-lg leading-tight text-[#23191d]">Tactile Storefront Studio</div>
+        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a6d75]">Interactive E-Commerce Portfolio</div>
+      </div>
+    </div>
+
+    <div class="hidden sm:flex items-center gap-2 text-xs font-bold">
+      <a href="./butterdays.html" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#fce7ef] border border-[#e3c6d0] text-[#43242b] transition">
+        🥐 Butter Days
+      </a>
+      <a href="./niginigi.html" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#e8f0ff] border border-[#c5d7f7] text-[#113d8f] transition">
+        🍱 Bento Bar
+      </a>
+      <a href="./ramen.html" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-[#fee2e2] border border-[#f5c2c7] text-[#991b1b] transition">
+        🍜 Noodle Bar
+      </a>
+    </div>
   </header>
 
-  <!-- Optional Storefront Promo Announcement Banner (configured in Admin) -->
-  <div id="store-announcement-bar" class="hidden fixed top-14 md:top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
-    <div class="bg-[#fffdf9]/95 border border-[#d4a359] text-[#43242b] text-[11px] font-bold px-4 py-1 rounded-full shadow-md flex items-center gap-1.5">
-      <span>🎀</span>
-      <span id="store-announcement-text"></span>
-    </div>
-  </div>
+  <!-- Main Portfolio Showcase -->
+  <main class="w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-6 sm:py-10 flex-1 space-y-10">
+    <!-- Hero Intro -->
+    <section class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 bg-white/90 border border-[#dfd2cd] rounded-full px-3.5 py-1 text-xs font-bold text-[#5e444b] shadow-sm">
+        <span>✨</span>
+        <span>3 Live Interactive Storefronts · Drag, Pack &amp; Order</span>
+      </div>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-[#1e1418]">
+        Online storefronts that feel like <span class="italic font-medium text-[#8b3851]">stepping up to the counter.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-[#5c484e] leading-relaxed max-w-2xl">
+        Explore our portfolio of bespoke, tactile food-and-hospitality web experiences — built with real drag-and-drop packing, custom cursors, synthesized sound effects, and live checkout flows.
+      </p>
+    </section>
 
-  <!-- Subtle Notification Toast Banner -->
-  <div id="toast-banner" role="status" aria-live="polite" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
-    <div class="bg-[#43242b] text-[#fff8fa] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-lg border border-[#d4a359] flex items-center gap-2">
-      <span id="toast-icon">✨</span>
-      <span id="toast-text">Your box is full!</span>
-    </div>
-  </div>
+    <!-- Storefront Showcase Grid -->
+    <section aria-label="Interactive Storefronts" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-  <!-- =========================================================================
-       VIEW 1: BOUTIQUE STOREFRONT HOME PAGE
-       ========================================================================= -->
-  <div id="view-home" class="view-section w-full flex-1 overflow-y-auto pt-2 md:pt-16 pb-10 px-4 sm:px-8">
-    <div class="max-w-[1160px] mx-auto space-y-6">
-      <!-- Editorial Hero Banner -->
-      <div class="hero-card-glow rounded-[32px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative overflow-hidden">
-        <div class="lg:col-span-7 space-y-4 z-10">
-          <div class="inline-flex items-center gap-2 bg-[#fff9fb] border border-[#e3b5c3] rounded-full px-3.5 py-1 text-xs font-bold text-[#874756]">
-            <span>🎀</span>
-            <span>Small-Batch Parisian &amp; NY Bakery · Baked Warm Hourly</span>
+      <!-- STOREFRONT 1: BUTTER DAYS BAKERY -->
+      <article class="hub-card rounded-[32px] overflow-hidden bg-white border border-[#e7cdd6] shadow-lg flex flex-col">
+        <div class="relative h-60 sm:h-64 p-6 flex flex-col justify-between overflow-hidden" style="background: linear-gradient(145deg, #f8d8e4 0%, #f1b8cc 55%, #e5a3ba 100%);">
+          <div class="flex items-center justify-between z-10">
+            <span class="bg-[#fffdf9]/95 border border-[#d4a359] text-[#43242b] font-display italic font-bold text-sm px-3 py-1 rounded-full shadow-sm">
+              Butter Days Bakery
+            </span>
+            <span class="bg-[#43242b] text-[#fff8fa] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              Live · Firebase Ready
+            </span>
           </div>
-          <h1 class="font-display font-bold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[#3d1f26]">
-            Hand-packed boxes,<br/>
-            <span class="italic font-medium text-[#9e4f65]">warm from our pink counter.</span>
-          </h1>
-          <p class="text-sm sm:text-base text-[#663b45] max-w-xl leading-relaxed">
-            Step up to our curved glass display case, drag your favorite thick New York cookies and laminated Viennoiserie into a wax-lined box, and drizzle warm cream cheese frosting or pistachio cream right on top.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="button" data-nav="shop" class="bg-[#43242b] hover:bg-[#5b313a] active:scale-95 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-lg transition flex items-center gap-2 cursor-pointer">
-              <span>Step Up to the Display Case</span>
+
+          <!-- Real Cookie & Pastry Previews -->
+          <div class="flex items-end justify-center gap-4 z-10 my-auto">
+            <img src="./assets/items/cinnamon-roll.png" alt="Cinnamon Roll" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_12px_14px_rgba(67,36,43,0.34)] -rotate-6" />
+            <img src="./assets/items/classic-og.png" alt="Classic OG Cookie" class="w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-[0_14px_16px_rgba(67,36,43,0.38)] -translate-y-2" />
+            <img src="./assets/items/butter-croissant.png" alt="Butter Croissant" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_12px_14px_rgba(67,36,43,0.34)] rotate-6" />
+          </div>
+
+          <div class="flex items-center gap-1.5 z-10 text-[10px] font-bold text-[#5c2d3a]">
+            <span class="bg-white/85 px-2.5 py-0.5 rounded-full">Parisian Glass Case</span>
+            <span class="bg-white/85 px-2.5 py-0.5 rounded-full">Gloved Pour Physics</span>
+            <span class="bg-white/85 px-2.5 py-0.5 rounded-full">Admin &amp; CRM</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <h2 class="font-display font-bold text-2xl text-[#23191d]">Butter Days — Boutique Bakery</h2>
+            <p class="text-xs sm:text-sm text-[#5e474e] leading-relaxed">
+              A sunlit Parisian &amp; New York bakery counter with a 12-flavor display case, 6-slot wax-lined gift box, animated white-gloved sauce pouring, 3D mechanical pink cash register, Sweet Club loyalty, and a full Store Admin &amp; CRM console.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#f0e1e6]">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-[#7a5661]">
+              <span>12 Treats</span>
+              <span>·</span>
+              <span>3 Warm Glazes</span>
+              <span>·</span>
+              <span>Slide-to-Order</span>
+            </div>
+            <a href="./butterdays.html" class="bg-[#43242b] hover:bg-[#5e323d] active:scale-95 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5">
+              <span>Enter Bakery</span>
               <span class="text-[#f7a8be]">→</span>
-            </button>
-            <button type="button" id="hero-join-club-btn" class="bg-white/95 hover:bg-[#fce7ef] active:scale-95 text-[#43242b] border border-[#d4a359] font-bold text-sm px-5 py-3.5 rounded-full shadow-sm transition cursor-pointer">
-              Join Sweet Club (10% Off) ✨
-            </button>
+            </a>
           </div>
         </div>
+      </article>
 
-        <!-- Featured Signature Box Preview Card -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center">
-          <div class="bakery-box-shell w-full max-w-[360px] rotate-1 hover:rotate-0 transition-transform">
-            <div class="wax-paper-liner p-4 text-center space-y-3">
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9e6b43]">Today's 12-Flavor Counter</div>
-              <div id="home-featured-grid" class="grid grid-cols-3 gap-2 py-1">
-                <!-- Populated dynamically via JS -->
-              </div>
-              <div class="bg-white/90 border border-[#e3b5c3] rounded-2xl p-2.5 flex items-center justify-between text-left">
-                <div>
-                  <div class="text-xs font-bold text-[#3d1f26]">6-Slot Custom Gift Box</div>
-                  <div class="text-[11px] text-[#7a4b56]">Mix 12 cookies &amp; pastries + 3 warm sauces</div>
+      <!-- STOREFRONT 2: NIGI NIGI JAPANESE BENTO BAR -->
+      <article class="hub-card rounded-[32px] overflow-hidden bg-white border border-[#cddaf0] shadow-lg flex flex-col">
+        <div class="relative h-60 sm:h-64 p-6 flex flex-col justify-between overflow-hidden" style="background: linear-gradient(135deg, #104cc4 0%, #0b3aa0 58%, #082975 100%);">
+          <!-- Subtle Tokyo Poster Accent Stripes -->
+          <div class="absolute -right-8 -top-6 font-black text-7xl text-[#f6d436]/20 select-none pointer-events-none rotate-6">
+            お弁当
+          </div>
+          <div class="absolute -left-4 bottom-2 font-black text-6xl text-[#e12d2d]/25 select-none pointer-events-none -rotate-6">
+            ランチ
+          </div>
+
+          <div class="flex items-center justify-between z-10">
+            <span class="bg-[#fffef8] border-2 border-[#18181b] text-[#18181b] font-mono-reg font-bold text-xs px-3 py-1 rounded-sm shadow-sm tracking-widest">
+              NIGI NIGI
+            </span>
+            <span class="bg-[#f6d436] text-[#18181b] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+              New · Interactive Bento
+            </span>
+          </div>
+
+          <!-- Real Photorealistic Mini Bento Box Preview -->
+          <div class="z-10 my-auto flex items-center justify-center">
+            <div class="bg-[#18181b] p-2 rounded-2xl shadow-2xl border border-white/15 -rotate-2">
+              <div class="bg-[#c81e24] p-2 rounded-xl grid grid-cols-3 gap-1.5 w-60 sm:w-64">
+                <div class="bg-[#8f1015] rounded-lg h-14 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                  <img src="./assets/bento/sesame-rice.png" alt="Sesame Rice" class="w-full h-full object-contain drop-shadow" />
                 </div>
-                <button type="button" data-nav="shop" class="bg-[#43242b] text-white text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer">
-                  Build
-                </button>
+                <div class="bg-[#8f1015] rounded-lg h-14 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                  <img src="./assets/bento/yaki-gyoza.png" alt="Yaki Gyoza" class="w-full h-full object-contain drop-shadow" />
+                </div>
+                <div class="bg-[#8f1015] rounded-lg h-14 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                  <img src="./assets/bento/cucumber-pickles.png" alt="Cucumber Pickles" class="w-full h-full object-contain drop-shadow" />
+                </div>
+                <div class="bg-[#8f1015] rounded-lg h-14 col-span-2 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                  <img src="./assets/bento/chicken-katsu.png" alt="Chicken Katsu" class="w-full h-full object-contain drop-shadow" />
+                </div>
+                <div class="bg-[#8f1015] rounded-lg h-14 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                  <img src="./assets/bento/tamagoyaki.png" alt="Tamagoyaki" class="w-full h-full object-contain drop-shadow" />
+                </div>
               </div>
             </div>
           </div>
+
+          <div class="flex items-center gap-1.5 z-10 text-[10px] font-bold text-[#18181b]">
+            <span class="bg-[#f6d436] px-2.5 py-0.5 rounded-full">Hinoki Wood Turntable</span>
+            <span class="bg-white/95 px-2.5 py-0.5 rounded-full">Chopsticks Cursor</span>
+            <span class="bg-white/95 px-2.5 py-0.5 rounded-full">Thermal Receipt</span>
+          </div>
         </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <h2 class="font-display font-bold text-2xl text-[#18181b]">NIGI NIGI — Tokyo Bento Delivery</h2>
+            <p class="text-xs sm:text-sm text-[#4a4f5e] leading-relaxed">
+              An electric Tokyo poster-wall bento builder with a curved hinoki wood serving carousel, 6-step guided packing into a glossy red-and-black lacquer bento box, custom wooden chopsticks cursor, and a live thermal delivery receipt.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e4ebf7]">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-[#475b82]">
+              <span>6 Compartments</span>
+              <span>·</span>
+              <span>24 Dishes</span>
+              <span>·</span>
+              <span>Live Receipt</span>
+            </div>
+            <a href="./niginigi.html" class="bg-[#1155cc] hover:bg-[#0c41a3] active:scale-95 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5">
+              <span>Pack a Bento</span>
+              <span class="text-[#f6d436]">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- STOREFRONT 3: NIGI NIGI NOODLE DELIVERY (RAMEN) -->
+      <article class="hub-card rounded-[32px] overflow-hidden bg-white border border-[#f0c7cc] shadow-lg flex flex-col">
+        <div class="relative h-60 sm:h-64 p-6 flex flex-col justify-between overflow-hidden" style="background: linear-gradient(135deg, #104cc4 0%, #0b3aa0 55%, #07266b 100%);">
+          <div class="absolute -right-6 -top-4 font-black text-7xl text-[#f6d436]/20 select-none pointer-events-none rotate-6">
+            ラーメン
+          </div>
+
+          <div class="flex items-center justify-between z-10">
+            <span class="bg-[#fffef8] border-2 border-[#18181b] text-[#18181b] font-mono-reg font-bold text-xs px-3 py-1 rounded-sm shadow-sm tracking-widest">
+              NIGI NIGI
+            </span>
+            <span class="bg-[#e0242a] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+              New · Noodle Bar
+            </span>
+          </div>
+
+          <!-- Realistic Layered Vermilion Ramen Bowl Preview -->
+          <div class="z-10 my-auto flex items-center justify-center">
+            <div class="w-36 h-36 rounded-full p-2.5 shadow-2xl border-2 border-[#fde68a]/65 flex items-center justify-center relative" style="background: radial-gradient(circle at 32% 28%, #d62828, #7a0a0e);">
+              <div class="w-full h-full rounded-full border-2 border-[#fff0e0]/55 relative overflow-hidden shadow-inner flex items-center justify-center" style="background: radial-gradient(circle at 45% 42%, #f5e1b9 0%, #cfa564 68%, #8f6327 100%);">
+                <!-- Coiled Golden Curly Noodles -->
+                <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0" aria-hidden="true">
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M16 42 Q38 30 60 42 T104 42" stroke="#c98a1e" stroke-width="6"/>
+                    <path d="M16 42 Q38 30 60 42 T104 42" stroke="#f5c953" stroke-width="4"/>
+                    <path d="M14 56 Q38 44 60 56 T106 56" stroke="#c98a1e" stroke-width="6"/>
+                    <path d="M14 56 Q38 44 60 56 T106 56" stroke="#f5c953" stroke-width="4"/>
+                    <path d="M16 70 Q38 58 60 70 T104 70" stroke="#c98a1e" stroke-width="6"/>
+                    <path d="M16 70 Q38 58 60 70 T104 70" stroke="#f5c953" stroke-width="4"/>
+                    <path d="M22 84 Q42 74 60 84 T98 84" stroke="#c98a1e" stroke-width="6"/>
+                    <path d="M22 84 Q42 74 60 84 T98 84" stroke="#f5c953" stroke-width="4"/>
+                  </g>
+                  <!-- Roasted Nori Tucked at Upper Right -->
+                  <rect x="74" y="14" width="26" height="22" rx="2" transform="rotate(22 87 25)" fill="#152b1f" stroke="#0b1710" stroke-width="1"/>
+                  <!-- Jammy Soft-Boiled Egg Half -->
+                  <g transform="translate(76 76) rotate(14)">
+                    <ellipse cx="0" cy="0" rx="14" ry="17" fill="#fffdf8" stroke="#c9935b" stroke-width="1.5"/>
+                    <circle cx="0" cy="2" r="7.5" fill="#f97316"/>
+                    <ellipse cx="-2" cy="-1" rx="2.5" ry="1.4" fill="rgba(255,255,255,0.75)"/>
+                  </g>
+                </svg>
+                <!-- Real Crispy Katsu & Pickled Greens Overlay -->
+                <img src="./assets/bento/chicken-katsu.png" alt="Crispy Katsu" class="w-16 h-16 object-contain absolute left-1.5 top-4 -rotate-12 drop-shadow-md" />
+                <img src="./assets/bento/cucumber-pickles.png" alt="Fresh Greens" class="w-11 h-11 object-contain absolute right-2 top-8 drop-shadow" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 z-10 text-[10px] font-bold text-[#18181b]">
+            <span class="bg-[#f6d436] px-2.5 py-0.5 rounded-full">5-Step Bowl Builder</span>
+            <span class="bg-white/95 px-2.5 py-0.5 rounded-full">18h Broth &amp; Steam</span>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <h2 class="font-display font-bold text-2xl text-[#18181b]">NIGI NIGI — Noodle Delivery</h2>
+            <p class="text-xs sm:text-sm text-[#4a4f5e] leading-relaxed">
+              Layer curly ramen, braised shiitake, torched chashu, scallions, jammy ajitama eggs, roasted nori, and steaming 18-hour broth into a vermilion Japanese ramen bowl with live thermal receipt checkout.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#f5e1e4]">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-[#8c2d38]">
+              <span>5 Steps</span>
+              <span>·</span>
+              <span>20 Toppings</span>
+              <span>·</span>
+              <span>Steaming Broth</span>
+            </div>
+            <a href="./ramen.html" class="bg-[#c81e24] hover:bg-[#99151a] active:scale-95 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5">
+              <span>Build a Bowl</span>
+              <span class="text-[#f6d436]">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Studio Footer Note -->
+    <section class="bg-white/75 border border-[#e3d7d2] rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-[#8a6d75]">Built for Multi-Brand Expansion</div>
+        <p class="text-xs sm:text-sm text-[#5c484e] mt-0.5">
+          Each storefront is self-contained and bundled via Vite multi-page builds, ready to deploy together on a single Firebase Hosting domain.
+        </p>
       </div>
-
-      <!-- Curated 6-Slot Baker's Pick Preset Boxes -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-[#3d1f26]">Baker's Pick 6-Slot Boxes</h2>
-            <p class="text-xs text-[#6e424c]">One click to pack a curated box — then customize glazes at the counter.</p>
-          </div>
-        </div>
-        <div id="home-preset-boxes" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- 3-Step Storefront Experience Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white/90 border border-[#e6c2d0] rounded-3xl p-5 shadow-sm">
-          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">1</div>
-          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Browse 12 Signature Bakes</h3>
-          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Slide across our two-page glass display case to explore both flaky French pastries and chunky NY cookies.</p>
-        </div>
-        <div class="bg-white/90 border border-[#e6c2d0] rounded-3xl p-5 shadow-sm">
-          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">2</div>
-          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Drag, Drop &amp; Pour Glaze</h3>
-          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Pack up to 6 treats into your wax-lined box and tilt our porcelain pitchers to drizzle warm frosting or ganache.</p>
-        </div>
-        <div class="bg-white/90 border border-[#e6c2d0] rounded-3xl p-5 shadow-sm">
-          <div class="w-9 h-9 rounded-full bg-[#fce7ef] border border-[#d4a359] flex items-center justify-center font-display font-bold text-base mb-2.5">3</div>
-          <h3 class="font-display font-bold text-lg text-[#3d1f26]">Schedule &amp; Track Pickup</h3>
-          <p class="text-xs sm:text-sm text-[#6e424c] mt-1">Pick your sweet moment on the flip-clock, slide to order, and watch your pink gift bag move from oven to counter.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Soft Depth-of-Field Parisian Shop Interior Backdrop -->
-  <div class="shop-interior-backdrop" aria-hidden="true">
-    <div class="shop-wall-molding-left"></div>
-    <div class="shop-window-light"></div>
-  </div>
-
-  <!-- =========================================================================
-       VIEW 2: INTERACTIVE DISPLAY CASE & COUNTERTOP BOX BUILDER
-       ========================================================================= -->
-  <div id="view-shop" class="view-section view-hidden flex-1 flex flex-col justify-between min-h-0 glove-cursor-zone relative z-10">
-    <!-- 1. TOP HALF (~48dvh): WIDE CURVED GLASS PASTRY DISPLAY CASE WITH PAGINATION -->
-    <main class="top-showcase-zone w-full max-w-[1160px] mx-auto px-3 sm:px-8 md:px-14 pt-2 md:pt-16 pb-0 flex flex-col justify-end shrink-0 relative z-30">
-      <section aria-label="Bakery Display Case" class="glass-case-outer case-warm-glow w-full h-full px-3 sm:px-10 pt-2 sm:pt-2.5 pb-2.5 sm:pb-3 flex flex-col justify-between relative">
-        <div class="glass-reflection"></div>
-
-        <!-- Top Filter & Page Indicator Strip Inside Glass Case -->
-        <div class="relative z-20 flex items-center justify-between gap-2 px-2 mb-1">
-          <div class="flex items-center gap-1 bg-white/88 border border-[#e3b5c3] rounded-full p-0.5 shadow-sm">
-            <button type="button" data-filter="all" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#43242b] text-white cursor-pointer transition">All (12)</button>
-            <button type="button" data-filter="pastry" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#5c353f] hover:bg-[#fce7ef] cursor-pointer transition">Pastries (6)</button>
-            <button type="button" data-filter="cookie" class="case-filter-btn px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#5c353f] hover:bg-[#fce7ef] cursor-pointer transition">NY Cookies (6)</button>
-          </div>
-          <div id="case-page-indicator" class="bg-white/88 border border-[#e3b5c3] rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#5c353f]">
-            Tray 1 / 2
-          </div>
-        </div>
-
-        <!-- Left / Right Case Navigation Arrows -->
-        <button id="case-prev-btn" type="button" aria-label="Previous bakery tray" class="case-arrow-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#43242b] absolute left-1.5 sm:left-2.5 top-1/2 -translate-y-1/2 z-30 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button id="case-next-btn" type="button" aria-label="Next bakery tray" class="case-arrow-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#43242b] absolute right-1.5 sm:right-2.5 top-1/2 -translate-y-1/2 z-30 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-
-        <!-- Top Glass Shelf (3 Items) -->
-        <div class="relative z-10 flex-1 flex flex-col justify-end min-h-0">
-          <div id="shelf-top" class="grid grid-cols-3 gap-2 sm:gap-6 items-end pb-0.5">
-            <!-- Populated dynamically via JS -->
-          </div>
-          <div class="glass-shelf w-full shrink-0"></div>
-        </div>
-
-        <!-- Bottom Glass Shelf (3 Items) -->
-        <div class="relative z-10 flex-1 flex flex-col justify-end min-h-0 mt-1 sm:mt-1.5">
-          <div id="shelf-bottom" class="grid grid-cols-3 gap-2 sm:gap-6 items-end pb-0.5">
-            <!-- Populated dynamically via JS -->
-          </div>
-          <div class="glass-shelf w-full shrink-0"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- 2. BOTTOM HALF (~52dvh): FLUTED PINK COUNTER APRON + 3-COLUMN ROSE MARBLE COUNTERTOP -->
-    <section aria-label="Bakery Countertop" class="bottom-counter-zone shop-scene-counter w-full pt-3 sm:pt-4 pb-3 sm:pb-4 px-3 sm:px-6 lg:px-10 z-20 flex items-center shrink-0">
-      <!-- Fluted Pastel-Pink Counter Paneling Directly Under Glass Case -->
-      <div class="shop-fluted-apron" aria-hidden="true"></div>
-
-      <div class="countertop-three-col relative z-10 w-full max-w-[1260px] mx-auto flex flex-col md:grid gap-3 md:gap-4 lg:gap-6 items-center">
-
-        <!-- LEFT COLUMN: 3D VINTAGE MECHANICAL PINK CASH REGISTER -->
-        <div class="hidden md:flex flex-col items-center justify-center md:justify-self-end order-1 pr-2 lg:pr-4">
-          <div class="vintage-register w-[212px] lg:w-[244px] flex flex-col items-center -rotate-1 transition-transform hover:rotate-0">
-            <!-- Wide Burgundy Price Marquee -->
-            <div class="register-marquee w-40 lg:w-48 py-1.5 px-3 rounded-lg text-center relative z-20">
-              <div id="register-total" class="font-mono-reg text-lg lg:text-2xl font-bold text-[#fff9f2] tracking-wider leading-none">
-                $0.00
-              </div>
-            </div>
-            <!-- Dual Brass Pedestal Stems -->
-            <div class="w-24 lg:w-28 flex items-center justify-between px-4 -mt-0.5 relative z-10">
-              <div class="w-2.5 h-2.5 bg-gradient-to-r from-[#b88644] via-[#f1d596] to-[#8a5f28] border-x border-[#6e4a1c]"></div>
-              <div class="w-2.5 h-2.5 bg-gradient-to-r from-[#b88644] via-[#f1d596] to-[#8a5f28] border-x border-[#6e4a1c]"></div>
-            </div>
-
-            <!-- Main Mechanical Sloped Housing + Side Crank -->
-            <div class="relative w-full">
-              <!-- Left Mechanical Roller Knob -->
-              <div class="absolute -left-2.5 top-10 w-3 h-8 rounded-l-full bg-gradient-to-b from-[#fce5ee] via-[#e29cb4] to-[#b86d87] border border-[#b56d86] shadow-sm"></div>
-
-              <!-- Right Brass Crank Handle with Burgundy Wooden Knob -->
-              <button
-                id="register-crank"
-                type="button"
-                aria-label="Pull register crank"
-                title="Pull register crank"
-                class="absolute -right-5 top-5 w-6 h-16 flex flex-col items-center justify-start cursor-pointer origin-bottom z-10 focus:outline-none"
-              >
-                <span class="w-5 h-3.5 rounded-full bg-gradient-to-b from-[#982543] to-[#540d20] border border-[#3a0714] shadow-sm -ml-1"></span>
-                <span class="w-2 h-11 bg-gradient-to-r from-[#c4924b] via-[#f6de9e] to-[#9a6b2c] border border-[#7c531e] rounded-b-full -mt-1"></span>
-              </button>
-
-              <!-- Sloped Enameled Pink Upper Deck -->
-              <div class="register-upper-deck w-full rounded-t-2xl rounded-b-md px-2.5 pt-2 pb-2.5 relative z-10">
-                <!-- Chrome Receipt Printer Slot + Curled Paper Tape -->
-                <div class="mx-auto w-20 h-6 bg-[#c67c96]/55 rounded-md border border-[#b66e88] flex items-end justify-center mb-2 relative shadow-inner">
-                  <div class="w-12 h-7 -mb-0.5 bg-gradient-to-b from-[#ffffff] via-[#fdfaf6] to-[#ede5dc] border border-[#d6c9bc] rounded-t-sm shadow-sm flex flex-col items-center justify-center leading-none">
-                    <span class="text-[5.5px] font-mono font-bold text-[#6e4a54] tracking-wider">BUTTER</span>
-                    <span class="text-[5px] font-mono text-[#9c707c]">DAYS</span>
-                  </div>
-                  <div class="absolute inset-x-1 bottom-0.5 h-1 rounded-full bg-gradient-to-b from-[#f5f5f5] to-[#a99ea3] border border-[#8c7f85]"></div>
-                </div>
-
-                <!-- Recessed Vintage Mechanical Keypad Matrix + Burgundy Function Column -->
-                <div id="register-keys" class="register-keypad-well rounded-lg p-1.5 flex items-stretch gap-1.5">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-
-              <!-- Stepped Base Cash Drawer -->
-              <div class="register-drawer w-[104%] -ml-[2%] -mt-0.5 rounded-b-xl rounded-t-sm px-2.5 py-2 relative z-20">
-                <div class="w-full h-5 rounded-md border border-[#b96f89]/60 bg-[#ebabc0]/40 shadow-inner flex items-center justify-center">
-                  <!-- Brass Keyhole Lock -->
-                  <div class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#f8de9a] via-[#d4a359] to-[#875e25] border border-[#6b4818] flex items-center justify-center shadow-sm">
-                    <div class="w-0.5 h-1.5 bg-[#472b09] rounded-full"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Register Feet -->
-              <div class="w-full flex items-center justify-between px-4 -mt-0.5">
-                <div class="w-4 h-1.5 rounded-b-full bg-[#b56a84]"></div>
-                <div class="w-4 h-1.5 rounded-b-full bg-[#b56a84]"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CENTER COLUMN: 6-SLOT BAKERY BOX + CHECKOUT BAR -->
-        <div class="flex flex-col items-center justify-center w-full max-w-[360px] lg:max-w-[400px] order-2">
-          <div id="bakery-box" class="bakery-box-shell w-full">
-            <div class="wax-paper-liner p-2 sm:p-2.5">
-              <!-- Subtle Butter Days Wax Paper Watermark -->
-              <div class="absolute inset-0 pointer-events-none opacity-30 grid grid-cols-3 grid-rows-2 place-items-center p-2 overflow-hidden">
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] -rotate-12 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] rotate-6 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] -rotate-6 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] rotate-12 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] -rotate-12 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-                <span class="font-display italic font-bold text-[11px] text-[#7c3048] rotate-6 leading-none text-center">Butter<br/><span class="text-[9px]">Days</span></span>
-              </div>
-
-              <!-- 6 Pastry Drop Slots (3x2 Grid) -->
-              <div id="box-slots-grid" class="grid grid-cols-3 gap-1.5 sm:gap-2 relative z-10">
-                <!-- Populated dynamically via JS -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Subtle First-Time Helper Hint (auto-hides once box has items) -->
-          <div id="box-empty-hint" class="mb-1.5 text-[11px] font-medium text-[#7b4a58] bg-white/75 border border-[#e6c2d0] rounded-full px-3 py-0.5 shadow-sm text-center">
-            Tap or drag treats into your box, then pour a warm glaze ✨
-          </div>
-
-          <!-- Compact Bottom Checkout Pill Bar -->
-          <div class="mt-2 w-full bg-[#fdf6e7]/95 border border-[#dfc5a2] rounded-full p-1 pl-3.5 shadow-md flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs font-bold text-[#43242b]">
-              <span id="box-fraction" class="text-[#8c584c]">0 / 6</span>
-              <span class="text-[#d6bfa2]">|</span>
-              <span id="bar-total" class="font-mono-reg text-xs sm:text-sm">$0.00</span>
-              <span id="club-discount-pill" class="hidden bg-[#fce7ef] border border-[#d4a359] text-[#874756] text-[9px] font-bold px-1.5 py-0.5 rounded-full">
-                -10% Club
-              </span>
-            </div>
-
-            <div class="flex items-center gap-1">
-              <button id="clear-box-btn" type="button" class="hidden text-[11px] font-semibold text-[#8c584c] hover:text-[#43242b] px-2 py-1 rounded-full transition cursor-pointer">
-                Clear
-              </button>
-              <button id="checkout-btn" type="button" disabled class="bg-[#43242b] disabled:bg-[#a88b93] disabled:cursor-not-allowed hover:bg-[#5c323c] active:scale-95 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm transition flex items-center gap-1 cursor-pointer">
-                <span>Checkout</span>
-                <span class="text-[#f7a8be]">♥</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: 3 PORCELAIN DIPPING SAUCE PITCHERS -->
-        <div class="flex flex-col items-center justify-center md:justify-self-start order-3">
-          <div id="sauces-container" class="grid grid-cols-3 gap-2 sm:gap-2.5 w-full max-w-[290px] lg:max-w-[315px]">
-            <!-- Populated dynamically via JS -->
-          </div>
-        </div>
-
+      <div class="flex items-center gap-2 text-xs font-mono-reg font-bold text-[#43242b]">
+        <span class="bg-[#faf3ef] border border-[#dfd2cd] px-3 py-1.5 rounded-full">Vite + Tailwind + Firebase</span>
       </div>
     </section>
-  </div>
+  </main>
 
-  <!-- =========================================================================
-       VIEW 3: LIVE ORDER TRACKING & CUSTOMER ORDER HISTORY
-       ========================================================================= -->
-  <div id="view-orders" class="view-section view-hidden w-full flex-1 overflow-y-auto pt-4 md:pt-20 pb-10 px-4 sm:px-8">
-    <div class="max-w-[920px] mx-auto space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#3d1f26]">Your Bakery Orders</h2>
-          <p class="text-xs sm:text-sm text-[#6e424c]">Live kitchen prep tracker &amp; past sweet moments</p>
-        </div>
-        <button type="button" data-nav="shop" class="bg-[#43242b] hover:bg-[#5b313a] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm cursor-pointer">
-          + Pack Another Box
-        </button>
-      </div>
-
-      <div id="orders-list-container" class="space-y-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       VIEW 4: STORE ADMIN, PROMOS, LOYALTY & CRM DASHBOARD
-       ========================================================================= -->
-  <div id="view-admin" class="view-section view-hidden w-full flex-1 overflow-y-auto pt-4 md:pt-20 pb-12 px-4 sm:px-8">
-    <div class="max-w-[1060px] mx-auto space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="inline-flex items-center gap-1.5 bg-white/90 border border-[#d4a359] rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#874756] mb-1">
-            <span>⚙️</span>
-            <span>Bakery Owner Console</span>
-          </div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#3d1f26]">Store Admin &amp; CRM</h2>
-          <p class="text-xs sm:text-sm text-[#6e424c]">Edit cookies, pricing &amp; stock, run promos, manage kitchen orders, and reward regulars — live.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="admin-lock-btn" type="button" class="hidden bg-white/90 hover:bg-[#fce7ef] border border-[#e3b5c3] text-[#5c353f] text-xs font-bold px-3.5 py-2 rounded-full shadow-sm cursor-pointer">
-            🔒 Lock Console
-          </button>
-          <button type="button" data-nav="shop" class="bg-[#43242b] hover:bg-[#5b313a] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-sm cursor-pointer">
-            Preview Live Counter →
-          </button>
-        </div>
-      </div>
-
-      <!-- KPI Summary Strip -->
-      <div id="admin-kpi-strip" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <!-- Populated by admin.js -->
-      </div>
-
-      <!-- Admin Sub-Navigation Tabs -->
-      <div id="admin-tabs-bar" class="flex flex-wrap items-center gap-1.5 bg-white/90 border border-[#e3b5c3] rounded-2xl p-1.5 shadow-sm">
-        <button type="button" data-admin-tab="menu" class="admin-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#43242b] text-white">
-          🍪 Menu &amp; Pricing
-        </button>
-        <button type="button" data-admin-tab="orders" class="admin-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          👩‍🍳 Kitchen Queue
-        </button>
-        <button type="button" data-admin-tab="promos" class="admin-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          🎟️ Promos
-        </button>
-        <button type="button" data-admin-tab="loyalty" class="admin-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          👑 Loyalty &amp; Settings
-        </button>
-        <button type="button" data-admin-tab="crm" class="admin-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-[#5c353f] hover:bg-[#fce7ef]">
-          💌 Customer CRM
-        </button>
-      </div>
-
-      <!-- Active Admin Tab Content -->
-      <div id="admin-tab-panel" class="hero-card-glow rounded-3xl p-4 sm:p-6">
-        <!-- Populated dynamically by admin.js -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       CUSTOMER SIGN UP / SIGN IN & SWEET CLUB ACCOUNT MODAL
-       ========================================================================= -->
-  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="fixed inset-0 z-50 bg-[#e8b6c8]/55 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="editorial-checkout-card w-full max-w-[430px] rounded-[28px] p-6 sm:p-7 relative text-[#43242b]">
-      <button id="close-auth-modal-btn" type="button" aria-label="Close account modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#e8d5e0]/85 hover:bg-[#dcbdd0] text-[#5b313a] flex items-center justify-center text-sm font-bold cursor-pointer">
-        ×
-      </button>
-
-      <!-- Signed Out Form -->
-      <div id="auth-form-view">
-        <div class="inline-flex items-center gap-1.5 bg-[#fce7ef] border border-[#d4a359] rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#874756] mb-2">
-          <span>🎀</span>
-          <span>Butter Days Sweet Club</span>
-        </div>
-        <h3 id="auth-modal-title" class="font-display font-bold text-2xl text-[#3d1f26]">
-          Create your bakery pass
-        </h3>
-        <p class="text-xs text-[#6e424c] mt-1 mb-4">
-          Save your custom box orders, earn 10% Sweet Club member perks, and skip the counter line.
-        </p>
-
-        <!-- Mode Switcher -->
-        <div class="grid grid-cols-2 bg-[#f4dce6] p-1 rounded-full mb-4">
-          <button type="button" id="tab-signup" class="py-1.5 rounded-full text-xs font-bold bg-[#43242b] text-white transition cursor-pointer">Sign Up</button>
-          <button type="button" id="tab-signin" class="py-1.5 rounded-full text-xs font-bold text-[#5b313a] transition cursor-pointer">Sign In</button>
-        </div>
-
-        <form id="auth-form" class="space-y-3">
-          <div id="auth-name-group">
-            <label for="auth-name-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Full Name</label>
-            <input id="auth-name-input" type="text" placeholder="e.g. Camille Laurent" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
-          </div>
-          <div>
-            <label for="auth-email-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Email Address</label>
-            <input id="auth-email-input" type="email" required placeholder="camille@butterdays.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
-          </div>
-          <div>
-            <label for="auth-password-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Password</label>
-            <input id="auth-password-input" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
-          </div>
-          <div id="auth-phone-group">
-            <label for="auth-phone-input" class="block text-[11px] font-bold text-[#5b313a] mb-1">Phone for Pickup SMS</label>
-            <input id="auth-phone-input" type="tel" placeholder="+63 917 555 0192" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 border border-[#dfb6c6] text-xs sm:text-sm focus:outline-none focus:border-[#9e4f65]"/>
-          </div>
-          <div id="auth-error-msg" class="text-[11px] font-semibold text-[#a4133c] min-h-[14px]"></div>
-          <div class="flex items-center justify-end">
-            <button type="button" id="auth-forgot-btn" class="hidden text-[11px] font-semibold text-[#874756] hover:text-[#43242b] hover:underline cursor-pointer">
-              Forgot password?
-            </button>
-          </div>
-          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-full bg-[#43242b] hover:bg-[#5b313a] active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer mt-1">
-            Join Sweet Club &amp; Unlock 10% Off ✨
-          </button>
-        </form>
-
-        <div class="relative flex items-center justify-center my-3">
-          <div class="border-t border-[#e3b5c3] w-full"></div>
-          <span class="bg-[#f7eaf2] px-2.5 text-[10px] font-bold uppercase tracking-wider text-[#8d6473]">or</span>
-          <div class="border-t border-[#e3b5c3] w-full"></div>
-        </div>
-
-        <button
-          type="button"
-          id="auth-google-btn"
-          class="w-full py-2.5 rounded-full bg-white hover:bg-[#fff8fb] border border-[#dfb6c6] text-[#43242b] font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
-      </div>
-
-      <!-- Signed In Profile Summary -->
-      <div id="auth-profile-view" class="hidden space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-full bg-[#fce7ef] border-2 border-[#d4a359] flex items-center justify-center font-display font-bold text-lg text-[#43242b]" id="profile-avatar-initials">
-            CL
-          </div>
-          <div>
-            <h3 id="profile-display-name" class="font-display font-bold text-xl text-[#3d1f26]">Camille Laurent</h3>
-            <p id="profile-display-email" class="text-xs text-[#6e424c]">camille@butterdays.com</p>
-          </div>
-        </div>
-
-        <div class="bg-white/85 border border-[#e3b5c3] rounded-2xl p-3.5 flex items-center justify-between">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#9e6b43]">Sweet Club Tier</div>
-            <div id="profile-tier-label" class="text-sm font-bold text-[#3d1f26]">Rose Gold Member (10% Off)</div>
-            <div id="profile-points-label" class="text-xs font-semibold text-[#9e4f65] mt-0.5">25 Sweet Club pts</div>
-          </div>
-          <span class="text-xl">👑</span>
-        </div>
-
-        <div class="flex gap-2">
-          <button type="button" id="profile-view-orders-btn" class="flex-1 py-2.5 rounded-full bg-[#43242b] text-white text-xs font-bold cursor-pointer">
-            View My Orders
-          </button>
-          <button type="button" id="auth-signout-btn" class="px-4 py-2.5 rounded-full bg-white border border-[#dfb6c6] text-[#6e424c] text-xs font-bold cursor-pointer">
-            Sign Out
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       BESPOKE EDITORIAL CHECKOUT MODAL ("Good things come in pink.")
-       ========================================================================= -->
-  <div id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout" class="fixed inset-0 z-50 bg-[#e8b6c8]/55 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
-    <div class="editorial-checkout-card w-full max-w-[780px] rounded-[28px] sm:rounded-[34px] p-5 sm:p-8 relative text-[#43242b] overflow-y-auto max-h-[94dvh]">
-
-      <!-- Top-Right Close Circle Button -->
-      <button id="close-modal-btn" type="button" aria-label="Close checkout" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e8d5e0]/85 hover:bg-[#dcbdd0] text-[#5b313a] flex items-center justify-center text-sm font-bold transition active:scale-95 cursor-pointer z-20">
-        ×
-      </button>
-
-      <!-- Two-Column Asymmetric Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7 items-center">
-
-        <!-- LEFT COLUMN: 3D Pink Gift Bag with Burgundy Ribbon Bow -->
-        <div class="md:col-span-5 flex flex-col items-center justify-center pt-2 md:pt-4">
-          <div class="w-48 sm:w-60 md:w-full max-w-[250px] relative drop-shadow-[0_22px_26px_rgba(92,38,58,0.22)]">
-            <svg viewBox="0 0 260 320" class="w-full h-auto overflow-visible" aria-hidden="true">
-              <defs>
-                <linearGradient id="bagFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f9d8e4"/>
-                  <stop offset="55%" stop-color="#f3c1d3"/>
-                  <stop offset="100%" stop-color="#e5a6bd"/>
-                </linearGradient>
-                <linearGradient id="bagSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#df9cb5"/>
-                  <stop offset="100%" stop-color="#c47a96"/>
-                </linearGradient>
-                <linearGradient id="bagInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#b96d89"/>
-                  <stop offset="100%" stop-color="#8d4661"/>
-                </linearGradient>
-                <linearGradient id="ribbonBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#9b1c3c"/>
-                  <stop offset="50%" stop-color="#6e0d25"/>
-                  <stop offset="100%" stop-color="#470515"/>
-                </linearGradient>
-                <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#c93b5b"/>
-                  <stop offset="100%" stop-color="#78102a"/>
-                </linearGradient>
-              </defs>
-
-              <ellipse cx="132" cy="296" rx="92" ry="14" fill="rgba(95, 42, 62, 0.2)"/>
-              <path d="M 106 105 C 102 36, 178 32, 182 100" fill="none" stroke="#d18da7" stroke-width="5" stroke-linecap="round"/>
-              <polygon points="52,102 84,88 214,92 192,108" fill="url(#bagInsideGrad)"/>
-              <polygon points="52,102 84,88 84,274 52,292" fill="url(#bagSideGrad)"/>
-              <polyline points="52,102 68,188 52,292" fill="none" stroke="rgba(130, 58, 86, 0.35)" stroke-width="1.5"/>
-              <polygon points="84,88 214,92 214,276 84,294" fill="url(#bagFrontGrad)" stroke="#fce7ef" stroke-width="1"/>
-              <path d="M 118 114 C 114 42, 188 40, 192 112" fill="none" stroke="#eab0c6" stroke-width="5.5" stroke-linecap="round"/>
-              <path d="M 118 114 C 114 42, 188 40, 192 112" fill="none" stroke="#fff4f8" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-              <circle cx="118" cy="115" r="3" fill="#9c526e"/>
-              <circle cx="192" cy="113" r="3" fill="#9c526e"/>
-
-              <g transform="translate(150, 192) rotate(-2)">
-                <ellipse cx="0" cy="0" rx="44" ry="30" fill="#fdf6e7" stroke="#d4a359" stroke-width="2.2"/>
-                <ellipse cx="0" cy="0" rx="40" ry="26" fill="none" stroke="#e4c284" stroke-width="0.8"/>
-                <text x="0" y="-3" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="18" fill="#7c1832">Butter</text>
-                <text x="0" y="13" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="16" fill="#7c1832">Days</text>
-                <text x="0" y="21" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="4.5" letter-spacing="1.5" fill="#9e6b43">BAKERY</text>
-              </g>
-
-              <g transform="translate(194, 256) rotate(-12) scale(0.65)" opacity="0.55">
-                <path d="M-16,4 C-16,-8 16,-8 16,4 C12,10 -12,10 -16,4 Z" fill="none" stroke="#a65270" stroke-width="2.2"/>
-                <path d="M-8,-4 L-6,8 M0,-5 L0,9 M8,-4 L6,8" stroke="#a65270" stroke-width="1.8"/>
-              </g>
-
-              <g transform="translate(115, 114)">
-                <path d="M -4 4 C -16 32, -26 58, -32 82 L -20 76 L -14 86 C -8 60, -2 34, 2 8 Z" fill="url(#ribbonBurgundy)"/>
-                <path d="M 4 4 C 12 30, 18 54, 22 76 L 13 70 L 6 79 C 2 55, -1 30, -2 8 Z" fill="url(#ribbonHighlight)"/>
-                <path d="M -2 0 C -26 -24, -48 -10, -38 10 C -30 22, -10 12, -2 3 Z" fill="url(#ribbonHighlight)" stroke="#470515" stroke-width="0.6"/>
-                <path d="M -6 1 C -22 -12, -34 -4, -28 6" fill="none" stroke="#e05c7a" stroke-width="1.4" opacity="0.65"/>
-                <path d="M 2 0 C 24 -22, 46 -8, 36 12 C 28 22, 10 12, 2 3 Z" fill="url(#ribbonBurgundy)" stroke="#470515" stroke-width="0.6"/>
-                <path d="M 6 1 C 20 -10, 32 -2, 26 7" fill="none" stroke="#e05c7a" stroke-width="1.4" opacity="0.55"/>
-                <rect x="-7" y="-6" width="14" height="13" rx="4" fill="url(#ribbonHighlight)" stroke="#470515" stroke-width="0.8"/>
-              </g>
-            </svg>
-
-            <!-- Cream-Yellow Pickup Belly-Band (revealed on order confirmation) -->
-            <div
-              id="bag-pickup-band"
-              class="bag-pickup-band hidden absolute left-[12%] right-[8%] bottom-[13%] rounded-sm px-3 py-2 text-center -rotate-3 pointer-events-none"
-            >
-              <div class="font-display italic font-medium text-xs sm:text-[13px] text-[#5c353f] leading-tight">
-                Made for your day.
-              </div>
-              <div id="bag-band-pickup-text" class="text-[9px] sm:text-[10px] font-semibold text-[#7a505c] mt-0.5 tracking-wide">
-                Pickup · 10:30 AM
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: Step 1 (Checkout Form) OR Step 2 ("A little bag. A lovely day.") -->
-        <div class="md:col-span-7 flex flex-col justify-between">
-          <!-- STEP 1: Editorial Checkout Form -->
-          <div id="checkout-form-column" class="flex flex-col justify-between">
-            <div class="mb-3 sm:mb-4 pr-8">
-              <h2 class="font-display font-bold text-2xl sm:text-3xl leading-[1.08] tracking-tight text-[#3d1f26]">
-                Good things<br/>
-                <span class="font-normal text-[#4b2730]">come in pink.</span>
-              </h2>
-            </div>
-
-            <div id="receipt-items" class="divide-y divide-[#e4c7d3] border-b border-[#e4c7d3] max-h-[190px] overflow-y-auto pr-1">
-              <!-- Populated dynamically via JS -->
-            </div>
-
-            <!-- Promo Code Input & Loyalty Points Redemption -->
-            <div class="pt-2.5 pb-1 space-y-1.5">
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="promo-code-input"
-                  type="text"
-                  placeholder="Promo code (try SWEET15 or WELCOME2)"
-                  class="flex-1 px-3 py-1.5 rounded-full bg-white/90 border border-[#dfb6c6] text-[11px] font-mono-reg uppercase text-[#43242b] focus:outline-none focus:border-[#9e4f65]"
-                />
-                <button
-                  id="apply-promo-btn"
-                  type="button"
-                  class="px-3.5 py-1.5 rounded-full bg-[#43242b] hover:bg-[#5b313a] text-white text-[11px] font-bold transition cursor-pointer"
-                >
-                  Apply
-                </button>
-              </div>
-              <div id="promo-feedback-text" class="text-[10px] font-semibold"></div>
-              <label id="redeem-points-row" class="hidden flex items-center gap-2 bg-[#fff9fb] border border-[#e3b5c3] rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-[#43242b] cursor-pointer">
-                <input id="redeem-points-checkbox" type="checkbox" class="w-3.5 h-3.5 accent-[#7c1832]" />
-                <span id="redeem-points-label">Redeem 150 pts for -$5.00</span>
-              </label>
-              <input
-                id="gift-note-input"
-                type="text"
-                maxlength="80"
-                placeholder="Optional gift note (e.g. Happy Birthday! — Camille)"
-                class="w-full px-3 py-1.5 rounded-full bg-white/90 border border-[#dfb6c6] text-[11px] text-[#43242b] focus:outline-none focus:border-[#9e4f65]"
-              />
-            </div>
-
-            <div id="receipt-discount-row" class="hidden pt-2 space-y-1 text-xs text-[#7b5260] border-b border-[#e4c7d3]/60 pb-2">
-              <!-- Populated dynamically via JS -->
-            </div>
-
-            <div class="flex items-center justify-between py-3">
-              <span class="text-xs sm:text-sm font-medium text-[#7b5260]">Your total</span>
-              <span id="receipt-total-amount" class="font-mono-reg text-base sm:text-lg font-bold text-[#3d1f26]">
-                $0.00
-              </span>
-            </div>
-
-            <!-- Pickup Time Flip-Clock Scheduler & Slide-to-Confirm -->
-            <div id="pickup-scheduler-section" class="mt-1">
-              <div class="text-center text-xs sm:text-sm font-semibold text-[#4b2730] mb-2.5">
-                When's your sweet moment?
-              </div>
-
-              <div class="flex items-center justify-center gap-3 mb-2">
-                <button id="time-prev-btn" type="button" aria-label="Earlier pickup time" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#dfb6c6] text-[#5b313a] flex items-center justify-center text-xs font-bold shadow-sm transition active:scale-90 cursor-pointer">
-                  ‹
-                </button>
-
-                <div class="flip-clock-shell px-4 pt-2 pb-2.5 w-[176px] sm:w-[192px] flex flex-col items-center">
-                  <span class="text-[7px] uppercase tracking-[0.22em] font-bold text-[#6e3545] mb-1">
-                    Fresh Pickup
-                  </span>
-                  <div class="flip-digit-window w-full py-1.5 px-2.5 flex items-center justify-center gap-1">
-                    <span id="flip-clock-time" class="font-mono-reg text-xl sm:text-2xl font-bold text-[#fff9f2] tracking-wider">
-                      10:30
-                    </span>
-                    <span id="flip-clock-ampm" class="text-[9px] font-bold text-[#f3c1d3] self-end mb-1">
-                      AM
-                    </span>
-                  </div>
-                  <span class="font-display font-bold text-[10px] tracking-[0.18em] text-[#5c2836] mt-1.5">
-                    BUTTER DAYS
-                  </span>
-                </div>
-
-                <button id="time-next-btn" type="button" aria-label="Later pickup time" class="w-7 h-7 rounded-full bg-white/80 hover:bg-white border border-[#dfb6c6] text-[#5b313a] flex items-center justify-center text-xs font-bold shadow-sm transition active:scale-90 cursor-pointer">
-                  ›
-                </button>
-              </div>
-
-              <div class="text-center text-[11px] font-medium text-[#7b5260] mb-3">
-                Pickup · <span id="pickup-label-text" class="font-semibold text-[#4b2730]">Today · 10:30 AM</span>
-              </div>
-
-              <!-- Payment Method Selector -->
-              <div class="grid grid-cols-2 gap-1.5 mb-2.5 bg-[#f4dce6]/80 p-1 rounded-full border border-[#e3b5c3]">
-                <button type="button" data-pay-method="counter" class="pay-method-btn py-1 rounded-full text-[11px] font-bold bg-[#43242b] text-white transition cursor-pointer">
-                  🏪 Pay at Counter
-                </button>
-                <button type="button" data-pay-method="online" class="pay-method-btn py-1 rounded-full text-[11px] font-bold text-[#5b313a] hover:bg-white/60 transition cursor-pointer">
-                  💳 Card / GCash / Maya
-                </button>
-              </div>
-
-              <!-- Tactile Slide-to-Confirm Pill Slider -->
-              <div id="slide-track" class="slide-pill-track w-full h-11 sm:h-12 rounded-full p-1 flex items-center justify-center select-none">
-                <div id="slide-fill" class="absolute left-0 top-0 bottom-0 bg-[#9b4d67]/35 rounded-full pointer-events-none" style="width: 44px;"></div>
-                <span id="slide-prompt" class="text-xs sm:text-sm font-semibold text-white/95 tracking-wide pointer-events-none z-10 pl-6">
-                  Slide to place order →
-                </span>
-                <div id="slide-thumb" role="slider" tabindex="0" aria-label="Slide to place order" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="slide-pill-thumb w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#5b313a] font-bold text-sm absolute left-1 z-20">
-                  ♥
-                </div>
-              </div>
-
-              <div class="text-center text-[10px] text-[#8d6473] mt-2">
-                Free box &amp; ribbon · Pay at counter
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 2: Editorial Final Confirmation Dialog ("A little bag. A lovely day.") -->
-          <div id="order-confirmed-panel" class="hidden flex-col items-start justify-center py-4 sm:py-6 px-1 sm:px-3 space-y-5">
-            <div>
-              <h3 class="font-display font-bold text-3xl sm:text-4xl leading-[1.1] tracking-tight text-[#3d1f26]">
-                A little bag.<br/>
-                <span class="italic font-medium text-[#4b2730]">A lovely day.</span>
-              </h3>
-              <p class="text-xs sm:text-sm text-[#7b5260] mt-2.5">
-                All wrapped up and waiting for you.
-              </p>
-            </div>
-
-            <div class="pt-1">
-              <div id="confirmed-pickup-day" class="text-xs font-medium text-[#7b5260]">
-                Pick up today at
-              </div>
-              <div id="confirmed-pickup-time" class="font-display font-bold text-2xl sm:text-3xl text-[#3d1f26] tracking-tight mt-0.5">
-                10:30 AM
-              </div>
-              <div id="confirmed-gift-note" class="hidden mt-2 bg-[#faf2c8]/85 border border-[#e3d18d] rounded-xl px-3 py-1.5 text-xs font-display italic text-[#5c353f]"></div>
-            </div>
-
-            <div class="flex flex-col items-start gap-2.5 pt-1">
-              <button
-                id="start-new-box-btn"
-                type="button"
-                class="bg-[#7c1832] hover:bg-[#5e1024] active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-full shadow-md transition cursor-pointer"
-              >
-                Back to the window
-              </button>
-              <button
-                id="track-order-now-btn"
-                type="button"
-                class="text-xs font-semibold text-[#874756] hover:text-[#43242b] hover:underline pl-1 transition cursor-pointer"
-              >
-                Track order #<span id="confirmed-order-num">1042</span> →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TREAT TASTING NOTES & ALLERGEN QUICK-VIEW MODAL -->
-  <div id="treat-info-modal" role="dialog" aria-modal="true" aria-labelledby="treat-info-name" class="fixed inset-0 z-50 bg-[#e8b6c8]/55 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="editorial-checkout-card w-full max-w-[380px] rounded-[28px] p-6 relative text-[#43242b] text-center space-y-3.5">
-      <button id="close-treat-info-btn" type="button" aria-label="Close treat details" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#e8d5e0]/85 hover:bg-[#dcbdd0] text-[#5b313a] flex items-center justify-center text-sm font-bold cursor-pointer">
-        ×
-      </button>
-      <div id="treat-info-image" class="w-28 h-28 mx-auto flex items-center justify-center"></div>
-      <div>
-        <h3 id="treat-info-name" class="font-display font-bold text-2xl text-[#3d1f26]">Cinnamon Roll</h3>
-        <div id="treat-info-price" class="font-mono-reg text-sm font-bold text-[#9e4f65] mt-0.5">$5.00</div>
-      </div>
-      <p id="treat-info-note" class="text-xs sm:text-sm text-[#663b45] leading-relaxed"></p>
-      <div class="pt-1">
-        <div class="text-[10px] uppercase tracking-wider font-bold text-[#9e6b43] mb-1.5">Contains</div>
-        <div id="treat-info-allergens" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-      </div>
-      <button id="treat-info-add-btn" type="button" class="w-full py-2.5 rounded-full bg-[#43242b] hover:bg-[#5b313a] disabled:bg-[#a88b93] disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
-        Add to My Box +
-      </button>
-    </div>
-  </div>
-
-  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
